@@ -1,0 +1,360 @@
+/* رستا - دمو مینیمال | فقط سیاه و سفید؛ فضای خالی زیاد گذاشتم تا تمرکز روی محتوا و تایپوگرافی باشد */
+
+@font-face {
+  font-family: 'IRANSansXFaNum';
+  src: url('../fonts/IRANSansXFaNum-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IRANSansXFaNum';
+  src: url('../fonts/IRANSansXFaNum-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IRANSansXFaNum';
+  src: url('../fonts/IRANSansXFaNum-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --primary-color: #000000;
+  --secondary-color: #333333;
+  --accent-color: #000000;
+  --bg-color: #ffffff;
+  --card-bg: #fafafa;
+  --text-primary: #000000;
+  --text-secondary: #666666;
+  --border-color: #e5e5e5;
+  --font-family: 'IRANSansXFaNum', sans-serif;
+}
+
+[data-theme="dark"] {
+  --primary-color: #ffffff;
+  --secondary-color: #cccccc;
+  --accent-color: #ffffff;
+  --bg-color: #0a0a0a;
+  --card-bg: #141414;
+  --text-primary: #ffffff;
+  --text-secondary: #999999;
+  --border-color: #2a2a2a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.8;
+  direction: rtl;
+  font-weight: 300;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.theme-toggle {
+  position: fixed;
+  top: 40px;
+  left: 40px;
+  width: 50px;
+  height: 50px;
+  border-radius: 0;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--primary-color);
+  color: var(--bg-color);
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 100px 0;
+}
+
+.hero-content h1 {
+  font-size: 4rem;
+  font-weight: 300;
+  letter-spacing: -2px;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.hero-content .job-title {
+  font-size: 1.5rem;
+  color: var(--text-secondary);
+  margin-bottom: 50px;
+  font-weight: 300;
+}
+
+.contact-buttons {
+  display: flex;
+  gap: 30px;
+}
+
+.btn {
+  padding: 15px 35px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  display: inline-block;
+  border: 1px solid var(--primary-color);
+  color: var(--primary-color);
+}
+
+.btn:hover {
+  background: var(--primary-color);
+  color: var(--bg-color);
+}
+
+section {
+  padding: 120px 0;
+}
+
+.section-title {
+  font-size: 2rem;
+  color: var(--primary-color);
+  margin-bottom: 60px;
+  font-weight: 400;
+  letter-spacing: -1px;
+}
+
+.about {
+  border-top: 1px solid var(--border-color);
+}
+
+.about-content {
+  max-width: 700px;
+}
+
+.about-text p {
+  font-size: 1.3rem;
+  line-height: 2.2;
+  color: var(--text-secondary);
+  margin-bottom: 30px;
+}
+
+.skills {
+  border-top: 1px solid var(--border-color);
+}
+
+.skills-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.skill-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.skill-name {
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+
+.skill-level {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.portfolio {
+  border-top: 1px solid var(--border-color);
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+}
+
+.portfolio-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.portfolio-item img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  filter: grayscale(100%);
+  transition: all 0.5s ease;
+}
+
+.portfolio-item:hover img {
+  filter: grayscale(0%);
+  transform: scale(1.05);
+}
+
+.portfolio-info {
+  margin-top: 15px;
+}
+
+.portfolio-info h3 {
+  font-size: 1.3rem;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.portfolio-info p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.experience {
+  border-top: 1px solid var(--border-color);
+}
+
+.experience-list {
+  max-width: 700px;
+}
+
+.experience-item {
+  margin-bottom: 50px;
+  padding-right: 30px;
+  position: relative;
+}
+
+.experience-item::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 10px;
+  width: 8px;
+  height: 8px;
+  background: var(--primary-color);
+  border-radius: 50%;
+}
+
+.timeline-date {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+
+.timeline-title {
+  font-size: 1.4rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.timeline-company {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+}
+
+.contact {
+  border-top: 1px solid var(--border-color);
+}
+
+.contact-form {
+  max-width: 600px;
+}
+
+.form-group {
+  margin-bottom: 30px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--text-primary);
+  font-weight: 400;
+  font-size: 1rem;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 15px 0;
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-size: 1.1rem;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-bottom-color: var(--primary-color);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.submit-btn {
+  padding: 15px 40px;
+  background: transparent;
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: var(--font-family);
+}
+
+.submit-btn:hover {
+  background: var(--primary-color);
+  color: var(--bg-color);
+}
+
+.footer {
+  padding: 60px 0;
+  text-align: center;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+
+  .container {
+    padding: 0 20px;
+  }
+
+  .skills-list,
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 80px 0;
+  }
+}
