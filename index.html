@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رستا — قالب رزومه شخصی</title>
+    <style>
+        @font-face {
+            font-family: 'IRANSansXFaNum';
+            src: url('demo1-classic/fonts/IRANSansXFaNum-Regular.woff2') format('woff2');
+            font-weight: 400;
+        }
+        @font-face {
+            font-family: 'IRANSansXFaNum';
+            src: url('demo1-classic/fonts/IRANSansXFaNum-Bold.woff2') format('woff2');
+            font-weight: 700;
+        }
+        @font-face {
+            font-family: 'IRANSansXFaNum';
+            src: url('demo1-classic/fonts/IRANSansXFaNum-ExtraBold.woff2') format('woff2');
+            font-weight: 800;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'IRANSansXFaNum', sans-serif;
+            background: #f5f1eb;
+            color: #2c3e50;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 60px 20px;
+        }
+        h1 { font-size: 72px; font-weight: 800; margin-bottom: 8px; }
+        p.subtitle { font-size: 20px; color: #7f8c8d; margin-bottom: 48px; }
+        .cards {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1000px;
+        }
+        .card {
+            background: #fff;
+            border: 1px solid #e0ddd6;
+            border-radius: 12px;
+            padding: 32px 28px;
+            width: 300px;
+            text-decoration: none;
+            color: #2c3e50;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(44, 62, 80, .12);
+        }
+        .card h2 { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+        .card .who { font-size: 16px; color: #e67e22; margin-bottom: 12px; }
+        .card p { font-size: 15px; line-height: 1.9; color: #5d6d7e; }
+        .card.classic h2 { color: #2c3e50; }
+        .card.modern h2 { color: #0066ff; }
+        .card.minimal h2 { color: #111; }
+        footer { margin-top: 56px; font-size: 14px; color: #95a5a6; }
+    </style>
+</head>
+<body>
+    <h1>رستا</h1>
+    <p class="subtitle">قالب رزومه شخصی؛ سه دمو، سه سبک</p>
+    <div class="cards">
+        <a class="card classic" href="demo1-classic/index.html">
+            <h2>کلاسیک</h2>
+            <div class="who">علی محمدی — توسعه‌دهنده فرانت‌اند</div>
+            <p>چیدمان سنتی رزومه با خط زمانی، رنگ‌های رسمی سرمه‌ای و نارنجی و کارت‌های مهارت.</p>
+        </a>
+        <a class="card modern" href="demo2-modern/index.html">
+            <h2>مدرن</h2>
+            <div class="who">سارا کریمی — طراح محصول</div>
+            <p>تایپوگرافی بزرگ، رنگ تاکیدی آبی، مهارت‌های دایره‌ای و چیدمان نامتقارن نمونه‌کارها.</p>
+        </a>
+        <a class="card minimal" href="demo3-minimal/index.html">
+            <h2>مینیمال</h2>
+            <div class="who">نگار حسینی — طراح گرافیک</div>
+            <p>سیاه و سفید، بدون حاشیه اضافه، لیست ساده مهارت‌ها و تصاویر خاکستری.</p>
+        </a>
+    </div>
+    <footer>دموی قالب رستا — نسخه ۱٫۰٫۰</footer>
+</body>
+</html>
