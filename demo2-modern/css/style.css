@@ -68,6 +68,19 @@
   --shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
 }
 
+[data-theme="dark"] .contact {
+  background: var(--bg-color);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .contact .section-title {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .footer {
+  background: var(--card-bg);
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -89,37 +102,67 @@ body {
   padding: 0 40px;
 }
 
-/* دکمه تم */
+/* نوار بالا: چسبان و باریک */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 64px;
+}
+
+.brand {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--primary-color);
+  text-decoration: none;
+  white-space: nowrap;
+  margin-left: auto;
+}
+
+.topbar-inner .topbar-cta {
+  padding: 10px 24px;
+  font-size: 0.95rem;
+  border-radius: 50px;
+  white-space: nowrap;
+}
+
+/* دکمه تم، داخل نوار بالا */
 .theme-toggle {
-  position: fixed;
-  top: 30px;
-  left: 30px;
-  width: 60px;
-  height: 60px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  background: var(--accent-color);
-  border: none;
+  background: var(--bg-color);
+  border: 2px solid var(--border-color);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 28px;
-  z-index: 1000;
-  box-shadow: 0 4px 20px rgba(0, 102, 255, 0.4);
-  transition: all 0.3s ease;
+  font-size: 20px;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
 }
 
 .theme-toggle:hover {
-  transform: scale(1.15) rotate(180deg);
+  transform: scale(1.1);
 }
 
 /* هیرو تمام‌صفحه با تیتر خیلی بزرگ */
 .hero {
-  min-height: 100vh;
+  min-height: calc(100vh - 64px);
   display: flex;
   align-items: center;
   position: relative;
   overflow: hidden;
+  padding: 60px 0;
 }
 
 .hero::before {
@@ -142,6 +185,27 @@ body {
 .hero-content {
   position: relative;
   z-index: 1;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--accent-color);
+  color: var(--accent-color);
+  border-radius: 50px;
+  padding: 8px 18px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 25px;
+}
+
+.hero-badge::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  margin-left: 10px;
 }
 
 .hero-content h1 {
@@ -201,8 +265,58 @@ body {
   transform: translateY(-3px);
 }
 
-/* درباره من - گرید نامتقارن */
-.about {
+/* سه عدد کوتاه زیر دکمه‌ها */
+.hero-stats {
+  display: flex;
+  gap: 45px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 30px;
+  margin-top: 50px;
+}
+
+.hero-stat dd {
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--accent-color);
+}
+
+.hero-stat dt {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+/* نوار متحرک: خط بی‌نهایت با مکث روی هاور */
+.marquee {
+  background: var(--accent-color);
+  color: white;
+  padding: 18px 0;
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-line {
+  white-space: nowrap;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* نمونه کارها - گرید مزونری */
+.portfolio {
   padding: 120px 0;
   background: var(--card-bg);
 }
@@ -214,11 +328,101 @@ body {
   font-weight: 800;
 }
 
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.portfolio-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease;
+}
+
+.portfolio-item:nth-child(1) {
+  grid-row: span 2;
+}
+
+.portfolio-item:nth-child(4) {
+  grid-column: span 2;
+}
+
+.portfolio-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+  display: block;
+}
+
+.portfolio-item:hover {
+  transform: scale(1.02);
+}
+
+.portfolio-item:hover img {
+  transform: scale(1.1);
+}
+
+.portfolio-number {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(10, 10, 10, 0.6);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.portfolio-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(10, 10, 10, 0.95), transparent);
+  padding: 30px;
+  color: white;
+}
+
+.portfolio-overlay h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.portfolio-overlay p {
+  font-size: 1rem;
+  line-height: 1.8;
+  opacity: 0.9;
+}
+
+.portfolio-meta {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent-color);
+  opacity: 1;
+}
+
+/* درباره من - گرید نامتقارن */
+.about {
+  padding: 120px 0;
+  background: var(--bg-color);
+}
+
 .about-content {
   display: grid;
   grid-template-columns: 2fr 1fr;
   gap: 60px;
-  align-items: center;
+  align-items: start;
 }
 
 .about-text p {
@@ -244,15 +448,67 @@ body {
   object-fit: cover;
 }
 
+/* فرایند کار: چهار مرحله شماره‌دار */
+.process-title {
+  font-size: 1.6rem;
+  color: var(--primary-color);
+  font-weight: 800;
+  margin: 50px 0 25px;
+}
+
+.process {
+  list-style: none;
+}
+
+.process li {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 20px 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.process li:last-child {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.process-num {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.process-body h4 {
+  font-size: 1.2rem;
+  color: var(--primary-color);
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.process-body p {
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: var(--text-secondary);
+  margin-bottom: 0;
+}
+
 /* مهارت‌ها - دایره‌ای */
 .skills {
   padding: 120px 0;
-  background: var(--bg-color);
+  background: var(--card-bg);
 }
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 40px;
 }
 
@@ -303,68 +559,10 @@ body {
   color: var(--text-primary);
 }
 
-/* نمونه کارها - گرید مزونری */
-.portfolio {
-  padding: 120px 0;
-  background: var(--card-bg);
-}
-
-.portfolio-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
-}
-
-.portfolio-item {
-  position: relative;
-  overflow: hidden;
-  border-radius: 15px;
-  box-shadow: var(--shadow);
-  transition: transform 0.3s ease;
-}
-
-.portfolio-item:nth-child(1) {
-  grid-row: span 2;
-}
-
-.portfolio-item:nth-child(4) {
-  grid-column: span 2;
-}
-
-.portfolio-item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.portfolio-item:hover {
-  transform: scale(1.02);
-}
-
-.portfolio-item:hover img {
-  transform: scale(1.1);
-}
-
-.portfolio-overlay {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: linear-gradient(to top, rgba(10, 10, 10, 0.95), transparent);
-  padding: 30px;
-  color: white;
-  transform: translateY(100%);
-  transition: transform 0.4s ease;
-}
-
-.portfolio-item:hover .portfolio-overlay {
-  transform: translateY(0);
-}
-
-.portfolio-overlay h3 {
-  font-size: 1.5rem;
-  margin-bottom: 10px;
+.skill-note {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-top: 6px;
 }
 
 /* سوابق کاری - کارتی */
@@ -411,6 +609,15 @@ body {
   font-size: 1.1rem;
 }
 
+.timeline-note {
+  color: var(--text-primary);
+  font-size: 1.05rem;
+  line-height: 1.9;
+  border-top: 1px dashed var(--border-color);
+  padding-top: 15px;
+  margin-top: 15px;
+}
+
 /* تماس - دو ستونه */
 .contact {
   padding: 120px 0;
@@ -438,6 +645,17 @@ body {
   font-size: 1.2rem;
   line-height: 2;
   opacity: 0.9;
+}
+
+.contact-availability {
+  margin-top: 25px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  font-weight: 600;
+}
+
+[data-theme="dark"] .contact-availability {
+  border-top-color: var(--border-color);
 }
 
 .contact-form {
@@ -519,6 +737,10 @@ body {
     grid-template-columns: 1fr;
   }
 
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .portfolio-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -545,5 +767,34 @@ body {
 
   .section-title {
     font-size: 2rem;
+  }
+
+  .hero-stats {
+    gap: 25px;
+  }
+
+  .hero-stat dd {
+    font-size: 1.7rem;
+  }
+
+  .marquee-line {
+    font-size: 1.1rem;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brand {
+    font-size: 1.1rem;
+  }
+
+  .topbar-inner .topbar-cta {
+    padding: 8px 16px;
+    font-size: 0.85rem;
   }
 }
