@@ -7,18 +7,101 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- دکمه تغییر تم -->
-    <button class="theme-toggle" id="themeToggle" aria-label="تغییر تم">🌙</button>
+    <!-- نوار بالا: نام، دکمه شروع همکاری، دکمه تم -->
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="brand" href="#top">سارا کریمی</a>
+            <a href="#contact" class="btn btn-primary topbar-cta">شروع همکاری</a>
+            <button class="theme-toggle" id="themeToggle" aria-label="تغییر تم">🌙</button>
+        </div>
+    </header>
 
     <!-- هیرو -->
-    <section class="hero">
+    <section class="hero" id="top">
         <div class="container">
             <div class="hero-content">
+                <p class="hero-badge">در دسترس برای پروژه جدید</p>
                 <h1>سارا کریمی</h1>
                 <p class="job-title">طراح محصول و رابط کاربری</p>
                 <div class="contact-buttons">
                     <a href="#contact" class="btn btn-primary">تماس با من</a>
                     <a href="#portfolio" class="btn btn-outline">نمونه کارها</a>
+                </div>
+                <dl class="hero-stats">
+                    <div class="hero-stat">
+                        <dt>سال تجربه</dt>
+                        <dd>۶+</dd>
+                    </div>
+                    <div class="hero-stat">
+                        <dt>پروژه</dt>
+                        <dd>۴۰+</dd>
+                    </div>
+                    <div class="hero-stat">
+                        <dt>مشتری</dt>
+                        <dd>۱۸</dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </section>
+
+    <!-- نوار متحرک -->
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+            <span class="marquee-line">طراحی محصول • دیزاین سیستم • پروتوتایپ • تحقیق کاربر • موشن دیزاین • تایپوگرافی فارسی •&nbsp;</span>
+            <span class="marquee-line">طراحی محصول • دیزاین سیستم • پروتوتایپ • تحقیق کاربر • موشن دیزاین • تایپوگرافی فارسی •&nbsp;</span>
+        </div>
+    </div>
+
+    <!-- نمونه کارها -->
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            <h2 class="section-title">نمونه کارها</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <img src="images/portfolio1-placeholder.jpg" alt="اپلیکیشن بانکی">
+                    <span class="portfolio-number">۰۱</span>
+                    <div class="portfolio-overlay">
+                        <h3>اپلیکیشن بانکی</h3>
+                        <p>بازطراحی تجربه کاربری اپلیکیشن موبایل بانک</p>
+                        <p class="portfolio-meta">اپلیکیشن — ۱۴۰۳</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="images/portfolio2-placeholder.jpg" alt="فروشگاه آنلاین">
+                    <span class="portfolio-number">۰۲</span>
+                    <div class="portfolio-overlay">
+                        <h3>فروشگاه آنلاین</h3>
+                        <p>طراحی رابط کاربری و مسیر خرید فروشگاه اینترنتی</p>
+                        <p class="portfolio-meta">وب — ۱۴۰۳</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="images/portfolio3-placeholder.jpg" alt="داشبورد مدیریتی">
+                    <span class="portfolio-number">۰۳</span>
+                    <div class="portfolio-overlay">
+                        <h3>داشبورد مدیریتی</h3>
+                        <p>دیزاین سیستم و داشبورد تحلیلی برای مدیران</p>
+                        <p class="portfolio-meta">وب — ۱۴۰۲</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="images/portfolio4-placeholder.jpg" alt="سیستم رزرواسیون">
+                    <span class="portfolio-number">۰۴</span>
+                    <div class="portfolio-overlay">
+                        <h3>سیستم رزرواسیون</h3>
+                        <p>طراحی جریان رزرو آنلاین هتل و پرواز</p>
+                        <p class="portfolio-meta">اپلیکیشن — ۱۴۰۲</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="images/portfolio5-placeholder.jpg" alt="شبکه اجتماعی">
+                    <span class="portfolio-number">۰۵</span>
+                    <div class="portfolio-overlay">
+                        <h3>شبکه اجتماعی</h3>
+                        <p>طراحی تجربه کاربری شبکه اجتماعی محلی</p>
+                        <p class="portfolio-meta">اپلیکیشن — ۱۴۰۱</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -30,8 +113,39 @@
             <h2 class="section-title">درباره من</h2>
             <div class="about-content">
                 <div class="about-text">
-                    <p>من طراح محصول با بیش از شش سال تجربه در طراحی رابط کاربری و تجربه کاربری هستم. کارم این است که مسئله‌های پیچیده را به تجربه‌هایی ساده و لذت‌بخش تبدیل کنم؛ از تحقیق با کاربر تا تحویل نهایی به تیم توسعه.</p>
-                    <p>به دیزاین سیستم، تایپوگرافی فارسی و جزئیاتی که معمولاً دیده نمی‌شوند ولی حس محصول را می‌سازند، وسواس دارم. معتقدم یک محصول خوب، محصولی است که کاربر بدون فکر کردن از آن استفاده کند.</p>
+                    <p>کاری که بیشتر از همه به آن افتخار می‌کنم، بازطراحی مسیر انتقال وجه در اپلیکیشن بانکی زرین است؛ مسیری که هفت مرحله داشت و کاربر وسطش گم می‌شد. با دوازده کاربر واقعی تستش کردیم، سه مرحله را حذف کردیم و خطاهای کاربر در تست دوم نصف شد.</p>
+                    <p>در استودیو آوا برای سه محصول یک دیزاین سیستم با بیش از چهل کامپوننت ساختم؛ از دکمه و فرم تا جدول و مودال. بعد از آن، زمان تحویل طرح به تیم توسعه نصف شد، چون دیگر برای هر صفحه از صفر شروع نمی‌کردیم. به تایپوگرافی فارسی و جزئیاتی که دیده نمی‌شوند ولی حس محصول را می‌سازند، وسواس دارم.</p>
+                    <h3 class="process-title">فرایند کار</h3>
+                    <ol class="process">
+                        <li>
+                            <span class="process-num">۱</span>
+                            <div class="process-body">
+                                <h4>تحقیق با کاربر</h4>
+                                <p>مصاحبه با چند کاربر واقعی و دیدن مشکل با چشم خودشان.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="process-num">۲</span>
+                            <div class="process-body">
+                                <h4>وایرفریم</h4>
+                                <p>چیدمان صفحه روی کاغذ و فیگما، پیش از هر رنگ و فونت.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="process-num">۳</span>
+                            <div class="process-body">
+                                <h4>پروتوتایپ و تست</h4>
+                                <p>نسخه قابل کلیک و تست با کاربر، پیش از نوشتن کد.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="process-num">۴</span>
+                            <div class="process-body">
+                                <h4>تحویل به توسعه</h4>
+                                <p>مشخصات دقیق و کامپوننت آماده، همراه با پاسخ به سوال‌های تیم توسعه.</p>
+                            </div>
+                        </li>
+                    </ol>
                 </div>
                 <div class="profile-image">
                     <img src="images/profile-placeholder.jpg" alt="تصویر پروفایل">
@@ -56,6 +170,7 @@
                         <div class="skill-percentage">۹۲٪</div>
                     </div>
                     <div class="skill-name">فیگما</div>
+                    <div class="skill-note">دیزاین سیستم و کامپوننت</div>
                 </div>
                 <div class="skill-card">
                     <div class="skill-circle">
@@ -68,6 +183,7 @@
                         <div class="skill-percentage">۸۸٪</div>
                     </div>
                     <div class="skill-name">طراحی رابط کاربری</div>
+                    <div class="skill-note">چیدمان و تایپوگرافی فارسی</div>
                 </div>
                 <div class="skill-card">
                     <div class="skill-circle">
@@ -80,6 +196,7 @@
                         <div class="skill-percentage">۹۵٪</div>
                     </div>
                     <div class="skill-name">پروتوتایپ و وایرفریم</div>
+                    <div class="skill-note">جریان کار و تست تعاملی</div>
                 </div>
                 <div class="skill-card">
                     <div class="skill-circle">
@@ -92,6 +209,7 @@
                         <div class="skill-percentage">۸۰٪</div>
                     </div>
                     <div class="skill-name">تحقیق کاربر</div>
+                    <div class="skill-note">مصاحبه و تست کاربردپذیری</div>
                 </div>
                 <div class="skill-card">
                     <div class="skill-circle">
@@ -104,6 +222,7 @@
                         <div class="skill-percentage">۷۸٪</div>
                     </div>
                     <div class="skill-name">موشن دیزاین</div>
+                    <div class="skill-note">حرکت و گذر بین صفحه‌ها</div>
                 </div>
                 <div class="skill-card">
                     <div class="skill-circle">
@@ -116,50 +235,7 @@
                         <div class="skill-percentage">۷۰٪</div>
                     </div>
                     <div class="skill-name">اچ‌تی‌ام‌ال و سی‌اس‌اس</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- نمونه کارها -->
-    <section class="portfolio" id="portfolio">
-        <div class="container">
-            <h2 class="section-title">نمونه کارها</h2>
-            <div class="portfolio-grid">
-                <div class="portfolio-item">
-                    <img src="images/portfolio1-placeholder.jpg" alt="پروژه اول">
-                    <div class="portfolio-overlay">
-                        <h3>اپلیکیشن بانکی</h3>
-                        <p>بازطراحی تجربه کاربری اپلیکیشن موبایل بانک</p>
-                    </div>
-                </div>
-                <div class="portfolio-item">
-                    <img src="images/portfolio2-placeholder.jpg" alt="پروژه دوم">
-                    <div class="portfolio-overlay">
-                        <h3>فروشگاه آنلاین</h3>
-                        <p>طراحی رابط کاربری و مسیر خرید فروشگاه اینترنتی</p>
-                    </div>
-                </div>
-                <div class="portfolio-item">
-                    <img src="images/portfolio3-placeholder.jpg" alt="پروژه سوم">
-                    <div class="portfolio-overlay">
-                        <h3>داشبورد مدیریتی</h3>
-                        <p>دیزاین سیستم و داشبورد تحلیلی برای مدیران</p>
-                    </div>
-                </div>
-                <div class="portfolio-item">
-                    <img src="images/portfolio4-placeholder.jpg" alt="پروژه چهارم">
-                    <div class="portfolio-overlay">
-                        <h3>سیستم رزرواسیون</h3>
-                        <p>طراحی جریان رزرو آنلاین هتل و پرواز</p>
-                    </div>
-                </div>
-                <div class="portfolio-item">
-                    <img src="images/portfolio5-placeholder.jpg" alt="پروژه پنجم">
-                    <div class="portfolio-overlay">
-                        <h3>شبکه اجتماعی</h3>
-                        <p>طراحی تجربه کاربری شبکه اجتماعی محلی</p>
-                    </div>
+                    <div class="skill-note">پیاده‌سازی طرح در مرورگر</div>
                 </div>
             </div>
         </div>
@@ -174,16 +250,19 @@
                     <div class="timeline-date">۱۴۰۱ - اکنون</div>
                     <h3 class="timeline-title">طراح ارشد محصول</h3>
                     <p class="timeline-company">استودیو تجربه کاربری آوا</p>
+                    <p class="timeline-note">دیزاین سیستم ۴۰ کامپوننتی برای سه محصول؛ زمان تحویل طرح به توسعه نصف شد.</p>
                 </div>
                 <div class="experience-card">
                     <div class="timeline-date">۱۳۹۹ - ۱۴۰۱</div>
                     <h3 class="timeline-title">طراح رابط کاربری</h3>
                     <p class="timeline-company">استارتاپ فین‌تک زرین</p>
+                    <p class="timeline-note">مسیر انتقال وجه از ۷ مرحله به ۳ مرحله؛ خطا در تست کاربر نصف شد.</p>
                 </div>
                 <div class="experience-card">
                     <div class="timeline-date">۱۳۹۷ - ۱۳۹۹</div>
                     <h3 class="timeline-title">طراح گرافیک</h3>
                     <p class="timeline-company">آژانس تبلیغاتی رنگین</p>
+                    <p class="timeline-note">هویت بصری ۸ برند کوچک؛ دو تا هنوز با همان لوگو کار می‌کنند.</p>
                 </div>
             </div>
         </div>
@@ -197,6 +276,7 @@
                 <div class="contact-info">
                     <h3>بیایید با هم کار کنیم</h3>
                     <p>اگر پروژه‌ای دارید که نیاز به طراحی دارد، خوشحال می‌شوم درباره آن صحبت کنیم. فرم را پر کنید تا در اسرع وقت با شما تماس بگیرم.</p>
+                    <p class="contact-availability">معمولاً ظرف یک روز جواب می‌دهم؛ برای پروژه جدید از بهمن ۱۴۰۵ وقت دارم.</p>
                 </div>
                 <form class="contact-form">
                     <div class="form-group">
