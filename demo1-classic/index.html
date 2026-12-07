@@ -7,18 +7,52 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- دکمه تغییر تم -->
-    <button class="theme-toggle" id="themeToggle" aria-label="تغییر تم">🌙</button>
+    <!-- نوار بالا: نام، پیوند بخش‌ها، دکمه تم -->
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="brand" href="#top">رستا <span>؛ علی محمدی</span></a>
+            <nav class="topnav">
+                <a href="#about">درباره من</a>
+                <a href="#experience">سوابق کاری</a>
+                <a href="#skills">مهارت‌ها</a>
+                <a href="#portfolio">نمونه کارها</a>
+                <a href="#contact">تماس با من</a>
+            </nav>
+            <button class="theme-toggle" id="themeToggle" aria-label="تغییر تم">🌙</button>
+        </div>
+    </header>
 
     <!-- بخش معرفی -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1>علی محمدی</h1>
-            <p class="job-title">توسعه‌دهنده فرانت‌اند ارشد</p>
-            <div class="contact-buttons">
-                <a href="#contact" class="btn btn-primary">تماس با من</a>
-                <a href="#portfolio" class="btn btn-outline">نمونه کارها</a>
+    <section class="hero" id="top">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <p class="hero-eyebrow">رزومه — نسخه کلاسیک</p>
+                <h1>علی محمدی</h1>
+                <p class="job-title">توسعه‌دهنده فرانت‌اند ارشد</p>
+                <p class="hero-pitch">هشت سال است که برای فروشگاه‌های اینترنتی و پنل‌های مدیریتی فرانت‌اند می‌سازم؛ کارم را با سرعت لود و کد تمیز می‌سنجم، نه با تعداد تکنولوژی‌ها.</p>
+                <div class="contact-buttons">
+                    <a href="#contact" class="btn btn-primary">تماس با من</a>
+                    <a href="#portfolio" class="btn btn-outline">نمونه کارها</a>
+                </div>
+                <dl class="hero-facts">
+                    <div class="fact">
+                        <dt>سال تجربه</dt>
+                        <dd>۸+</dd>
+                    </div>
+                    <div class="fact">
+                        <dt>پروژه تحویل‌شده</dt>
+                        <dd>۳۵+</dd>
+                    </div>
+                    <div class="fact">
+                        <dt>مشتری و تیم</dt>
+                        <dd>۱۲</dd>
+                    </div>
+                </dl>
             </div>
+            <figure class="hero-photo">
+                <img src="images/profile-placeholder.jpg" alt="تصویر پروفایل">
+                <figcaption>علی محمدی — تهران</figcaption>
+            </figure>
         </div>
     </section>
 
@@ -26,13 +60,55 @@
     <section class="about" id="about">
         <div class="container">
             <h2 class="section-title">درباره من</h2>
-            <div class="about-content">
-                <div class="profile-image">
-                    <img src="images/profile-placeholder.jpg" alt="تصویر پروفایل">
+            <div class="about-text">
+                <p>هشت سال است که فرانت‌اند کار می‌کنم و سه سال گذشته را بیشتر روی فروشگاه‌های اینترنتی و پنل‌های مدیریتی گذرانده‌ام. کاری که بیشتر از همه به آن افتخار می‌کنم، بازطراحی فروشگاه یک برند پوشاک بود؛ سرعت لود صفحه اصلی را از ۹ ثانیه به زیر ۲ ثانیه رساندیم و نرخ تبدیل سبد خرید دو برابر شد.</p>
+                <p>به کد تمیز و قابل نگهداری وسواس دارم و در تیم معمولاً من هستم که کدهای بقیه را بازبینی می‌کنم. وقتی سر کار نیستم، سرگرمی‌ام ور رفتن با فریم‌ورک‌های جدید است؛ بیشترشان را بعد از یک هفته کنار می‌گذارم، ولی همان یک هفته معمولاً یک چیز تازه یادم می‌دهد.</p>
+            </div>
+            <ul class="principles">
+                <li>
+                    <h3>کد تمیز</h3>
+                    <p>کدی که شش ماه بعد هم بشود خواندش؛ بدون ترفندهای پنهان.</p>
+                </li>
+                <li>
+                    <h3>سرعت لود</h3>
+                    <p>صفحه‌ای که دیر باز شود، مشتری را از دست داده؛ بقیه‌اش فرع است.</p>
+                </li>
+                <li>
+                    <h3>بازبینی کد</h3>
+                    <p>دو چشم بیشتر، باگ کمتر؛ بازبینی را کار اضافه نمی‌دانم.</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- سوابق کاری -->
+    <section class="experience" id="experience">
+        <div class="container">
+            <h2 class="section-title">سوابق کاری</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">۱۴۰۲ - اکنون</div>
+                        <h3 class="timeline-title">توسعه‌دهنده ارشد فرانت‌اند</h3>
+                        <p class="timeline-company">شرکت فناوری اطلاعات نوین</p>
+                        <p class="timeline-note">بازطراحی فروشگاه پوشاک؛ لود ۹ ثانیه به زیر ۲ ثانیه، تبدیل سبد خرید دو برابر.</p>
+                    </div>
                 </div>
-                <div class="about-text">
-                    <p>هشت سال است که فرانت‌اند کار می‌کنم و سه سال گذشته را بیشتر روی فروشگاه‌های اینترنتی و پنل‌های مدیریتی گذرانده‌ام. کاری که بیشتر از همه به آن افتخار می‌کنم، بازطراحی فروشگاه یک برند پوشاک بود؛ سرعت لود صفحه اصلی را از ۹ ثانیه به زیر ۲ ثانیه رساندیم و نرخ تبدیل سبد خرید دو برابر شد.</p>
-                    <p>به کد تمیز و قابل نگهداری وسواس دارم و در تیم معمولاً من هستم که کدهای بقیه را بازبینی می‌کنم. وقتی سر کار نیستم، سرگرمی‌ام ور رفتن با فریم‌ورک‌های جدید است؛ بیشترشان را بعد از یک هفته کنار می‌گذارم، ولی همان یک هفته معمولاً یک چیز تازه یادم می‌دهد.</p>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">۱۳۹۹ - ۱۴۰۲</div>
+                        <h3 class="timeline-title">توسعه‌دهنده فرانت‌اند</h3>
+                        <p class="timeline-company">استارتاپ دیجیتال پیشرو</p>
+                        <p class="timeline-note">ساخت پنل مدیریت فروش با نمودارهای زنده؛ گزارش‌گیری تیم فروش از یک روز به چند دقیقه رسید.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">۱۳۹۷ - ۱۳۹۹</div>
+                        <h3 class="timeline-title">طراح و توسعه‌دهنده وب</h3>
+                        <p class="timeline-company">آژانس طراحی خلاق</p>
+                        <p class="timeline-note">طراحی و اجرای ۱۵ وب‌سایت شرکتی؛ بیشترشان هنوز با همان ساختار کار می‌کنند.</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -42,6 +118,7 @@
     <section class="skills" id="skills">
         <div class="container">
             <h2 class="section-title">مهارت‌ها</h2>
+            <h3 class="skills-group-title">زبان‌ها و فریم‌ورک‌ها</h3>
             <div class="skills-grid">
                 <div class="skill-card">
                     <div class="skill-name">جاوااسکریپت</div>
@@ -56,12 +133,6 @@
                     </div>
                 </div>
                 <div class="skill-card">
-                    <div class="skill-name">اچ‌تی‌ام‌ال و سی‌اس‌اس</div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 98%"></div>
-                    </div>
-                </div>
-                <div class="skill-card">
                     <div class="skill-name">تایپ‌اسکریپت</div>
                     <div class="skill-bar">
                         <div class="skill-progress" style="width: 85%"></div>
@@ -73,10 +144,31 @@
                         <div class="skill-progress" style="width: 80%"></div>
                     </div>
                 </div>
+            </div>
+            <h3 class="skills-group-title">ابزارها</h3>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-name">اچ‌تی‌ام‌ال و سی‌اس‌اس</div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 98%"></div>
+                    </div>
+                </div>
                 <div class="skill-card">
                     <div class="skill-name">نود جی‌اس</div>
                     <div class="skill-bar">
                         <div class="skill-progress" style="width: 75%"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-name">گیت</div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 88%"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-name">ویت</div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 82%"></div>
                     </div>
                 </div>
             </div>
@@ -88,57 +180,30 @@
         <div class="container">
             <h2 class="section-title">نمونه کارها</h2>
             <div class="portfolio-grid">
-                <div class="portfolio-item">
+                <article class="portfolio-item">
                     <img src="images/portfolio1-placeholder.jpg" alt="پروژه اول">
-                    <div class="portfolio-overlay">
+                    <div class="portfolio-body">
                         <h3>فروشگاه آنلاین</h3>
-                        <p>طراحی و توسعه فروشگاه اینترنتی</p>
+                        <p>بازطراحی کامل فروشگاه پوشاک؛ لود صفحه اصلی از ۹ ثانیه به زیر ۲ ثانیه رسید.</p>
+                        <span class="portfolio-tag">ری‌اکت</span>
                     </div>
-                </div>
-                <div class="portfolio-item">
+                </article>
+                <article class="portfolio-item">
                     <img src="images/portfolio2-placeholder.jpg" alt="پروژه دوم">
-                    <div class="portfolio-overlay">
+                    <div class="portfolio-body">
                         <h3>داشبورد مدیریتی</h3>
-                        <p>پنل مدیریت با نمودارهای تعاملی</p>
+                        <p>پنل فروش با نمودار زنده و خروجی اکسل؛ گزارش‌گیری از یک روز به چند دقیقه رسید.</p>
+                        <span class="portfolio-tag">تایپ‌اسکریپت</span>
                     </div>
-                </div>
-                <div class="portfolio-item">
+                </article>
+                <article class="portfolio-item">
                     <img src="images/portfolio3-placeholder.jpg" alt="پروژه سوم">
-                    <div class="portfolio-overlay">
+                    <div class="portfolio-body">
                         <h3>اپلیکیشن موبایل</h3>
-                        <p>وب‌اپلیکیشن واکنش‌گرا</p>
+                        <p>وب‌اپ سفارش غذا؛ واکنش‌گرا، با حالت آفلاین برای منو و سبد خرید.</p>
+                        <span class="portfolio-tag">ویو جی‌اس</span>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- سوابق کاری -->
-    <section class="experience" id="experience">
-        <div class="container">
-            <h2 class="section-title">سوابق کاری</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <div class="timeline-date">۱۴۰۲ - اکنون</div>
-                        <h3 class="timeline-title">توسعه‌دهنده ارشد فرانت‌اند</h3>
-                        <p class="timeline-company">شرکت فناوری اطلاعات نوین</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <div class="timeline-date">۱۳۹۹ - ۱۴۰۲</div>
-                        <h3 class="timeline-title">توسعه‌دهنده فرانت‌اند</h3>
-                        <p class="timeline-company">استارتاپ دیجیتال پیشرو</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <div class="timeline-date">۱۳۹۷ - ۱۳۹۹</div>
-                        <h3 class="timeline-title">طراح و توسعه‌دهنده وب</h3>
-                        <p class="timeline-company">آژانس طراحی خلاق</p>
-                    </div>
-                </div>
+                </article>
             </div>
         </div>
     </section>
@@ -147,6 +212,7 @@
     <section class="contact" id="contact">
         <div class="container">
             <h2 class="section-title">تماس با من</h2>
+            <p class="contact-note">معمولاً ظرف یک روز کاری جواب می‌دهم؛ برای پروژه‌های فوری، در پیام بنویسید.</p>
             <form class="contact-form">
                 <div class="form-group">
                     <label for="name">نام و نام خانوادگی</label>
