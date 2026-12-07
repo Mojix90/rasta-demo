@@ -1,7 +1,7 @@
 'use strict';
 
 // رستا - دمو کلاسیک
-// تم روشن/تاریک با ذخیره انتخاب کاربر + اسکرول نرم
+// تم روشن/تاریک با ذخیره انتخاب کاربر + اسکرول نرم + مشخص کردن بخش فعال در نوار بالا
 
 document.addEventListener('DOMContentLoaded', function () {
     var themeToggle = document.getElementById('themeToggle');
@@ -32,4 +32,24 @@ document.addEventListener('DOMContentLoaded', function () {
             target.scrollIntoView({ behavior: 'smooth' });
         });
     });
+
+    // بخش فعال: پیوند همان بخشی که روی صفحه است، در نوار بالا رنگی شود
+    var navLinks = document.querySelectorAll('.topnav a');
+    var sections = [];
+    navLinks.forEach(function (link) {
+        var section = document.querySelector(link.getAttribute('href'));
+        if (section) sections.push({ link: link, section: section });
+    });
+
+    function markActiveSection() {
+        var current = sections[0];
+        sections.forEach(function (item) {
+            if (item.section.getBoundingClientRect().top <= 120) current = item;
+        });
+        navLinks.forEach(function (link) { link.classList.remove('active'); });
+        if (current) current.link.classList.add('active');
+    }
+
+    markActiveSection();
+    window.addEventListener('scroll', markActiveSection, { passive: true });
 });
