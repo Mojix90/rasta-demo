@@ -107,29 +107,47 @@ body {
 .hero-content .job-title {
   font-size: 1.5rem;
   color: var(--text-secondary);
-  margin-bottom: 50px;
+  margin-bottom: 12px;
   font-weight: 300;
 }
 
-.contact-buttons {
+.hero-meta {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin-bottom: 60px;
+  font-weight: 300;
+}
+
+/* فهرست شماره‌دار بخش‌ها */
+.hero-index {
+  max-width: 420px;
+}
+
+.hero-index-item {
   display: flex;
-  gap: 30px;
-}
-
-.btn {
-  padding: 15px 35px;
+  gap: 20px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-color);
   text-decoration: none;
-  font-weight: 500;
-  font-size: 1rem;
-  transition: all 0.3s ease;
-  display: inline-block;
-  border: 1px solid var(--primary-color);
-  color: var(--primary-color);
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  font-weight: 400;
+  transition: padding 0.3s ease;
 }
 
-.btn:hover {
-  background: var(--primary-color);
-  color: var(--bg-color);
+.hero-index-item:first-child {
+  border-top: 1px solid var(--border-color);
+}
+
+.hero-index-item:hover {
+  padding-right: 8px;
+}
+
+.hero-index-number {
+  color: var(--text-secondary);
+  font-weight: 300;
+  font-size: 0.95rem;
 }
 
 section {
@@ -219,6 +237,20 @@ section {
   margin-top: 15px;
 }
 
+.portfolio-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+}
+
+.portfolio-meta {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-weight: 300;
+  white-space: nowrap;
+}
+
 .portfolio-info h3 {
   font-size: 1.3rem;
   font-weight: 500;
@@ -272,8 +304,22 @@ section {
   font-size: 1.1rem;
 }
 
+.timeline-note {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin-top: 8px;
+  line-height: 1.9;
+}
+
 .contact {
   border-top: 1px solid var(--border-color);
+}
+
+.contact-note {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  margin-bottom: 40px;
+  max-width: 600px;
 }
 
 .contact-form {
