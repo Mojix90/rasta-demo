@@ -1,3 +1,4 @@
+/* Rasta 2.0.0 */
 /* رستا - دمو مدرن | تایپوگرافی خیلی بزرگ و رنگ آبی برقی؛ برای اینکه صفحه از همان نگاه اول جسورانه به نظر برسد */
 
 @font-face {
@@ -43,16 +44,32 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'RastaDigits';
+  src: local('Segoe UI'), local('Roboto'), local('Arial'), local('DejaVu Sans');
+  unicode-range: U+0025, U+002B, U+0030-0039;
+}
+
+html[lang="en"] {
+  --font-family: 'RastaDigits', 'IRANSansXFaNum', sans-serif;
+}
+
 :root {
   --primary-color: #0a0a0a;
   --secondary-color: #1a1a1a;
   --accent-color: #0066ff;
+  --accent-rgb: 0, 102, 255;
+  --accent-hover: #0052cc;
   --bg-color: #ffffff;
   --card-bg: #f8f9fa;
   --text-primary: #0a0a0a;
-  --text-secondary: #6c757d;
+  --text-secondary: #5f6a72;
   --border-color: #e9ecef;
   --shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  --radius-s: 10px;
+  --radius-m: 14px;
+  --radius-l: 20px;
+  --radius-pill: 50px;
   --font-family: 'IRANSansXFaNum', sans-serif;
 }
 
@@ -60,6 +77,8 @@
   --primary-color: #ffffff;
   --secondary-color: #e0e0e0;
   --accent-color: #3385ff;
+  --accent-rgb: 51, 133, 255;
+  --accent-hover: #1a75ff;
   --bg-color: #0a0a0a;
   --card-bg: #1a1a1a;
   --text-primary: #ffffff;
@@ -92,7 +111,6 @@ body {
   background-color: var(--bg-color);
   color: var(--text-primary);
   line-height: 1.6;
-  direction: rtl;
   overflow-x: hidden;
 }
 
@@ -100,6 +118,39 @@ body {
   max-width: 1400px;
   margin: 0 auto;
   padding: 0 40px;
+}
+
+/* لینک پرش برای صفحه‌کلید؛ فقط با فوکوس دیده می‌شود */
+.skip-link {
+  position: absolute;
+  top: -70px;
+  inset-inline-start: 16px;
+  z-index: 2000;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--text-primary);
+  color: var(--bg-color);
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+.skip-link:focus { top: 12px; }
+
+/* توضیح زیر فرم تماس و پیام وضعیت ارسال */
+.form-note {
+  margin-top: 16px;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.9;
+  text-align: center;
+}
+.form-status {
+  margin-top: 8px;
+  min-height: 1.6em;
+  color: var(--accent-color);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-align: center;
 }
 
 /* نوار بالا: چسبان و باریک */
@@ -115,7 +166,7 @@ body {
 .topbar-inner {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
   height: 64px;
 }
 
@@ -125,18 +176,19 @@ body {
   color: var(--primary-color);
   text-decoration: none;
   white-space: nowrap;
-  margin-left: auto;
+  margin-inline-end: auto;
 }
 
 .topbar-inner .topbar-cta {
   padding: 10px 24px;
   font-size: 0.95rem;
-  border-radius: 50px;
+  border-radius: var(--radius-pill);
   white-space: nowrap;
 }
 
 /* دکمه تم، داخل نوار بالا */
 .theme-toggle {
+  color: var(--text-primary);
   width: 42px;
   height: 42px;
   border-radius: 50%;
@@ -169,7 +221,7 @@ body {
   content: '';
   position: absolute;
   top: -50%;
-  right: -20%;
+  inset-inline-start: -20%;
   width: 800px;
   height: 800px;
   background: radial-gradient(circle, var(--accent-color) 0%, transparent 70%);
@@ -192,7 +244,7 @@ body {
   align-items: center;
   border: 1px solid var(--accent-color);
   color: var(--accent-color);
-  border-radius: 50px;
+  border-radius: var(--radius-pill);
   padding: 8px 18px;
   font-weight: 700;
   font-size: 0.95rem;
@@ -205,7 +257,7 @@ body {
   height: 8px;
   border-radius: 50%;
   background: var(--accent-color);
-  margin-left: 10px;
+  margin-inline-end: 10px;
 }
 
 .hero-content h1 {
@@ -213,17 +265,14 @@ body {
   font-weight: 900;
   line-height: 1.1;
   margin-bottom: 20px;
-  background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--primary-color);
 }
 
 .hero-content .job-title {
   font-size: 2rem;
   color: var(--text-secondary);
   margin-bottom: 40px;
-  font-weight: 300;
+  font-weight: 400;
 }
 
 .contact-buttons {
@@ -234,7 +283,7 @@ body {
 
 .btn {
   padding: 18px 40px;
-  border-radius: 50px;
+  border-radius: var(--radius-pill);
   text-decoration: none;
   font-weight: 700;
   font-size: 1.1rem;
@@ -246,15 +295,16 @@ body {
 .btn-primary {
   background: var(--accent-color);
   color: white;
-  box-shadow: 0 8px 30px rgba(0, 102, 255, 0.3);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
 }
 
 .btn-primary:hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 40px rgba(0, 102, 255, 0.5);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.22);
 }
 
 .btn-outline {
+  background: transparent;
   border-color: var(--accent-color);
   color: var(--accent-color);
 }
@@ -286,8 +336,11 @@ body {
   color: var(--text-secondary);
 }
 
+html[dir="rtl"] .hero-stat dd { direction: ltr; unicode-bidi: isolate; text-align: right; }
+
 /* نوار متحرک: خط بی‌نهایت با مکث روی هاور */
 .marquee {
+  direction: ltr;
   background: var(--accent-color);
   color: white;
   padding: 18px 0;
@@ -337,7 +390,7 @@ body {
 .portfolio-item {
   position: relative;
   overflow: hidden;
-  border-radius: 15px;
+  border-radius: var(--radius-m);
   box-shadow: var(--shadow);
   transition: transform 0.3s ease;
 }
@@ -369,7 +422,7 @@ body {
 .portfolio-number {
   position: absolute;
   top: 20px;
-  right: 20px;
+  inset-inline-start: 20px;
   z-index: 2;
   width: 52px;
   height: 52px;
@@ -408,7 +461,7 @@ body {
   margin-top: 10px;
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--accent-color);
+  color: color-mix(in srgb, var(--accent-color) 45%, white);
   opacity: 1;
 }
 
@@ -436,7 +489,7 @@ body {
   width: 100%;
   aspect-ratio: 3/4;
   background: var(--bg-color);
-  border-radius: 20px;
+  border-radius: var(--radius-l);
   overflow: hidden;
   position: relative;
   box-shadow: var(--shadow);
@@ -580,9 +633,9 @@ body {
 .experience-card {
   background: var(--card-bg);
   padding: 40px;
-  border-radius: 20px;
+  border-radius: var(--radius-l);
   box-shadow: var(--shadow);
-  border-right: 5px solid var(--accent-color);
+  border-inline-start: 5px solid var(--accent-color);
   transition: transform 0.3s ease;
 }
 
@@ -661,7 +714,7 @@ body {
 .contact-form {
   background: var(--card-bg);
   padding: 40px;
-  border-radius: 20px;
+  border-radius: var(--radius-l);
 }
 
 .form-group {
@@ -681,7 +734,7 @@ body {
   width: 100%;
   padding: 15px;
   border: 2px solid var(--border-color);
-  border-radius: 10px;
+  border-radius: var(--radius-s);
   background: var(--bg-color);
   color: var(--text-primary);
   font-family: var(--font-family);
@@ -691,9 +744,10 @@ body {
 
 .form-group input:focus,
 .form-group textarea:focus {
-  outline: none;
+  outline: 2px solid var(--accent-color);
+  outline-offset: 1px;
   border-color: var(--accent-color);
-  box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.12);
 }
 
 .form-group textarea {
@@ -707,7 +761,7 @@ body {
   background: var(--accent-color);
   color: white;
   border: none;
-  border-radius: 10px;
+  border-radius: var(--radius-s);
   font-size: 1.2rem;
   font-weight: 700;
   cursor: pointer;
@@ -715,16 +769,16 @@ body {
 }
 
 .submit-btn:hover {
-  background: #0052cc;
+  background: var(--accent-hover);
   transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(0, 102, 255, 0.4);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
 }
 
 .footer {
   padding: 40px 0;
   text-align: center;
   background: var(--secondary-color);
-  color: var(--text-secondary);
+  color: #adb5bd;
 }
 
 /* ریسپانسیو */
@@ -793,8 +847,975 @@ body {
     font-size: 1.1rem;
   }
 
+  .topbar-inner {
+    gap: 8px;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .brand {
+    font-size: 1rem;
+  }
+
+  .topbar-nav a {
+    font-size: 0.92rem;
+  }
+
+  .topbar-inner .topbar-cta {
+    display: none;
+  }
+
+  .color-swatches {
+    gap: 4px;
+    padding: 5px 7px;
+  }
+
+  .lang-toggle {
+    min-width: 38px;
+    height: 36px;
+    padding: 0 8px;
+    font-size: 0.88rem;
+  }
+
+  .theme-toggle {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+
+  .contact-card-main {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .blog-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .post h1 {
+    font-size: 2rem;
+  }
+
+  .post-author {
+    flex-wrap: wrap;
+  }
+
   .topbar-inner .topbar-cta {
     padding: 8px 16px;
     font-size: 0.85rem;
+  }
+}
+
+/* رنگ‌های قالب: آبی پیش‌فرض است، بقیه با data-color عوض می‌شوند */
+html[data-color="violet"] {
+  --accent-color: #7c3aed;
+  --accent-rgb: 124, 58, 237;
+  --accent-hover: #6d28d9;
+}
+
+html[data-color="rose"] {
+  --accent-color: #d61c5c;
+  --accent-rgb: 214, 28, 92;
+  --accent-hover: #be185d;
+}
+
+html[data-color="green"] {
+  --accent-color: #047857;
+  --accent-rgb: 4, 120, 87;
+  --accent-hover: #065f46;
+}
+
+/* در تم تاریک رنگ‌ها روشن‌ترند تا روی مشکی خوانا بمانند */
+html[data-theme="dark"][data-color="violet"] {
+  --accent-color: #a78bfa;
+  --accent-rgb: 167, 139, 250;
+  --accent-hover: #8b5cf6;
+}
+
+html[data-theme="dark"][data-color="rose"] {
+  --accent-color: #fb7185;
+  --accent-rgb: 251, 113, 133;
+  --accent-hover: #f43f5e;
+}
+
+html[data-theme="dark"][data-color="green"] {
+  --accent-color: #34d399;
+  --accent-rgb: 52, 211, 153;
+  --accent-hover: #10b981;
+}
+
+html[data-theme="dark"] .btn-primary,
+html[data-theme="dark"] .submit-btn,
+html[data-theme="dark"] .process-num,
+html[data-theme="dark"] .marquee,
+html[data-theme="dark"] .btn-outline:hover {
+  color: #0b0b10;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* لینک وبلاگ در نوار بالا */
+.topbar-nav a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 8px 4px;
+  border-bottom: 3px solid transparent;
+  transition: color 0.25s ease, border-color 0.25s ease;
+  white-space: nowrap;
+}
+
+.topbar-nav a:hover {
+  color: var(--accent-color);
+}
+
+.topbar-nav a.active {
+  color: var(--primary-color);
+  border-bottom-color: var(--accent-color);
+}
+
+/* انتخاب رنگ: چهار دایره کوچک کنار دکمه تم */
+.color-swatches {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: var(--bg-color);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+.swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  padding: 3px;
+  background-clip: content-box;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.swatch:hover {
+  transform: scale(1.2);
+}
+
+.swatch.active {
+  box-shadow: 0 0 0 2px var(--bg-color), 0 0 0 4px var(--text-primary);
+}
+
+.swatch-blue { background: #0066ff; }
+.swatch-violet { background: #7c3aed; }
+.swatch-rose { background: #d61c5c; }
+.swatch-green { background: #047857; }
+
+/* دکمه زبان */
+.lang-toggle {
+  min-width: 46px;
+  height: 42px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-color);
+  border: 2px solid var(--border-color);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.lang-toggle:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+  transform: translateY(-2px);
+}
+
+/* کارت تماس زیر متن بخش تماس */
+.contact-card {
+  margin-top: 40px;
+  background: var(--card-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-top: 5px solid var(--accent-color);
+  border-radius: var(--radius-l);
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+
+.contact-card-main {
+  display: flex;
+  gap: 26px;
+  align-items: center;
+}
+
+.contact-qr {
+  width: 132px;
+  height: 132px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border-radius: var(--radius-m);
+  padding: 8px;
+  box-shadow: inset 0 0 0 1px var(--border-color);
+}
+
+.contact-qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.contact-card-body {
+  min-width: 0;
+}
+
+.contact-card-body h4 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--primary-color);
+  margin-bottom: 4px;
+}
+
+.contact-info .contact-card-hint {
+  font-size: 0.98rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  opacity: 1;
+  margin-bottom: 16px;
+}
+
+.contact-rows {
+  display: grid;
+  gap: 8px;
+}
+
+.contact-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.contact-row dt {
+  min-width: 52px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent-color);
+}
+
+.contact-row dd {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.ltr-text {
+  direction: ltr;
+  unicode-bidi: embed;
+}
+
+.contact-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px dashed var(--border-color);
+}
+
+.contact-card-btn {
+  padding: 13px 28px;
+  font-size: 1rem;
+  font-family: var(--font-family);
+  cursor: pointer;
+}
+
+/* وبلاگ: سربرگ و فهرست نوشته‌ها */
+.blog-hero {
+  padding: 80px 0 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.blog-hero h1 {
+  font-size: 4.5rem;
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 18px;
+  color: var(--primary-color);
+}
+
+.blog-lead {
+  font-size: 1.25rem;
+  line-height: 2;
+  color: var(--text-secondary);
+  max-width: 720px;
+}
+
+.blog-list {
+  padding: 50px 0 120px;
+}
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.blog-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+}
+
+.blog-card:hover {
+  transform: translateY(-8px);
+}
+
+.blog-card-media {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.blog-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.blog-card:hover .blog-card-media img {
+  transform: scale(1.06);
+}
+
+.blog-card-body {
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.blog-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--accent-color);
+  margin-bottom: 14px;
+}
+
+.blog-meta-sep {
+  color: var(--text-secondary);
+}
+
+.blog-card h2 {
+  font-size: 1.35rem;
+  line-height: 1.7;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.blog-card h2 a {
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.blog-card h2 a:hover {
+  color: var(--accent-color);
+}
+
+.blog-excerpt {
+  font-size: 1.02rem;
+  line-height: 1.95;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.blog-more {
+  margin-top: auto;
+  color: var(--accent-color);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.blog-more:hover {
+  text-decoration: underline;
+}
+
+/* صفحه نوشته */
+.post {
+  padding: 60px 0 110px;
+}
+
+.post-inner {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.post-back {
+  display: inline-block;
+  color: var(--accent-color);
+  font-weight: 800;
+  text-decoration: none;
+  margin-bottom: 30px;
+}
+
+.post-back:hover {
+  text-decoration: underline;
+}
+
+.post h1 {
+  font-size: 2.7rem;
+  font-weight: 900;
+  line-height: 1.5;
+  color: var(--primary-color);
+  margin-bottom: 20px;
+}
+
+.post-lead {
+  font-size: 1.25rem;
+  line-height: 2;
+  color: var(--text-secondary);
+  margin-bottom: 36px;
+}
+
+.post-media {
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  margin-bottom: 44px;
+}
+
+.post-media img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.post-body h2 {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--primary-color);
+  margin: 44px 0 16px;
+  padding-inline-start: 16px;
+  border-inline-start: 5px solid var(--accent-color);
+}
+
+.post-body p {
+  font-size: 1.13rem;
+  line-height: 2.1;
+  color: var(--text-primary);
+  margin-bottom: 22px;
+}
+
+.post-body ul {
+  margin: 0 0 24px;
+  padding-inline-start: 24px;
+}
+
+.post-body li {
+  font-size: 1.1rem;
+  line-height: 2;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.post-body li::marker {
+  color: var(--accent-color);
+}
+
+.post-body blockquote {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 2;
+  color: var(--primary-color);
+  background: var(--card-bg);
+  border-inline-start: 5px solid var(--accent-color);
+  border-radius: var(--radius-m);
+  padding: 24px 28px;
+  margin: 36px 0;
+}
+
+/* کارت نویسنده ته نوشته */
+.post-author {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 60px;
+  padding: 24px 28px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-l);
+}
+
+.post-author img {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.post-author-name {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--primary-color);
+}
+
+.post-author-role {
+  font-size: 0.98rem;
+  color: var(--text-secondary);
+}
+
+.post-author-btn {
+  margin-inline-start: auto;
+  padding: 12px 26px;
+  font-size: 0.98rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+  .blog-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .blog-hero h1 {
+    font-size: 3.2rem;
+  }
+}
+
+/* چاپ: رزومه تمیز تک‌ستونه روی A4 */
+/* فوکوس صفحه‌کلید و کاهش حرکت */
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 13mm;
+  }
+
+  html,
+  html[data-theme="dark"],
+  html[data-color] {
+    --primary-color: #000000;
+    --secondary-color: #222222;
+    --accent-color: #333333;
+    --accent-rgb: 51, 51, 51;
+    --accent-hover: #000000;
+    --bg-color: #ffffff;
+    --card-bg: #ffffff;
+    --text-primary: #000000;
+    --text-secondary: #333333;
+    --border-color: #cccccc;
+    --shadow: none;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+
+  .container {
+    max-width: none;
+    padding: 0 4px;
+  }
+
+  .hero {
+    display: block;
+  }
+
+  /* کنترل‌ها و تزئینات چاپ نمی‌شوند */
+  .topbar,
+  .skip-link,
+  .marquee,
+  .contact-buttons,
+  .contact-form,
+  .contact-card-actions,
+  .contact-lead,
+  .profile-image,
+  .footer,
+  .post-back,
+  .blog-more,
+  .blog-card-media,
+  .post-author-btn,
+  .hero-badge {
+    display: none !important;
+  }
+
+  section,
+  .hero,
+  .portfolio,
+  .about,
+  .skills,
+  .experience,
+  .contact {
+    padding: 6px 0;
+    background: #ffffff !important;
+    color: #000000;
+    min-height: 0;
+  }
+
+  .hero::before {
+    display: none;
+  }
+
+  .hero-content h1 {
+    font-size: 22pt;
+    margin-bottom: 4px;
+    background: none;
+    -webkit-text-fill-color: #000000;
+    color: #000000;
+  }
+
+  .hero-content .job-title {
+    font-size: 14pt;
+    color: #333333;
+    margin-bottom: 8px;
+  }
+
+  .hero-stats {
+    margin-top: 8px;
+    padding-top: 8px;
+    gap: 36px;
+  }
+
+  .hero-stat dd {
+    font-size: 14pt;
+    color: #000000;
+  }
+
+  .section-title,
+  .contact .section-title {
+    font-size: 14pt;
+    color: #000000;
+    margin-bottom: 8px;
+    border-bottom: 2px solid #000000;
+    padding-bottom: 6px;
+  }
+
+  /* نمونه کارها: فقط عنوان و توضیح، بدون عکس و پوشش */
+  .portfolio-grid,
+  .skills-grid,
+  .experience-grid,
+  .about-content,
+  .contact-wrapper {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .portfolio-item,
+  .portfolio-item:nth-child(1),
+  .portfolio-item:nth-child(4) {
+    grid-row: auto;
+    grid-column: auto;
+    box-shadow: none;
+    border-radius: 0;
+    border-bottom: 1px solid #dddddd;
+    padding-bottom: 6px;
+    break-inside: avoid;
+  }
+
+  .portfolio-item img,
+  .portfolio-number {
+    display: none;
+  }
+
+  .portfolio-overlay {
+    position: static;
+    background: none;
+    color: #000000;
+    padding: 0;
+  }
+
+  .portfolio-overlay h3 {
+    display: inline;
+    font-size: 11.5pt;
+    margin-bottom: 0;
+  }
+
+  .portfolio-overlay p {
+    display: inline;
+    font-size: 10.5pt;
+    opacity: 1;
+  }
+
+  .portfolio-overlay p::before { content: ' — '; }
+
+  .portfolio-meta {
+    color: #333333;
+  }
+
+  .portfolio-overlay .portfolio-meta::before { content: ' · '; }
+
+  .about-text p {
+    font-size: 10.5pt;
+    line-height: 1.65;
+    color: #000000;
+    margin-bottom: 8px;
+  }
+
+  .process-title {
+    font-size: 13pt;
+    margin: 12px 0 6px;
+  }
+
+  .process li {
+    padding: 5px 0;
+    break-inside: avoid;
+  }
+
+  .process-num {
+    width: 26px;
+    height: 26px;
+    font-size: 11pt;
+    background: #ffffff;
+    color: #000000;
+    border: 1.5px solid #000000;
+  }
+
+  .process-body h4 {
+    display: inline;
+    font-size: 11pt;
+  }
+
+  .process-body p {
+    display: inline;
+    font-size: 10.5pt;
+    color: #222222;
+  }
+
+  .process-body p::before { content: ' — '; }
+
+  /* مهارت‌ها: نام و درصد به جای دایره */
+  .skill-card {
+    text-align: start;
+    padding: 2px 0;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    border-bottom: 1px solid #eeeeee;
+    break-inside: avoid;
+  }
+
+  .skill-circle {
+    width: auto;
+    height: auto;
+    margin: 0;
+    order: 2;
+  }
+
+  .skill-circle svg {
+    display: none;
+  }
+
+  .skill-percentage {
+    position: static;
+    transform: none;
+    font-size: 11.5pt;
+    font-weight: 800;
+    color: #000000;
+  }
+
+  .skill-name {
+    font-size: 11.5pt;
+    font-weight: 700;
+    order: 1;
+  }
+
+  .skill-note {
+    font-size: 10.5pt;
+    color: #444444;
+    margin-top: 0;
+    order: 3;
+  }
+
+  .experience-card {
+    box-shadow: none;
+    border-radius: 0;
+    border-inline-start: 2px solid #999999;
+    padding: 5px 12px;
+    break-inside: avoid;
+  }
+
+  .timeline-date {
+    display: inline;
+    color: #333333;
+    font-size: 10.5pt;
+    margin-bottom: 0;
+    margin-inline-end: 10px;
+  }
+
+  .timeline-title {
+    display: inline;
+    font-size: 12pt;
+    margin-bottom: 0;
+  }
+
+  .timeline-company,
+  .timeline-note {
+    font-size: 11pt;
+  }
+
+  .timeline-note {
+    border-top: none;
+    padding-top: 4px;
+    margin-top: 4px;
+    color: #222222;
+  }
+
+  /* تماس: اطلاعات کارت می‌ماند، دکمه و کد نمی‌ماند */
+  .contact-info h3 {
+    font-size: 13pt;
+    margin-bottom: 4px;
+  }
+
+  .contact-info p {
+    font-size: 10.5pt;
+    line-height: 1.7;
+    opacity: 1;
+    color: #000000;
+  }
+
+  .contact-availability {
+    border-top: 1px solid #cccccc;
+    margin-top: 8px;
+    padding-top: 6px;
+  }
+
+  .contact-card {
+    margin-top: 10px;
+    border: 1px solid #999999;
+    border-top: 1px solid #999999;
+    border-radius: 0;
+    padding: 10px 14px;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .contact-card-body h4 {
+    font-size: 12pt;
+  }
+
+  .contact-info .contact-card-hint {
+    display: none;
+  }
+
+  .contact-row dt {
+    color: #333333;
+  }
+
+  .contact-row dd {
+    color: #000000;
+    font-size: 11pt;
+  }
+
+  .contact-qr {
+    width: 76px;
+    height: 76px;
+    padding: 5px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* وبلاگ و نوشته در چاپ */
+  .blog-hero, .blog-list, .post {
+    padding: 8px 0;
+    background: #ffffff;
+  }
+  .blog-hero h1 { font-size: 22pt; margin-bottom: 6px; }
+  .blog-lead { font-size: 11pt; line-height: 1.7; }
+  .blog-grid { grid-template-columns: 1fr; gap: 6px; }
+  .blog-card {
+    border: none;
+    border-bottom: 1px solid #dddddd;
+    border-radius: 0;
+    break-inside: avoid;
+  }
+  .blog-card-body { padding: 8px 0; }
+  .blog-meta { margin-bottom: 4px; }
+  .blog-card h2 { font-size: 13pt; margin-bottom: 4px; }
+  .blog-excerpt { font-size: 10.5pt; line-height: 1.7; margin-bottom: 4px; }
+  .post h1 { font-size: 20pt; margin-bottom: 8px; }
+  .post-lead { font-size: 12pt; line-height: 1.8; margin-bottom: 14px; }
+  .post-media { margin-bottom: 16px; box-shadow: none; border-radius: 0; }
+  .post-media img { height: 52mm; }
+  .post-body h2 { font-size: 14pt; margin: 20px 0 8px; }
+  .post-body p { font-size: 11pt; line-height: 1.85; margin-bottom: 12px; }
+  .post-body li { font-size: 11pt; line-height: 1.8; }
+  .post-body blockquote { font-size: 12pt; padding: 14px 18px; margin: 18px 0; }
+  .post-author { margin-top: 24px; padding: 12px 16px; }
+  .post-author img { width: 48px; height: 48px; }
+}
+
+/* موبایل: کارت تماس و وبلاگ زیر هم بیایند */
+@media (max-width: 768px) {
+  .contact-card-main {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .blog-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .blog-hero h1 {
+    font-size: 2.8rem;
+  }
+
+  .post h1 {
+    font-size: 2rem;
+  }
+
+  .post-author {
+    flex-wrap: wrap;
+  }
+
+  .post-author-btn {
+    margin-inline-start: 0;
+  }
+}
+
+/* موبایل: وبلاگ و دکمه تماس هر دو در دسترس بمانند؛ دکمه‌های هیرو هم‌عرض */
+@media (max-width: 768px) {
+  .topbar-inner {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    row-gap: 8px;
+  }
+  .topbar-inner .topbar-cta {
+    display: inline-block;
+    margin-inline-end: auto;
+    padding: 8px 18px;
+    font-size: 0.9rem;
+  }
+  .contact-buttons .btn {
+    flex: 1;
+    text-align: center;
+    padding: 16px 12px;
   }
 }
