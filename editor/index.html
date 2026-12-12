@@ -190,7 +190,7 @@ body {
     font-size: .68rem;
     font-weight: 700;
     color: #fff;
-    background: #9db2c3;
+    background: #5d7488;
     border-radius: 5px;
     padding: 1px 6px;
     margin-right: 6px;
@@ -379,11 +379,11 @@ body {
 .preview-live {
     font-size: .75rem;
     font-weight: 800;
-    color: #1e8449;
+    color: #166b3a;
     display: flex; align-items: center; gap: 6px;
     white-space: nowrap;
 }
-.preview-live i { width: 8px; height: 8px; border-radius: 50%; background: #27ae60; display: block; animation: pulse 1.8s ease infinite; }
+.preview-live i { width: 8px; height: 8px; border-radius: 50%; background: #1e8449; display: block; animation: pulse 1.8s ease infinite; }
 @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
 #preview {
     width: 100%;
@@ -499,9 +499,10 @@ body {
                 <div class="field">
                     <label for="f-photo">آدرس عکس پروفایل</label>
                     <input type="url" id="f-photo" data-bind="photo" dir="ltr" placeholder="https://…" maxlength="2048">
-                    <p class="note">اگر خالی بماند، حرف اول نامت به‌جای عکس نمایش داده می‌شود. عکس اینترنتی در فایل نهایی برای نمایش به اینترنت نیاز دارد؛ اگر می‌خواهی فایل کاملاً آفلاین باشد، عکس را از دستگاهت انتخاب کن تا داخل خود فایل جا بگیرد.</p>
+                    <p class="note">اگر خالی بماند، حرف اول نامت به‌جای عکس نمایش داده می‌شود. عکس اینترنتی در فایل نهایی برای نمایش به اینترنت نیاز دارد؛ اگر می‌خواهی فایل کاملاً آفلاین باشد، عکس را از دستگاهت انتخاب کن تا داخل خود فایل جا بگیرد؛ عکس انتخاب‌شده برای سبک ماندن فایل و ذخیره خودکار، خودکار کوچک می‌شود.</p>
                     <p class="warn-note" id="photoWarn" hidden></p>
                     <input type="file" id="f-photo-file" class="photo-file" accept="image/png,image/jpeg,image/gif,image/webp" aria-label="انتخاب عکس از دستگاه">
+                    <button type="button" class="remove-img-btn" id="photoRemoveBtn" hidden>حذف عکس انتخاب‌شده</button>
                 </div>
             </div>
         </section>
@@ -637,7 +638,7 @@ body {
 
 // text و textDark برای متن‌های کوچک‌اند تا کنتراستشان روی پس‌زمینه کافی باشد
 var PALETTES = [
-    { id: 'orange', name: 'نارنجی', accent: '#e67e22', accentDark: '#cf6a12', soft: '#fdf0e2', btn: '#b95a0e', text: '#a75b18', textDark: '#eea86a' },
+    { id: 'orange', name: 'نارنجی', accent: '#e67e22', accentDark: '#a75b18', soft: '#fdf0e2', btn: '#b95a0e', text: '#a75b18', textDark: '#eea86a' },
     { id: 'blue',   name: 'آبی',    accent: '#2471a3', accentDark: '#1a5a84', soft: '#e8f1f8', text: '#2471a3', textDark: '#98bcd3' },
     { id: 'green',  name: 'سبز',    accent: '#1e8449', accentDark: '#166b3a', soft: '#e7f4ec', text: '#1c7e46', textDark: '#90c2a5' },
     { id: 'purple', name: 'بنفش',   accent: '#7d3c98', accentDark: '#65307c', soft: '#f2eaf7', text: '#7d3c98', textDark: '#c9afd4' },
@@ -788,12 +789,15 @@ function flushSave() {
     var note = document.getElementById('savedNote');
     try {
         var payload = JSON.stringify(state);
-        if (payload.length > 3500000) throw new Error('autosave too large');
+        if (payload.length > 4800000) throw new Error('autosave too large');
         localStorage.setItem('rasta-editor', payload);
         saveDirty = false;
         if (note) note.textContent = 'ذخیره شد؛ دفعه بعد که بیایی، همین‌جا ادامه می‌دهی.';
     } catch (e) {
-        if (note) note.textContent = 'ذخیره‌سازی ممکن نشد؛ مرورگر اجازه نداد یا حافظه‌اش پر است. پیش از بستن صفحه، فایل نهایی را دانلود کن.';
+        // ذخیره قبلی پاک می‌شود تا نسخه قدیمی هنگام باز کردن دوباره،
+        // بی‌صدا جای ویرایش‌های تازه را نگیرد
+        try { localStorage.removeItem('rasta-editor'); } catch (e2) {}
+        if (note) note.textContent = 'ذخیره‌سازی خودکار ممکن نشد؛ مرورگر اجازه نداد یا حافظه‌اش پر است و ذخیره قبلی هم پاک شد تا نسخه قدیمی برنگردد. پیش از بستن صفحه، از بخش «پشتیبان و بازیابی» روی «دانلود پشتیبان» بزن تا اطلاعات فرم در یک فایل JSON نگه داشته شود؛ فایل نهایی را هم دانلود کن.';
     }
 }
 function saveState() {
@@ -814,15 +818,57 @@ function esc(s) {
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
+// عکس دستگاهی هرگز به‌صورت متن data URL در فیلد آدرس دیده نمی‌شود
+function syncPhotoField() {
+    var input = document.getElementById('f-photo');
+    if (!input) return;
+    var removeBtn = document.getElementById('photoRemoveBtn');
+    if (/^data:image\//i.test(state.photo || '')) {
+        input.value = '';
+        input.placeholder = 'تصویر از دستگاه انتخاب شده است';
+        input.dataset.hasUpload = '1';
+        if (removeBtn) removeBtn.hidden = false;
+    } else {
+        input.value = state.photo || '';
+        input.placeholder = 'https://…';
+        delete input.dataset.hasUpload;
+        if (removeBtn) removeBtn.hidden = true;
+    }
+}
 document.querySelectorAll('[data-bind]').forEach(function (input) {
     var key = input.getAttribute('data-bind');
-    input.value = state[key] || '';
+    input.value = /^data:image\//i.test(state[key] || '') ? '' : (state[key] || '');
     input.addEventListener('input', function () {
+        // تایپ آدرس، عکس انتخاب‌شده از دستگاه را بی‌صدا نابود نمی‌کند؛
+        // جایگزینی فقط با حذف صریح عکس ممکن است
+        if (key === 'photo' && input.dataset.hasUpload) {
+            var warn = document.getElementById('photoWarn');
+            if (warn) {
+                warn.hidden = false;
+                warn.textContent = 'عکس انتخاب‌شده از دستگاه نگه داشته شد و این آدرس اعمال نشد؛ اگر می‌خواهی به‌جای آن آدرس اینترنتی بگذاری، اول «حذف عکس انتخاب‌شده» را بزن.';
+            }
+            return;
+        }
         state[key] = capText(input.value, FIELD_CAPS[key] || 500);
         schedulePreview();
         saveState();
     });
 });
+try { syncPhotoField(); } catch (e) {}
+(function () {
+    var removeBtn = document.getElementById('photoRemoveBtn');
+    if (!removeBtn) return;
+    removeBtn.addEventListener('click', function () {
+        state.photo = '';
+        syncPhotoField();
+        var warn = document.getElementById('photoWarn');
+        if (warn) { warn.hidden = true; warn.textContent = ''; }
+        schedulePreview();
+        saveState();
+        var urlInput = document.getElementById('f-photo');
+        if (urlInput) urlInput.focus();
+    });
+})();
 
 /* آیتم‌های تکرارشونده */
 var REPEAT_DEFS = {
@@ -864,7 +910,7 @@ var REPEAT_DEFS = {
             { key: 'descEn', label: 'توضیح انگلیسی', en: true, ltr: true, textarea: true },
             { key: 'tag', label: 'برچسب (مثلاً React)', ltr: true },
             { key: 'image', label: 'آدرس تصویر', ltr: true,
-              note: 'یا آدرس اینترنتی امن (https) بگذار، یا پایین‌تر تصویر را از دستگاهت انتخاب کن (تا ۸۰۰ کیلوبایت) تا داخل خود فایل نهایی جا بگیرد. تصویر اینترنتی برای نمایش به اینترنت نیاز دارد.' }
+              note: 'یا آدرس اینترنتی امن (https) بگذار، یا پایین‌تر تصویر را از دستگاهت انتخاب کن (تا ۸۰۰ کیلوبایت) تا داخل خود فایل نهایی جا بگیرد؛ تصویر انتخاب‌شده برای سبک ماندن فایل، خودکار کوچک می‌شود. تصویر اینترنتی برای نمایش به اینترنت نیاز دارد.' }
         ]
     },
     services: {
@@ -923,8 +969,15 @@ function renderRepeat(kind) {
             if (f.ltr) input.dir = 'ltr';
             input.value = item[f.key] || '';
             input.addEventListener('input', function () {
-                if (input.dataset.hasUpload && !input.value.trim()) return;
-                delete input.dataset.hasUpload;
+                // تایپ آدرس، تصویر انتخاب‌شده از دستگاه را بی‌صدا نابود نمی‌کند
+                if (input.dataset.hasUpload) {
+                    var upWarn = wrap.querySelector('.portfolio-img-warn');
+                    if (upWarn) {
+                        upWarn.hidden = false;
+                        upWarn.textContent = 'تصویر انتخاب‌شده از دستگاه نگه داشته شد و این آدرس اعمال نشد؛ برای گذاشتن آدرس اینترنتی، اول «حذف تصویر انتخاب‌شده» را بزن.';
+                    }
+                    return;
+                }
                 item[f.key] = capText(input.value, REPEAT_CAPS[f.key] || 500);
                 schedulePreview();
                 saveState();
@@ -939,7 +992,13 @@ function renderRepeat(kind) {
             }
             wrap.appendChild(input);
             if (kind === 'portfolio' && f.key === 'image') {
+                var imgWarn = document.createElement('p');
+                imgWarn.className = 'warn-note portfolio-img-warn';
+                imgWarn.setAttribute('data-index', index);
+                imgWarn.hidden = true;
+                wrap.appendChild(imgWarn);
                 input.addEventListener('change', function () {
+                    if (input.dataset.hasUpload) { input.value = ''; return; }
                     var v = input.value.trim();
                     if (!v || /^https:\/\/[^\s"'<>]+$/i.test(v)) return;
                     alert('این آدرس تصویر نمونه‌کار پذیرفته نمی‌شود؛ آدرس باید با https:// شروع شود. تصویر را یا با آدرس امن بگذار یا از دستگاهت انتخاب کن؛ تا آن وقت این تصویر در فایل نهایی نمایش داده نمی‌شود.');
@@ -976,10 +1035,12 @@ function renderRepeat(kind) {
                                 fileIn.value = '';
                                 return;
                             }
-                            item.image = dataUrl;
-                            renderRepeat('portfolio');
-                            schedulePreview();
-                            saveState();
+                            shrinkImage(dataUrl, 1000, 400000, function (small) {
+                                item.image = small;
+                                renderRepeat('portfolio');
+                                schedulePreview();
+                                saveState();
+                            });
                         });
                     };
                     reader.onerror = function () { alert('خواندن این تصویر ممکن نشد؛ یک تصویر دیگر امتحان کن.'); };
@@ -1045,7 +1106,10 @@ Object.keys(REPEAT_DEFS).forEach(function (kind) {
 document.querySelectorAll('[data-add]').forEach(function (btn) {
     btn.addEventListener('click', function () {
         var kind = btn.getAttribute('data-add');
-        if (state[kind].length >= 30) return;
+        if (state[kind].length >= 30) {
+            alert('به سقف ۳۰ مورد در این بخش رسیدی؛ برای افزودن مورد تازه، اول یکی از موارد قبلی را حذف کن.');
+            return;
+        }
         state[kind].push(REPEAT_DEFS[kind].blank());
         renderRepeat(kind);
         schedulePreview();
@@ -1146,12 +1210,86 @@ function probeImage(src, done) {
     img.src = src;
 }
 
+// تصویر دستگاهی پیش از نشستن در فرم کوچک می‌شود تا سقف‌های اعلام‌شده
+// (عکس ۱٫۵ مگابایت، نمونه‌کار ۸۰۰ کیلوبایت) واقعاً در ذخیره خودکار جا شوند
+function shrinkImage(dataUrl, maxDim, maxChars, done) {
+    var img = new Image();
+    img.onload = function () {
+        try {
+            var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+            if (!w || !h) { done(dataUrl); return; }
+            var scale = Math.min(1, maxDim / Math.max(w, h));
+            var quality = 0.85, out = '';
+            for (var attempt = 0; attempt < 8; attempt++) {
+                var canvas = document.createElement('canvas');
+                canvas.width = Math.max(1, Math.round(w * scale));
+                canvas.height = Math.max(1, Math.round(h * scale));
+                var ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                out = canvas.toDataURL('image/jpeg', quality);
+                if (out.length <= maxChars) break;
+                if (quality > 0.5) quality -= 0.12;
+                else scale *= 0.8;
+            }
+            // فایل کوچکِ آماده (مثلاً PNG سبک یا GIF) دست‌نخورده می‌ماند
+            if (dataUrl.length <= maxChars && dataUrl.length <= out.length) done(dataUrl);
+            else done(out);
+        } catch (e) { done(dataUrl); }
+    };
+    img.onerror = function () { done(dataUrl); };
+    img.src = dataUrl;
+}
+
+// تصویر اینترنتی خراب نباید بی‌صدا ناپدید شود؛ در ویرایشگر هشدار می‌گیرد
+var remoteImageHealth = {};
+function refreshImageWarnings() {
+    var warn = document.getElementById('photoWarn');
+    var photoUrl = (state.photo || '').trim();
+    if (warn && /^https:\/\//i.test(photoUrl)) {
+        if (remoteImageHealth[photoUrl] === 'bad') {
+            warn.hidden = false;
+            warn.textContent = 'این عکس در پیش‌نمایش بارگذاری نشد؛ آدرس را بررسی کن. تا وقتی درست نشود، در فایل نهایی حرف اول نامت به‌جای عکس دیده می‌شود.';
+        } else if (remoteImageHealth[photoUrl] === 'ok') {
+            warn.hidden = true; warn.textContent = '';
+        }
+    }
+    document.querySelectorAll('.portfolio-img-warn').forEach(function (el) {
+        var item = state.portfolio[Number(el.getAttribute('data-index'))];
+        var url = item ? (item.image || '').trim() : '';
+        if (/^https:\/\//i.test(url) && remoteImageHealth[url] === 'bad') {
+            el.hidden = false;
+            el.textContent = 'این تصویر در پیش‌نمایش بارگذاری نشد؛ آدرس را بررسی کن. تا وقتی درست نشود، در فایل نهایی فقط حرف اول عنوان نمونه‌کار دیده می‌شود.';
+        } else if (/^https:\/\//i.test(url) && remoteImageHealth[url] === 'ok') {
+            el.hidden = true; el.textContent = '';
+        }
+    });
+}
+function checkRemoteImages() {
+    var urls = [];
+    if (/^https:\/\//i.test((state.photo || '').trim())) urls.push(state.photo.trim());
+    state.portfolio.forEach(function (item) {
+        if (/^https:\/\//i.test((item.image || '').trim())) urls.push(item.image.trim());
+    });
+    urls.forEach(function (url) {
+        if (remoteImageHealth[url]) return;
+        remoteImageHealth[url] = 'pending';
+        probeImage(url, function (okImg) {
+            remoteImageHealth[url] = okImg ? 'ok' : 'bad';
+            refreshImageWarnings();
+        });
+    });
+    refreshImageWarnings();
+}
+
 // آدرس عکس نامعتبر (مثلاً http) باید همان‌جا گفته شود، نه بی‌صدا حذف شود
 (function () {
     var urlInput = document.getElementById('f-photo');
     var warn = document.getElementById('photoWarn');
     if (!urlInput) return;
     urlInput.addEventListener('change', function () {
+        if (urlInput.dataset.hasUpload) { urlInput.value = ''; return; }
         var v = urlInput.value.trim();
         if (!v || /^https:\/\/[^\s"'<>]+$/i.test(v)) {
             if (warn) { warn.hidden = true; warn.textContent = ''; }
@@ -1194,13 +1332,14 @@ function probeImage(src, done) {
                     fileInput.value = '';
                     return;
                 }
-                state.photo = dataUrl;
-                var urlInput = document.getElementById('f-photo');
-                if (urlInput) urlInput.value = '';
-                var warn = document.getElementById('photoWarn');
-                if (warn) { warn.hidden = true; warn.textContent = ''; }
-                schedulePreview();
-                saveState();
+                shrinkImage(dataUrl, 800, 550000, function (small) {
+                    state.photo = small;
+                    syncPhotoField();
+                    var warn = document.getElementById('photoWarn');
+                    if (warn) { warn.hidden = true; warn.textContent = ''; }
+                    schedulePreview();
+                    saveState();
+                });
             });
         };
         reader.onerror = function () { alert('خواندن این عکس ممکن نشد؛ یک عکس دیگر امتحان کن.'); };
@@ -1509,8 +1648,10 @@ function resumeCss(p) {
     ".work{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);transition:transform .25s ease}",
     ".work:hover{transform:translateY(-4px)}",
     ".work-thumb{height:210px;position:relative;background:linear-gradient(140deg,var(--accent-dark),var(--accent-btn));display:flex;align-items:center;justify-content:center}",
-    ".work-thumb span{font-size:3.4rem;font-weight:800;color:rgba(255,255,255,.85)}",
+    ".work-thumb span{font-size:3.4rem;font-weight:800;color:#fff}",
     ".work-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}",
+    ".hero-photo{position:relative}",
+    ".img-broken{position:absolute;inset-inline:0;bottom:0;background:#8f3d0c;color:#fff;font-size:.85rem;font-weight:700;text-align:center;padding:6px 10px;z-index:2}",
     ".work-body{padding:22px 24px 24px}",
     ".work-body h3{font-size:1.2rem;font-weight:800;margin-bottom:7px}",
     ".work-body p{color:var(--ink-soft);font-size:.96rem}",
@@ -1672,7 +1813,9 @@ function buildResumeHTML(opts) {
                 var letterEn = firstLetter(s.titleEn || s.descEn || s.titleFa || s.descFa, 'W');
                 var imgUrl = safeImageUrl(s.image);
                 var img = imgUrl
-                    ? '<img src="' + esc(imgUrl) + '" alt="" onerror="this.remove()">'
+                    ? '<img src="' + esc(imgUrl) + '" alt="" onerror="' + (preview
+                        ? "var b=document.createElement('div');b.className='img-broken';b.textContent='تصویر بارگذاری نشد — آدرس را بررسی کن';this.parentNode.appendChild(b);this.remove()"
+                        : 'this.remove()') + '">'
                     : '';
                 var wTitle = t(s.titleFa, s.titleEn), wDesc = t(s.descFa, s.descEn);
                 return '<article class="work"><div class="work-thumb"><span>' + t(letterFa, letterEn) + '</span>' + img + '</div>' +
@@ -1709,7 +1852,9 @@ function buildResumeHTML(opts) {
     var avatar = photoUrl
         ? '<img class="avatar" src="' + esc(photoUrl) + '" alt="' + esc(name) +
           '" data-initial="' + esc(isFa ? initialFa : initialEn) +
-          '" onerror="var d=document.createElement(\'div\');d.className=\'avatar-letter\';d.textContent=this.dataset.initial;this.replaceWith(d)">'
+          '" onerror="var d=document.createElement(\'div\');d.className=\'avatar-letter\';d.textContent=this.dataset.initial;' +
+          (preview ? "var b=document.createElement('div');b.className='img-broken';b.textContent='عکس بارگذاری نشد — آدرس را بررسی کن';this.parentNode.appendChild(b);" : '') +
+          'this.replaceWith(d)">'
         : '<div class="avatar-letter">' + t(initialFa, initialEn) + '</div>';
 
     var eyebrow = t(state.cityFa, state.cityEn);
@@ -1727,6 +1872,15 @@ function buildResumeHTML(opts) {
         '<div class="hero-photo">' + avatar + '</div>' +
         '</div></div></section>';
 
+    // کلید ذخیره بر اساس هویت همین رزومه است تا دو رزومه متفاوت روی یک
+    // نشانی، انتخاب تم و زبان هم را به ارث نبرند؛ همان رزومه همان کلید را دارد
+    var identity = [state.nameFa, state.nameEn, state.email, state.phone, state.titleFa]
+        .map(function (v) { return (v || '').trim().toLowerCase(); }).join('|');
+    var identityHash = 5381;
+    for (var hi = 0; hi < identity.length; hi++) {
+        identityHash = ((identityHash * 33) ^ identity.charCodeAt(hi)) >>> 0;
+    }
+    var identityKey = 'rasta-' + identityHash.toString(16) + '-';
     var vcardJs = jsonForScript(buildVCard());
     var fileName = jsonForScript(safeFileBase(state.nameEn || state.nameFa, 'contact') + '.vcf');
 
@@ -1737,8 +1891,8 @@ function buildResumeHTML(opts) {
         "var PREVIEW=" + (preview ? 'true' : 'false') + ";",
         "function store(k,v){if(PREVIEW)return null;try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}",
         // کلید بر اساس نقطه شروع سازنده است؛ خروجی تازه با نقطه شروع تازه، انتخاب قبلی را به ارث نمی‌برد
-        "var themeKey='rasta-theme-'+html.getAttribute('data-theme');",
-        "var langKey='rasta-lang-'+html.getAttribute('lang');",
+        "var themeKey='" + identityKey + "theme-'+html.getAttribute('data-theme');",
+        "var langKey='" + identityKey + "lang-'+html.getAttribute('lang');",
         "var theme=store(themeKey)||html.getAttribute('data-theme')||'light';",
         "var MOON=\"<svg width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' style='vertical-align:-3px'><path d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/></svg>\",SUN=\"<svg width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' style='vertical-align:-3px'><circle cx='12' cy='12' r='4'/><path d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/></svg>\";",
         "function applyTheme(th){html.setAttribute('data-theme',th);document.getElementById('themeBtn').innerHTML=th==='dark'?SUN:MOON;}",
@@ -1812,6 +1966,7 @@ function updatePreview() {
     var frame = document.getElementById('preview');
     frame.srcdoc = buildResumeHTML({ preview: true });
     try { updateQrWarn(); } catch (e) {}
+    try { checkRemoteImages(); } catch (e) {}
 }
 try { updatePreview(); } catch (e) { /* دکمه‌ها حتی با پیش‌نمایش خراب هم کار کنند */ }
 
@@ -1844,6 +1999,18 @@ function sameAsDefault(kind) {
 }
 function downloadWarnings() {
     var warns = contactWarnings();
+    var broken = [];
+    if (/^https:\/\//i.test((state.photo || '').trim()) &&
+        remoteImageHealth[state.photo.trim()] === 'bad') broken.push('عکس پروفایل');
+    state.portfolio.forEach(function (item, i) {
+        if (/^https:\/\//i.test((item.image || '').trim()) &&
+            remoteImageHealth[item.image.trim()] === 'bad') {
+            broken.push('تصویر نمونه‌کار ' + faDigits(i + 1));
+        }
+    });
+    if (broken.length) {
+        warns.push(broken.join(' و ') + ' در پیش‌نمایش بارگذاری نشد؛ در فایل نهایی به‌جای آن حرف اول دیده می‌شود. آدرس را درست کن یا تصویر را از دستگاه انتخاب کن.');
+    }
     var sample = [];
     if (/example\.com/i.test(state.email)) sample.push('ایمیل نمونه');
     if (state.phone.replace(/[^0-9]/g, '').indexOf('0000000') >= 0) sample.push('شماره تماس نمونه');
@@ -1920,6 +2087,7 @@ function applyRestoredState(clean) {
         var key = input.getAttribute('data-bind');
         input.value = /^data:image\//i.test(state[key] || '') ? '' : (state[key] || '');
     });
+    syncPhotoField();
     Object.keys(REPEAT_DEFS).forEach(function (kind) { renderRepeat(kind); });
     syncAppearance();
     schedulePreview();
