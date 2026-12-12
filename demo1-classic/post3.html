@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!-- Rasta 2.0.0 -->
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-en="Before picking a new framework, ask yourself why - Ali Mohammadi">قبل از انتخاب فریم‌ورک جدید، از خودتان بپرسید چرا - علی محمدی</title>
+    <meta name="description" content="سه سؤالی که قبل از بردن فریم‌ورک جدید به پروژه واقعی باید پرسید؛ صفحه کسل‌کننده، پاسخ‌گویی و هزینه خروج." data-en-content="Three questions to ask before taking a new framework into a real project: the boring page, support at night, and the cost of leaving.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232c3e50'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23e67e22'/%3E%3C/svg%3E">
+    <script>
+        // قبل از اولین نقاشی صفحه: تم، رنگ و زبان ذخیره‌شده اعمال شود تا صفحه نپرد
+        (function () {
+            try {
+                var h = document.documentElement;
+                var t = localStorage.getItem('rasta-demo1-theme');
+                if (t !== 'dark' && t !== 'light') {
+                    t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+                }
+                h.setAttribute('data-theme', t);
+                var c = localStorage.getItem('rasta-demo1-color');
+                if (['orange','blue','green','purple'].indexOf(c) < 0) c = 'orange';
+                h.setAttribute('data-color', c);
+                if (localStorage.getItem('rasta-demo1-lang') === 'en') {
+                    h.setAttribute('lang', 'en');
+                    h.setAttribute('dir', 'ltr');
+                }
+            } catch (e) { /* ذخیره‌سازی در دسترس نیست؛ پیش‌فرض‌ها می‌مانند */ }
+        })();
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main" data-en="Skip to main content">رفتن به محتوای اصلی</a>
+    <!-- نوار بالا -->
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="brand" href="index.html"><span data-en="Rasta">رستا</span> <span class="brand-sub" data-en="· Ali Mohammadi">؛ علی محمدی</span></a>
+            <nav class="topnav">
+                <a href="index.html#about" data-en="About">درباره من</a>
+                <a href="index.html#experience" data-en="Experience">سوابق کاری</a>
+                <a href="index.html#skills" data-en="Skills">مهارت‌ها</a>
+                <a href="index.html#portfolio" data-en="Portfolio">نمونه کارها</a>
+                <a href="blog.html" class="active" data-en="Blog">وبلاگ</a>
+                <a href="index.html#contact" data-en="Contact">تماس با من</a>
+            </nav>
+            <div class="topbar-controls">
+                <div class="color-swatches" role="group" aria-label="رنگ قالب" data-en-aria="Template color">
+                    <button type="button" class="swatch swatch-orange" data-color-btn="orange" aria-label="نارنجی" data-en-aria="Orange" title="نارنجی" data-en-title="Orange"></button>
+                    <button type="button" class="swatch swatch-blue" data-color-btn="blue" aria-label="آبی" data-en-aria="Blue" title="آبی" data-en-title="Blue"></button>
+                    <button type="button" class="swatch swatch-green" data-color-btn="green" aria-label="سبز" data-en-aria="Green" title="سبز" data-en-title="Green"></button>
+                    <button type="button" class="swatch swatch-purple" data-color-btn="purple" aria-label="بنفش" data-en-aria="Purple" title="بنفش" data-en-title="Purple"></button>
+                </div>
+                <button type="button" class="lang-toggle" id="langToggle" aria-label="تغییر زبان" data-en-aria="Switch to Persian">EN</button>
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغییر تم" data-en-aria="Toggle theme"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- متن نوشته -->
+    <section class="post-wrap" id="main" tabindex="-1">
+        <div class="container">
+            <article class="post-article">
+                <a class="back-link" href="blog.html" data-en="← Back to blog">→ بازگشت به وبلاگ</a>
+                <h1 data-en="Before picking a new framework, ask yourself why">قبل از انتخاب فریم‌ورک جدید، از خودتان بپرسید چرا</h1>
+                <div class="blog-meta">
+                    <span data-en="5 Aug 2026">۱۴ مرداد ۱۴۰۵</span>
+                    <span class="dot"></span>
+                    <span data-en="3 min read">۳ دقیقه خواندن</span>
+                    <span class="dot"></span>
+                    <span data-en="Frameworks">فریم‌ورک‌ها</span>
+                </div>
+                <img class="post-cover" src="images/work-3.jpg" alt="تصویر نوشته انتخاب فریم‌ورک" data-en-alt="Image for the framework-choice post" onerror="this.onerror=null;this.src='images/default.jpg'">
+
+                <p data-en="I try a new framework almost every month. Most of them I drop within a week, and I used to feel a little guilty about that, as if I were wasting time. I no longer do. The week is the test. What I have stopped doing is letting a good first impression talk me into a real project before I have asked three questions that a demo never answers.">تقریباً هر ماه یک فریم‌ورک جدید را امتحان می‌کنم. بیشترشان را ظرف یک هفته کنار می‌گذارم و قبلاً از این بابت کمی احساس گناه می‌کردم، انگار وقتم را تلف کرده‌ام. دیگر نمی‌کنم. آن یک هفته خودِ آزمون است. چیزی که دیگر نمی‌گذارم اتفاق بیفتد این است که یک برداشت اول خوب، قبل از سه سؤالی که هیچ دمویی جوابشان را نمی‌دهد، مرا به یک پروژه واقعی بکشاند.</p>
+
+                <h3 data-en="1. What does the boring page look like?">۱. صفحه کسل‌کننده‌اش چه شکلی است؟</h3>
+                <p data-en="Every framework demos beautifully on a landing page. I build the boring page instead: a table with sorting, a form with validation errors, and a settings screen that saves and shows a failure message. That is what our admin panels actually are. If the boring page takes longer to build than it does in the stack we already know, the framework's elegance is costing us, not paying us.">هر فریم‌ورکی روی صفحه فرود قشنگ دمو می‌دهد. من به جایش صفحه کسل‌کننده را می‌سازم: یک جدول با مرتب‌سازی، یک فرم با خطاهای اعتبارسنجی و یک صفحه تنظیمات که ذخیره می‌کند و پیام خطا نشان می‌دهد. پنل‌های مدیریتی ما واقعاً همین‌ها هستند. اگر ساختن صفحه کسل‌کننده بیشتر از پشته‌ای که می‌شناسیم طول بکشد، ظرافت آن فریم‌ورک دارد از ما هزینه می‌گیرد، نه اینکه به ما سود برساند.</p>
+
+                <h3 data-en="2. Who answers when it breaks at 11 pm?">۲. ساعت ۱۱ شب که خراب شد، چه کسی جواب می‌دهد؟</h3>
+                <p data-en="I look at the issue tracker before the documentation. How old is the oldest open bug? Did a maintainer answer the last five questions, or did the community answer itself? A small framework with one responsive maintainer has served me better than a famous one where questions go to die. And I check whether the answers exist in a language my whole team reads comfortably, because at 11 pm nobody translates well.">قبل از مستندات، سراغ ردیاب مشکلات می‌روم. قدیمی‌ترین باگ باز چقدر عمر دارد؟ به پنج سؤال آخر نگه‌دارنده جواب داده یا جامعه خودش به خودش جواب داده؟ یک فریم‌ورک کوچک با یک نگه‌دارنده پاسخ‌گو برای من بهتر از یک فریم‌ورک مشهور بوده که سؤال‌ها در آن می‌میرند. و چک می‌کنم جواب‌ها به زبانی هست که همه تیمم راحت می‌خوانند یا نه؛ چون ساعت ۱۱ شب هیچ‌کس خوب ترجمه نمی‌کند.</p>
+
+                <h3 data-en="3. How do we leave?">۳. چطور از آن بیرون می‌آییم؟</h3>
+                <p data-en="This is the question nobody asks at the start. If the framework dies in two years, or we outgrow it, what does leaving cost? I look at how much of our code would be written in its private dialect — its own templating, its own state model, its own build magic — and how much is plain JavaScript and CSS that travels. The store I work on still carries decisions from a framework abandoned in 2019; leaving it took four months. I do not need a framework to be forever. I need the exit to be a project, not a rewrite.">این سؤالی است که هیچ‌کس اول کار نمی‌پرسد. اگر فریم‌ورک دو سال دیگر بمیرد یا از آن بزرگ‌تر شویم، بیرون آمدن چقدر هزینه دارد؟ نگاه می‌کنم چقدر از کد ما به گویش خصوصی آن نوشته می‌شود — قالب‌بندی خودش، مدل وضعیت خودش، جادوی بیلد خودش — و چقدرش جاوااسکریپت و سی‌اس‌اس ساده‌ای است که با ما سفر می‌کند. فروشگاهی که رویش کار می‌کنم هنوز تصمیم‌های فریم‌ورکی را حمل می‌کند که سال ۱۳۹۸ رها شد؛ بیرون آمدن از آن چهار ماه طول کشید. لازم ندارم فریم‌ورک ابدی باشد. لازم دارم خروج از آن یک پروژه باشد، نه یک بازنویسی.</p>
+
+                <div class="post-note">
+                    <p data-en="A framework that passes all three is rare. In eight years, two have. The rest were fine for a weekend project, which is also a legitimate answer — as long as I know that is the answer before a client is paying for it.">فریم‌ورکی که از هر سه رد شود کمیاب است. در هشت سال، دو تا رد شده‌اند. بقیه برای پروژه آخر هفته خوب بودند، که آن هم جواب مشروعی است؛ به شرطی که قبل از اینکه مشتری پولش را بدهد، بدانم جواب همین است.</p>
+                </div>
+
+                <p data-en="In practice the test takes me three evenings, not a week. The first goes to the boring page. The second I break something on purpose and search for the answer the way I would at night, tired and in a hurry. On the third I write down, roughly, what leaving would cost; the times I could not even estimate it were the times I walked away.">در عمل آزمون سه عصر طول می‌کشد، نه یک هفته. عصر اول مال صفحه کسل‌کننده است. عصر دوم چیزی را عمدی خراب می‌کنم و جواب را همان‌طور می‌گردم که شب می‌گردم؛ خسته و عجله‌ای. عصر سوم تقریبی می‌نویسم بیرون آمدن چقدر هزینه دارد؛ وقت‌هایی که حتی تخمینش هم نمی‌شد زد، همان وقت‌هایی بود که کنار کشیدم.</p>
+                <p data-en="None of this makes the monthly experiment less fun. It just keeps the fun where it belongs: in my evenings, not in a client's store.">هیچ‌کدام از این‌ها آزمایش ماهانه را کم‌لذت‌تر نمی‌کند. فقط لذت را سر جایش نگه می‌دارد: در عصرهای خودم، نه در فروشگاه مشتری.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- پاصفحه -->
+    <footer class="footer">
+        <div class="container">
+            <p data-en="© 2026 Ali Mohammadi; built with the Rasta template">© ۱۴۰۵ علی محمدی؛ ساخته‌شده با قالب رستا</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

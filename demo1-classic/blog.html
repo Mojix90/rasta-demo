@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<!-- Rasta 2.0.0 -->
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-en="Blog - Ali Mohammadi">وبلاگ - علی محمدی</title>
+    <meta name="description" content="یادداشت‌های کاری علی محمدی درباره سرعت لود، بازبینی کد و انتخاب فریم‌ورک." data-en-content="Work notes by Ali Mohammadi on load speed, code review and choosing a framework.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232c3e50'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23e67e22'/%3E%3C/svg%3E">
+    <script>
+        // قبل از اولین نقاشی صفحه: تم، رنگ و زبان ذخیره‌شده اعمال شود تا صفحه نپرد
+        (function () {
+            try {
+                var h = document.documentElement;
+                var t = localStorage.getItem('rasta-demo1-theme');
+                if (t !== 'dark' && t !== 'light') {
+                    t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+                }
+                h.setAttribute('data-theme', t);
+                var c = localStorage.getItem('rasta-demo1-color');
+                if (['orange','blue','green','purple'].indexOf(c) < 0) c = 'orange';
+                h.setAttribute('data-color', c);
+                if (localStorage.getItem('rasta-demo1-lang') === 'en') {
+                    h.setAttribute('lang', 'en');
+                    h.setAttribute('dir', 'ltr');
+                }
+            } catch (e) { /* ذخیره‌سازی در دسترس نیست؛ پیش‌فرض‌ها می‌مانند */ }
+        })();
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main" data-en="Skip to main content">رفتن به محتوای اصلی</a>
+    <!-- نوار بالا -->
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="brand" href="index.html"><span data-en="Rasta">رستا</span> <span class="brand-sub" data-en="· Ali Mohammadi">؛ علی محمدی</span></a>
+            <nav class="topnav">
+                <a href="index.html#about" data-en="About">درباره من</a>
+                <a href="index.html#experience" data-en="Experience">سوابق کاری</a>
+                <a href="index.html#skills" data-en="Skills">مهارت‌ها</a>
+                <a href="index.html#portfolio" data-en="Portfolio">نمونه کارها</a>
+                <a href="blog.html" class="active" data-en="Blog">وبلاگ</a>
+                <a href="index.html#contact" data-en="Contact">تماس با من</a>
+            </nav>
+            <div class="topbar-controls">
+                <div class="color-swatches" role="group" aria-label="رنگ قالب" data-en-aria="Template color">
+                    <button type="button" class="swatch swatch-orange" data-color-btn="orange" aria-label="نارنجی" data-en-aria="Orange" title="نارنجی" data-en-title="Orange"></button>
+                    <button type="button" class="swatch swatch-blue" data-color-btn="blue" aria-label="آبی" data-en-aria="Blue" title="آبی" data-en-title="Blue"></button>
+                    <button type="button" class="swatch swatch-green" data-color-btn="green" aria-label="سبز" data-en-aria="Green" title="سبز" data-en-title="Green"></button>
+                    <button type="button" class="swatch swatch-purple" data-color-btn="purple" aria-label="بنفش" data-en-aria="Purple" title="بنفش" data-en-title="Purple"></button>
+                </div>
+                <button type="button" class="lang-toggle" id="langToggle" aria-label="تغییر زبان" data-en-aria="Switch to Persian">EN</button>
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغییر تم" data-en-aria="Toggle theme"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- سربرگ وبلاگ -->
+    <section class="page-hero" id="main" tabindex="-1">
+        <div class="container">
+            <p class="hero-eyebrow" data-en="Notes from the workbench">یادداشت‌های کاری</p>
+            <h1 data-en="Blog">وبلاگ</h1>
+            <p class="page-lead" data-en="Short notes from real projects: what worked, what didn't, and the numbers behind both.">یادداشت‌های کوتاهی از پروژه‌های واقعی؛ چه چیزی جواب داد، چه چیزی نداد و عددهای پشت هر دو.</p>
+        </div>
+    </section>
+
+    <!-- فهرست نوشته‌ها -->
+    <section class="blog-list">
+        <div class="container">
+            <div class="blog-grid">
+                <article class="blog-card">
+                    <img src="images/work-1.jpg" alt="تصویر نوشته سرعت لود فروشگاه" data-en-alt="Image for the store load-time post" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    <div class="blog-card-body">
+                        <div class="blog-meta">
+                            <span data-en="9 Nov 2026">۱۸ آبان ۱۴۰۵</span>
+                            <span class="dot"></span>
+                            <span data-en="4 min read">۴ دقیقه خواندن</span>
+                        </div>
+                        <h2><a href="post.html" data-en="How I took the clothing store's load time from 9 seconds to under 2">چطور لود فروشگاه پوشاک را از ۹ ثانیه به زیر ۲ ثانیه رساندم</a></h2>
+                        <p data-en="The homepage shipped 4.2 MB before anyone saw a single product. Three fixes did almost all of the work, and none of them was a new framework.">صفحه اصلی قبل از اینکه کاربر حتی یک محصول ببیند، ۴٫۲ مگابایت دانلود می‌کرد. سه اصلاح تقریباً همه کار را انجام دادند و هیچ‌کدامشان فریم‌ورک جدید نبود.</p>
+                        <a class="blog-more" href="post.html" data-en="Read more →">ادامه مطلب ←</a>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <img src="images/work-2.jpg" alt="تصویر نوشته بازبینی کد" data-en-alt="Image for the code-review post" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    <div class="blog-card-body">
+                        <div class="blog-meta">
+                            <span data-en="24 Sep 2026">۲ مهر ۱۴۰۵</span>
+                            <span class="dot"></span>
+                            <span data-en="4 min read">۴ دقیقه خواندن</span>
+                        </div>
+                        <h2><a href="post2.html" data-en="Code review on a small team: the rules that actually held up">بازبینی کد در تیم کوچک؛ قانون‌هایی که واقعاً جواب دادند</a></h2>
+                        <p data-en="We are four developers. Reviews used to sit untouched for two days; now most are closed the same day. The change was not a tool, it was three agreements.">تیم ما چهار توسعه‌دهنده است. قبلاً بازبینی‌ها دو روز دست‌نخورده می‌ماندند؛ حالا بیشترشان همان روز بسته می‌شوند. تغییر از ابزار نیامد، از سه توافق ساده آمد.</p>
+                        <a class="blog-more" href="post2.html" data-en="Read more →">ادامه مطلب ←</a>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <img src="images/work-3.jpg" alt="تصویر نوشته انتخاب فریم‌ورک" data-en-alt="Image for the framework-choice post" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    <div class="blog-card-body">
+                        <div class="blog-meta">
+                            <span data-en="5 Aug 2026">۱۴ مرداد ۱۴۰۵</span>
+                            <span class="dot"></span>
+                            <span data-en="3 min read">۳ دقیقه خواندن</span>
+                        </div>
+                        <h2><a href="post3.html" data-en="Before picking a new framework, ask yourself why">قبل از انتخاب فریم‌ورک جدید، از خودتان بپرسید چرا</a></h2>
+                        <p data-en="I try a new framework almost every month and drop most of them within a week. These are the questions that tell me, early, whether one deserves a real project.">تقریباً هر ماه یک فریم‌ورک جدید را امتحان می‌کنم و بیشترشان را ظرف یک هفته کنار می‌گذارم. این سؤال‌ها زود به من می‌گویند کدامشان لیاقت یک پروژه واقعی را دارد.</p>
+                        <a class="blog-more" href="post3.html" data-en="Read more →">ادامه مطلب ←</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- پاصفحه -->
+    <footer class="footer">
+        <div class="container">
+            <p data-en="© 2026 Ali Mohammadi; built with the Rasta template">© ۱۴۰۵ علی محمدی؛ ساخته‌شده با قالب رستا</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

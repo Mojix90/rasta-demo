@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!-- Rasta 2.0.0 -->
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-en="Code review on a small team: the rules that actually held up - Ali Mohammadi">بازبینی کد در تیم کوچک؛ قانون‌هایی که واقعاً جواب دادند - علی محمدی</title>
+    <meta name="description" content="بازبینی کد در تیم چهارنفره؛ سه توافقی که انتظار بازبینی را از دو روز به سه ساعت رساند." data-en-content="Code review on a team of four: the three agreements that took the wait from two days to three hours.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232c3e50'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23e67e22'/%3E%3C/svg%3E">
+    <script>
+        // قبل از اولین نقاشی صفحه: تم، رنگ و زبان ذخیره‌شده اعمال شود تا صفحه نپرد
+        (function () {
+            try {
+                var h = document.documentElement;
+                var t = localStorage.getItem('rasta-demo1-theme');
+                if (t !== 'dark' && t !== 'light') {
+                    t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+                }
+                h.setAttribute('data-theme', t);
+                var c = localStorage.getItem('rasta-demo1-color');
+                if (['orange','blue','green','purple'].indexOf(c) < 0) c = 'orange';
+                h.setAttribute('data-color', c);
+                if (localStorage.getItem('rasta-demo1-lang') === 'en') {
+                    h.setAttribute('lang', 'en');
+                    h.setAttribute('dir', 'ltr');
+                }
+            } catch (e) { /* ذخیره‌سازی در دسترس نیست؛ پیش‌فرض‌ها می‌مانند */ }
+        })();
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main" data-en="Skip to main content">رفتن به محتوای اصلی</a>
+    <!-- نوار بالا -->
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="brand" href="index.html"><span data-en="Rasta">رستا</span> <span class="brand-sub" data-en="· Ali Mohammadi">؛ علی محمدی</span></a>
+            <nav class="topnav">
+                <a href="index.html#about" data-en="About">درباره من</a>
+                <a href="index.html#experience" data-en="Experience">سوابق کاری</a>
+                <a href="index.html#skills" data-en="Skills">مهارت‌ها</a>
+                <a href="index.html#portfolio" data-en="Portfolio">نمونه کارها</a>
+                <a href="blog.html" class="active" data-en="Blog">وبلاگ</a>
+                <a href="index.html#contact" data-en="Contact">تماس با من</a>
+            </nav>
+            <div class="topbar-controls">
+                <div class="color-swatches" role="group" aria-label="رنگ قالب" data-en-aria="Template color">
+                    <button type="button" class="swatch swatch-orange" data-color-btn="orange" aria-label="نارنجی" data-en-aria="Orange" title="نارنجی" data-en-title="Orange"></button>
+                    <button type="button" class="swatch swatch-blue" data-color-btn="blue" aria-label="آبی" data-en-aria="Blue" title="آبی" data-en-title="Blue"></button>
+                    <button type="button" class="swatch swatch-green" data-color-btn="green" aria-label="سبز" data-en-aria="Green" title="سبز" data-en-title="Green"></button>
+                    <button type="button" class="swatch swatch-purple" data-color-btn="purple" aria-label="بنفش" data-en-aria="Purple" title="بنفش" data-en-title="Purple"></button>
+                </div>
+                <button type="button" class="lang-toggle" id="langToggle" aria-label="تغییر زبان" data-en-aria="Switch to Persian">EN</button>
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغییر تم" data-en-aria="Toggle theme"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- متن نوشته -->
+    <section class="post-wrap" id="main" tabindex="-1">
+        <div class="container">
+            <article class="post-article">
+                <a class="back-link" href="blog.html" data-en="← Back to blog">→ بازگشت به وبلاگ</a>
+                <h1 data-en="Code review on a small team: the rules that actually held up">بازبینی کد در تیم کوچک؛ قانون‌هایی که واقعاً جواب دادند</h1>
+                <div class="blog-meta">
+                    <span data-en="24 Sep 2026">۲ مهر ۱۴۰۵</span>
+                    <span class="dot"></span>
+                    <span data-en="4 min read">۴ دقیقه خواندن</span>
+                    <span class="dot"></span>
+                    <span data-en="Code Review">بازبینی کد</span>
+                </div>
+                <img class="post-cover" src="images/work-2.jpg" alt="تصویر نوشته بازبینی کد" data-en-alt="Image for the code-review post" onerror="this.onerror=null;this.src='images/default.jpg'">
+
+                <p data-en="We are four developers. A year ago, a pull request would sit untouched for two days, and by the time anyone looked at it, the author had already moved on to something else and half forgotten why the code was written that way. The review comments, when they finally came, were mostly about naming and spacing. The real problems — a query inside a loop, a missing error state — sailed through, because by then everyone just wanted the thing merged.">تیم ما چهار توسعه‌دهنده است. یک سال پیش، یک درخواست ادغام دو روز دست‌نخورده می‌ماند و وقتی بالاخره کسی سراغش می‌رفت، نویسنده‌اش رفته بود سر کار دیگری و نصف دلیل نوشتن آن کد را فراموش کرده بود. نظرهای بازبینی، وقتی سرانجام می‌رسیدند، بیشتر درباره اسم‌گذاری و فاصله‌ها بود. مشکل‌های واقعی — یک کوئری وسط حلقه، یک حالت خطای جاافتاده — رد می‌شدند، چون آن موقع همه فقط می‌خواستند کار ادغام شود.</p>
+                <p data-en="We tried the obvious fix first: a stricter checklist. It made things slower and nobody read it. What actually changed the habit was three small agreements, none of them about tools.">اول سراغ راه‌حل بدیهی رفتیم: یک چک‌لیست سخت‌گیرانه‌تر. کار را کندتر کرد و هیچ‌کس نخواندش. چیزی که عادت را عوض کرد، سه توافق کوچک بود و هیچ‌کدامشان درباره ابزار نبود.</p>
+
+                <h3 data-en="1. Review before you start something new">۱. قبل از شروع کار تازه، بازبینی کن</h3>
+                <p data-en="The rule is simple: nobody opens a new task while a review is waiting on them. Not because reviews are more important than features, but because a waiting review blocks a person, and a new task blocks nobody. Within a month, the median wait dropped from two days to about three hours, and the quality of comments went up on its own — people were reading code while its author still remembered writing it.">قانون ساده است: هیچ‌کس وقتی بازبینی‌ای منتظرش است، کار تازه‌ای شروع نمی‌کند. نه چون بازبینی از قابلیت جدید مهم‌تر است؛ چون بازبینیِ منتظر، یک آدم را معطل می‌کند و کار تازه هیچ‌کس را معطل نمی‌کند. ظرف یک ماه، انتظار میانه از دو روز به حدود سه ساعت رسید و کیفیت نظرها خودش بالا رفت؛ آدم‌ها کدی را می‌خواندند که نویسنده‌اش هنوز یادش بود چطور نوشته است.</p>
+
+                <h3 data-en="2. Small enough to read in one sitting">۲. آن‌قدر کوچک که در یک نشست خوانده شود</h3>
+                <p data-en="We set a soft limit of about 300 changed lines. Not a hard gate — some changes are honestly bigger — but if a request passes it, the author writes two sentences at the top saying where to start reading and what can be skimmed. That one habit ended the worst reviews we had: the 1,200-line monsters that got an approving tick because nobody could face them.">یک سقف نرم گذاشتیم: حدود ۳۰۰ خط تغییر. دروازه سخت نیست؛ بعضی تغییرها واقعاً بزرگ‌ترند. اما اگر درخواستی از آن رد شود، نویسنده دو جمله بالای آن می‌نویسد که خواندن را از کجا شروع کنیم و کجاها را می‌شود سرسری رد کرد. همین یک عادت بدترین بازبینی‌های ما را تمام کرد: آن هیولاهای ۱۲۰۰ خطی که تیک تأیید می‌گرفتند، چون هیچ‌کس حوصله روبه‌رو شدن با آن‌ها را نداشت.</p>
+
+                <h3 data-en="3. Questions, not orders">۳. سؤال، نه دستور</h3>
+                <p data-en="The third agreement was about tone, and it mattered more than I expected. &quot;This is wrong, use a map here&quot; starts an argument. &quot;What happens here if the list is empty?&quot; starts a check. Half the time the author finds the bug themselves while answering. The other half, I learn why the code is the way it is — which, on a team of four, is worth as much as the fix.">توافق سوم درباره لحن بود و بیشتر از چیزی که فکر می‌کردم اثر داشت. «این غلط است، اینجا از مپ استفاده کن» بحث راه می‌اندازد. «اگر لیست خالی باشد اینجا چه اتفاقی می‌افتد؟» بررسی راه می‌اندازد. نصف وقت‌ها نویسنده موقع جواب دادن خودش باگ را پیدا می‌کند. نصف دیگر، من یاد می‌گیرم چرا کد این‌طور نوشته شده؛ که در تیم چهارنفره، به اندازه خود اصلاح ارزش دارد.</p>
+
+                <div class="post-note">
+                    <p data-en="None of this needed a new tool, a dashboard, or a metrics report. It needed us to admit that review was being treated as leftover work, and to move it to the front of the day instead of the end.">هیچ‌کدام از این‌ها به ابزار جدید، داشبورد یا گزارش آماری نیاز نداشت. به این نیاز داشت که قبول کنیم با بازبینی مثل کارِ باقی‌مانده رفتار می‌کردیم و جایش را از آخر روز به اول روز بیاوریم.</p>
+                </div>
+
+                <h3 data-en="What still does not work">چه چیزی هنوز جواب نمی‌دهد</h3>
+                <ul>
+                    <li data-en="Reviews of my own code: I am the senior on the team, and people still go easy on me. We rotate a named reviewer now, which helps, but not completely.">بازبینی کد خودم: ارشد تیم منم و بقیه هنوز با من ملایم برخورد می‌کنند. حالا بازبین را به نوبت مشخص می‌کنیم؛ کمک می‌کند، ولی کامل نه.</li>
+                    <li data-en="Friday-afternoon requests still wait until Sunday. We have stopped pretending otherwise and just plan around it.">درخواست‌های عصر پنجشنبه هنوز تا شنبه می‌مانند. دیگر وانمود نمی‌کنیم غیر از این است و برنامه را بر همان اساس می‌چینیم.</li>
+                    <li data-en="Style arguments still happen. The formatter settled most of them; the rest we time-box to ten minutes and then the author decides.">بحث‌های سلیقه‌ای هنوز پیش می‌آید. فرمت‌کننده بیشترشان را حل کرد؛ بقیه را ده دقیقه‌ای می‌کنیم و بعد نویسنده تصمیم می‌گیرد.</li>
+                </ul>
+                <p data-en="If your team's reviews are slow, I would not start with a checklist. I would start by asking when in the day reviews happen. Ours happened whenever there was time left over, which is to say almost never. Moving them to the front of the queue was the whole fix; the other two rules just kept it honest.">اگر بازبینی‌های تیم شما کند است، از چک‌لیست شروع نمی‌کردم. از این سؤال شروع می‌کردم که بازبینی در چه ساعتی از روز انجام می‌شود. مال ما هر وقت وقتی باقی می‌ماند انجام می‌شد؛ یعنی تقریباً هیچ‌وقت. آوردنش به اول صف، همه اصلاح بود؛ دو قانون دیگر فقط نگهش داشتند.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- پاصفحه -->
+    <footer class="footer">
+        <div class="container">
+            <p data-en="© 2026 Ali Mohammadi; built with the Rasta template">© ۱۴۰۵ علی محمدی؛ ساخته‌شده با قالب رستا</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

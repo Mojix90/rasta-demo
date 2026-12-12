@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!-- Rasta 2.0.0 -->
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-en="How I took the store's load time from 9 seconds to under 2 - Ali Mohammadi">چطور لود فروشگاه را از ۹ ثانیه به زیر ۲ ثانیه رساندم - علی محمدی</title>
+    <meta name="description" content="چطور لود فروشگاه پوشاک از ۹ ثانیه به زیر ۲ ثانیه رسید؛ سه اصلاحی که تقریباً همه کار را انجام دادند." data-en-content="How the clothing store's load time went from 9 seconds to under 2: the three fixes that did almost all of the work.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232c3e50'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23e67e22'/%3E%3C/svg%3E">
+    <script>
+        // قبل از اولین نقاشی صفحه: تم، رنگ و زبان ذخیره‌شده اعمال شود تا صفحه نپرد
+        (function () {
+            try {
+                var h = document.documentElement;
+                var t = localStorage.getItem('rasta-demo1-theme');
+                if (t !== 'dark' && t !== 'light') {
+                    t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+                }
+                h.setAttribute('data-theme', t);
+                var c = localStorage.getItem('rasta-demo1-color');
+                if (['orange','blue','green','purple'].indexOf(c) < 0) c = 'orange';
+                h.setAttribute('data-color', c);
+                if (localStorage.getItem('rasta-demo1-lang') === 'en') {
+                    h.setAttribute('lang', 'en');
+                    h.setAttribute('dir', 'ltr');
+                }
+            } catch (e) { /* ذخیره‌سازی در دسترس نیست؛ پیش‌فرض‌ها می‌مانند */ }
+        })();
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main" data-en="Skip to main content">رفتن به محتوای اصلی</a>
+    <!-- نوار بالا -->
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="brand" href="index.html"><span data-en="Rasta">رستا</span> <span class="brand-sub" data-en="· Ali Mohammadi">؛ علی محمدی</span></a>
+            <nav class="topnav">
+                <a href="index.html#about" data-en="About">درباره من</a>
+                <a href="index.html#experience" data-en="Experience">سوابق کاری</a>
+                <a href="index.html#skills" data-en="Skills">مهارت‌ها</a>
+                <a href="index.html#portfolio" data-en="Portfolio">نمونه کارها</a>
+                <a href="blog.html" class="active" data-en="Blog">وبلاگ</a>
+                <a href="index.html#contact" data-en="Contact">تماس با من</a>
+            </nav>
+            <div class="topbar-controls">
+                <div class="color-swatches" role="group" aria-label="رنگ قالب" data-en-aria="Template color">
+                    <button type="button" class="swatch swatch-orange" data-color-btn="orange" aria-label="نارنجی" data-en-aria="Orange" title="نارنجی" data-en-title="Orange"></button>
+                    <button type="button" class="swatch swatch-blue" data-color-btn="blue" aria-label="آبی" data-en-aria="Blue" title="آبی" data-en-title="Blue"></button>
+                    <button type="button" class="swatch swatch-green" data-color-btn="green" aria-label="سبز" data-en-aria="Green" title="سبز" data-en-title="Green"></button>
+                    <button type="button" class="swatch swatch-purple" data-color-btn="purple" aria-label="بنفش" data-en-aria="Purple" title="بنفش" data-en-title="Purple"></button>
+                </div>
+                <button type="button" class="lang-toggle" id="langToggle" aria-label="تغییر زبان" data-en-aria="Switch to Persian">EN</button>
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغییر تم" data-en-aria="Toggle theme"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- متن نوشته -->
+    <section class="post-wrap" id="main" tabindex="-1">
+        <div class="container">
+            <article class="post-article">
+                <a class="back-link" href="blog.html" data-en="← Back to blog">→ بازگشت به وبلاگ</a>
+                <h1 data-en="How I took the clothing store's load time from 9 seconds to under 2">چطور لود فروشگاه پوشاک را از ۹ ثانیه به زیر ۲ ثانیه رساندم</h1>
+                <div class="blog-meta">
+                    <span data-en="9 Nov 2026">۱۸ آبان ۱۴۰۵</span>
+                    <span class="dot"></span>
+                    <span data-en="4 min read">۴ دقیقه خواندن</span>
+                    <span class="dot"></span>
+                    <span data-en="Performance">کارایی</span>
+                </div>
+                <img class="post-cover" src="images/work-1.jpg" alt="تصویر فروشگاه پوشاک" data-en-alt="Image of the clothing store" onerror="this.onerror=null;this.src='images/default.jpg'">
+
+                <p data-en="When I joined the project, the store's homepage took 9 seconds to become usable on a mid-range phone. The owner blamed the server. The server was fine: the page itself shipped 4.2 MB before a visitor saw a single product, and most of that weight was ours, not the network's.">وقتی به پروژه پیوستم، صفحه اصلی فروشگاه روی یک گوشی میان‌رده ۹ ثانیه طول می‌کشید تا قابل استفاده شود. صاحب فروشگاه سرور را مقصر می‌دانست. سرور مشکلی نداشت: خود صفحه قبل از اینکه بازدیدکننده حتی یک محصول ببیند، ۴٫۲ مگابایت دانلود می‌کرد و بیشتر این وزن تقصیر خودمان بود، نه شبکه.</p>
+                <p data-en="I spent the first day measuring instead of fixing. One waterfall chart told the whole story: a hero slider with six full-size photos, three font files nobody used, and a JavaScript bundle that included the admin panel's chart library on the storefront. Three problems, and each one had an owner and a number attached.">روز اول را به جای درست کردن، صرف اندازه‌گیری کردم. یک نمودار آبشاری همه داستان را گفت: اسلایدر بالای صفحه با شش عکس تمام‌اندازه، سه فایل فونت که هیچ‌کس استفاده‌شان نمی‌کرد و یک بسته جاوااسکریپت که کتابخانه نمودار پنل مدیریت را هم روی ویترین فروشگاه بارگذاری می‌کرد. سه مشکل، و برای هر کدام یک مسئول و یک عدد مشخص بود.</p>
+
+                <h3 data-en="1. The images were the page">۱. عکس‌ها خود صفحه بودند</h3>
+                <p data-en="Product photos arrived from the camera at 3000 pixels wide and went straight to the browser, where they were displayed at 400. We resized them on upload, served a modern format with a fallback, and stopped loading the five slider photos nobody had scrolled to yet. That alone cut the page from 4.2 MB to 1.1 MB.">عکس‌های محصول با عرض ۳۰۰۰ پیکسل از دوربین می‌رسیدند و مستقیم به مرورگر می‌رفتند تا در عرض ۴۰۰ پیکسل نمایش داده شوند. اندازه‌شان را هنگام بارگذاری کم کردیم، قالب مدرن را با نسخه جایگزین ارائه دادیم و بارگذاری پنج عکس اسلایدری را که هنوز کسی به آن‌ها نرسیده بود متوقف کردیم. همین یک کار وزن صفحه را از ۴٫۲ مگابایت به ۱٫۱ مگابایت رساند.</p>
+
+                <h3 data-en="2. Half the JavaScript belonged to another page">۲. نصف جاوااسکریپت مال صفحه دیگری بود</h3>
+                <p data-en="One bundle served both the storefront and the admin panel, because that was how the project had started two years earlier. Splitting it by route took an afternoon. The storefront stopped downloading charting code, date pickers and a rich-text editor it never rendered, and first paint stopped waiting for all of it.">یک بسته واحد هم ویترین فروشگاه را تغذیه می‌کرد هم پنل مدیریت را، چون پروژه دو سال قبل این‌طور شروع شده بود. جدا کردنش بر اساس مسیر، یک بعدازظهر طول کشید. ویترین دیگر کد نمودار، انتخاب‌گر تاریخ و ویرایشگر متن غنی‌ای را که هیچ‌وقت نمایش نمی‌داد دانلود نمی‌کرد و نمایش اول صفحه دیگر منتظر همه آن‌ها نمی‌ماند.</p>
+
+                <h3 data-en="3. Fonts waited for nobody, so everything waited for fonts">۳. فونت‌ها منتظر کسی نمی‌ماندند، پس همه منتظر فونت‌ها می‌ماندند</h3>
+                <p data-en="We loaded four weights of the typeface and used two. The other two, plus a display font left over from an old campaign, blocked text rendering on slow connections. We kept the two weights in use, subset them to the characters the site actually shows, and let text paint in a fallback face while they load.">چهار وزن از فونت را بارگذاری می‌کردیم و از دو تایش استفاده می‌کردیم. آن دو تای دیگر، به‌علاوه یک فونت نمایشی باقی‌مانده از یک کمپین قدیمی، روی اتصال‌های کند نمایش متن را متوقف می‌کردند. دو وزن مورد استفاده را نگه داشتیم، آن‌ها را به نویسه‌هایی که سایت واقعاً نشان می‌دهد محدود کردیم و گذاشتیم متن تا رسیدن فونت با یک فونت جایگزین نمایش داده شود.</p>
+
+                <div class="post-note">
+                    <p data-en="The result, measured on the same phone and the same connection: usable in 1.8 seconds instead of 9. Cart conversion doubled in the month after release. I cannot prove the speed caused all of that, but nobody on the team believes it was a coincidence either.">نتیجه، با همان گوشی و همان اتصال: قابل استفاده در ۱٫۸ ثانیه به جای ۹ ثانیه. نرخ تبدیل سبد خرید در ماه بعد از انتشار دو برابر شد. نمی‌توانم ثابت کنم همه‌اش کار سرعت بوده، ولی در تیم هم کسی باور ندارد تصادفی بوده باشد.</p>
+                </div>
+
+                <h3 data-en="What I would do first next time">دفعه بعد اول سراغ چه می‌روم</h3>
+                <ul>
+                    <li data-en="Measure on a real mid-range phone, not the office machine.">روی یک گوشی میان‌رده واقعی اندازه بگیرید، نه دستگاه دفتر.</li>
+                    <li data-en="Sort fixes by megabytes and milliseconds, not by how interesting they are.">اصلاح‌ها را بر اساس مگابایت و میلی‌ثانیه مرتب کنید، نه جذابیتشان.</li>
+                    <li data-en="Write the budget down — ours is now 1.2 MB for the homepage — and check it on every release.">بودجه را بنویسید؛ مال ما حالا برای صفحه اصلی ۱٫۲ مگابایت است و در هر انتشار بررسی‌اش می‌کنیم.</li>
+                </ul>
+                <p data-en="None of this needed a new framework, a rewrite, or a bigger server. It needed one honest measurement and the discipline to fix the heaviest thing first. Most slow pages I meet are slow for the same boring reasons, and boring is good news: boring is fixable in a week.">هیچ‌کدام از این‌ها به فریم‌ورک جدید، بازنویسی یا سرور بزرگ‌تر نیاز نداشت. به یک اندازه‌گیری صادقانه نیاز داشت و انضباط اینکه اول سنگین‌ترین چیز را درست کنی. بیشتر صفحه‌های کندی که می‌بینم به همین دلیل‌های کسل‌کننده کندند و کسل‌کننده خبر خوبی است: کسل‌کننده را می‌شود در یک هفته درست کرد.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- پاصفحه -->
+    <footer class="footer">
+        <div class="container">
+            <p data-en="© 2026 Ali Mohammadi; built with the Rasta template">© ۱۴۰۵ علی محمدی؛ ساخته‌شده با قالب رستا</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
