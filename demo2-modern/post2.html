@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!-- Rasta 2.0.0 -->
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-en="A forty-component design system: where I started - Sara Karimi">دیزاین سیستم چهل کامپوننتی؛ از کجا شروع کردم - سارا کریمی</title>
+    <meta name="description" content="دیزاین سیستم چهل کامپوننتی استودیو آوا از شمردن شروع شد، نه از دکمه؛ و تحویل طرح از ۹ روز به ۶ روز رسید." data-en-content="Ava Studio's forty-component design system started with counting, not buttons, and handoff went from nine days to six.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230066ff'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23ffffff'/%3E%3C/svg%3E">
+    <script>
+        // قبل از اولین نقاشی صفحه: تم، رنگ و زبان ذخیره‌شده اعمال شود تا صفحه نپرد
+        (function () {
+            try {
+                var h = document.documentElement;
+                var t = localStorage.getItem('rasta-demo2-theme');
+                if (t !== 'dark' && t !== 'light') {
+                    t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+                }
+                h.setAttribute('data-theme', t);
+                var c = localStorage.getItem('rasta-demo2-color');
+                if (['blue','violet','rose','green'].indexOf(c) < 0) c = 'blue';
+                h.setAttribute('data-color', c);
+                if (localStorage.getItem('rasta-demo2-lang') === 'en') {
+                    h.setAttribute('lang', 'en');
+                    h.setAttribute('dir', 'ltr');
+                }
+            } catch (e) { /* ذخیره‌سازی در دسترس نیست؛ پیش‌فرض‌ها می‌مانند */ }
+        })();
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main" data-en="Skip to main content">رفتن به محتوای اصلی</a>
+    <!-- نوار بالا -->
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="brand" href="index.html" data-en="Sara Karimi">سارا کریمی</a>
+            <nav class="topbar-nav">
+                <a href="blog.html" class="active" data-en="Blog">وبلاگ</a>
+            </nav>
+            <div class="color-swatches" role="group" aria-label="رنگ قالب" data-en-aria="Template color">
+                <button type="button" class="swatch swatch-blue" data-color-value="blue" aria-label="رنگ آبی" data-en-aria="Blue" aria-pressed="true"></button>
+                <button type="button" class="swatch swatch-violet" data-color-value="violet" aria-label="رنگ بنفش" data-en-aria="Violet" aria-pressed="false"></button>
+                <button type="button" class="swatch swatch-rose" data-color-value="rose" aria-label="رنگ صورتی" data-en-aria="Rose" aria-pressed="false"></button>
+                <button type="button" class="swatch swatch-green" data-color-value="green" aria-label="رنگ سبز" data-en-aria="Green" aria-pressed="false"></button>
+            </div>
+            <button type="button" class="lang-toggle" id="langToggle" aria-label="تغییر زبان" data-en-aria="Switch to Persian">EN</button>
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغییر تم" data-en-aria="Toggle theme"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+            <a href="index.html#contact" class="btn btn-primary topbar-cta" data-en="Start a Project">شروع همکاری</a>
+        </div>
+    </header>
+
+    <!-- نوشته -->
+    <article class="post" id="main" tabindex="-1">
+        <div class="container">
+            <div class="post-inner">
+                <a class="post-back" href="blog.html" data-en="← Back to the blog">بازگشت به وبلاگ →</a>
+                <p class="blog-meta">
+                    <span data-en="20 Oct 2026">۲۸ مهر ۱۴۰۵</span>
+                    <span class="blog-meta-sep">•</span>
+                    <span data-en="Design Systems">دیزاین سیستم</span>
+                    <span class="blog-meta-sep">•</span>
+                    <span data-en="3 min read">۳ دقیقه خواندن</span>
+                </p>
+                <h1 data-en="A forty-component design system: where I started">دیزاین سیستم چهل کامپوننتی؛ از کجا شروع کردم</h1>
+                <p class="post-lead" data-en="At Ava Studio, three products had grown up separately and it showed. This is how the design system started — not with buttons, but with counting — and how handoff went from nine days to six.">در استودیو آوا سه محصول جدا از هم بزرگ شده بودند و این دیده می‌شد. دیزاین سیستم از اینجا شروع شد؛ نه با دکمه، با شمردن. و تحویل طرح به توسعه از ۹ روز به ۶ روز رسید.</p>
+                <figure class="post-media">
+                    <img src="images/work-3.jpg" alt="داشبورد مدیریتی" data-en-alt="Admin dashboard" onerror="this.onerror=null;this.src='images/default.jpg'">
+                </figure>
+
+                <div class="post-body">
+                    <h2 data-en="First, I counted">اول شمردم</h2>
+                    <p data-en="Before drawing anything, I spent two days taking screenshots. Every table, every form, every modal in the three products, pasted into one long page. The count was embarrassing: eleven different table styles, seven ways of showing an error, and four shades of what was supposed to be the same blue. Nobody had decided any of that. It had just accumulated, one reasonable screen at a time.">پیش از کشیدن هر چیزی، دو روز اسکرین‌شات گرفتم. هر جدول، هر فرم، هر مودال در هر سه محصول، چسبانده‌شده در یک صفحه بلند. شمارش خجالت‌آور بود: یازده مدل جدول مختلف، هفت راه نشان دادن خطا و چهار سایه از آبی‌ای که قرار بود یکی باشد. هیچ‌کس هیچ‌کدام را تصمیم نگرفته بود. فقط جمع شده بودند، هر بار یک صفحه معقول.</p>
+                    <p data-en="That page did more persuading than any presentation could. When the product managers saw eleven tables side by side, the argument for a system was over. We were not debating taste anymore; we were looking at maintenance cost.">آن صفحه بیشتر از هر ارائه‌ای قانع کرد. وقتی مدیرهای محصول یازده جدول را کنار هم دیدند، بحث بر سر اصل دیزاین سیستم تمام شد. دیگر درباره سلیقه بحث نمی‌کردیم؛ داشتیم به هزینه نگهداری نگاه می‌کردیم.</p>
+
+                    <h2 data-en="What we built first">اول چه ساختیم</h2>
+                    <p data-en="Not buttons. Buttons are where design systems go to feel productive while nothing changes. We started with the pieces that appeared on the most screens and caused the most arguments: tables, form fields with their error states, and the page header. Forty components sounds like a lot; the first twelve did most of the work.">نه دکمه. دکمه جایی است که دیزاین سیستم‌ها می‌روند تا حس بهره‌وری بدهند، در حالی که هیچ چیز عوض نمی‌شود. از تکه‌هایی شروع کردیم که روی بیشترین صفحه‌ها بودند و بیشترین بحث را راه می‌انداختند: جدول‌ها، فیلدهای فرم با حالت خطایشان و سربرگ صفحه. چهل کامپوننت زیاد به نظر می‌رسد؛ دوازده تای اول بیشتر کار را انجام دادند.</p>
+                    <ul>
+                        <li data-en="One table, with sorting, empty state and loading state designed — not left to each developer.">یک جدول، با مرتب‌سازی، حالت خالی و حالت بارگذاری طراحی‌شده؛ نه رها شده به هر توسعه‌دهنده.</li>
+                        <li data-en="Form fields where the error message has a fixed place, so layouts stop jumping.">فیلدهای فرم که پیام خطا در آن‌ها جای ثابت دارد تا چیدمان دیگر نپرد.</li>
+                        <li data-en="Persian type rules baked in: line-height, digit style, and where bold is allowed.">قانون‌های تایپ فارسی داخل خود کامپوننت: فاصله خط، سبک رقم و اینکه بولد کجا اجازه دارد.</li>
+                    </ul>
+                    <p data-en="Each component shipped with the states nobody designs: empty, loading, error, and too much text. A component without its ugly states is a promise the next screen will break.">هر کامپوننت با حالت‌هایی تحویل داده شد که هیچ‌کس طراحی‌شان نمی‌کند: خالی، در حال بارگذاری، خطا و متن بیش از حد. کامپوننت بدون حالت‌های زشتش قولی است که صفحه بعدی آن را می‌شکند.</p>
+
+                    <blockquote data-en="A design system is not a library of pretty parts. It is the set of arguments the team no longer has to have.">دیزاین سیستم کتابخانه تکه‌های قشنگ نیست؛ مجموعه بحث‌هایی است که تیم دیگر لازم نیست داشته باشد.</blockquote>
+
+                    <h2 data-en="What changed afterwards">بعدش چه عوض شد</h2>
+                    <p data-en="Handoff went from nine days to six within two months, mostly because developers stopped asking which table to use and designers stopped redrawing the same form. The surprise was consistency of language: error messages started sounding like one person wrote them, because one person had — inside the component, once.">تحویل طرح ظرف دو ماه از ۹ روز به ۶ روز رسید، بیشتر چون توسعه‌دهنده‌ها دیگر نمی‌پرسیدند کدام جدول و طراح‌ها دیگر همان فرم را از نو نمی‌کشیدند. غافلگیری، یکدستی زبان بود: پیام‌های خطا شروع کردند به شبیه نوشته یک نفر شدن، چون یک نفر نوشته بودشان؛ داخل کامپوننت، یک بار.</p>
+                    <p data-en="If I started again, I would count first again. The screenshots were the project; the forty components were just what the counting asked for.">اگر دوباره شروع می‌کردم، باز اول می‌شمردم. اسکرین‌شات‌ها خود پروژه بودند؛ چهل کامپوننت فقط همان چیزی بود که شمارش خواسته بود.</p>
+                </div>
+
+                <div class="post-author">
+                    <img src="images/profile.jpg" alt="تصویر پروفایل" data-en-alt="Profile photo" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    <div>
+                        <p class="post-author-name" data-en="Sara Karimi">سارا کریمی</p>
+                        <p class="post-author-role" data-en="Product &amp; UI Designer">طراح محصول و رابط کاربری</p>
+                    </div>
+                    <a class="btn btn-outline post-author-btn" href="index.html#contact" data-en="Start a Project">شروع همکاری</a>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- پاصفحه -->
+    <footer class="footer">
+        <div class="container">
+            <p data-en="Sara Karimi — Tehran, 2026">سارا کریمی — تهران، ۱۴۰۵</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!-- Rasta 2.0.0 -->
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-en="Persian typography in interfaces: five mistakes I keep seeing - Sara Karimi">تایپوگرافی فارسی در رابط کاربری؛ پنج اشتباه تکراری - سارا کریمی</title>
+    <meta name="description" content="پنج اشتباه تکراری تایپوگرافی فارسی در رابط کاربری؛ فاصله خط، رقم قیمت، بولد، تراز متن و نیم‌فاصله." data-en-content="Five recurring Persian typography mistakes in interfaces: line-height, price digits, bold, justification and the half-space.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230066ff'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23ffffff'/%3E%3C/svg%3E">
+    <script>
+        // قبل از اولین نقاشی صفحه: تم، رنگ و زبان ذخیره‌شده اعمال شود تا صفحه نپرد
+        (function () {
+            try {
+                var h = document.documentElement;
+                var t = localStorage.getItem('rasta-demo2-theme');
+                if (t !== 'dark' && t !== 'light') {
+                    t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+                }
+                h.setAttribute('data-theme', t);
+                var c = localStorage.getItem('rasta-demo2-color');
+                if (['blue','violet','rose','green'].indexOf(c) < 0) c = 'blue';
+                h.setAttribute('data-color', c);
+                if (localStorage.getItem('rasta-demo2-lang') === 'en') {
+                    h.setAttribute('lang', 'en');
+                    h.setAttribute('dir', 'ltr');
+                }
+            } catch (e) { /* ذخیره‌سازی در دسترس نیست؛ پیش‌فرض‌ها می‌مانند */ }
+        })();
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main" data-en="Skip to main content">رفتن به محتوای اصلی</a>
+    <!-- نوار بالا -->
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="brand" href="index.html" data-en="Sara Karimi">سارا کریمی</a>
+            <nav class="topbar-nav">
+                <a href="blog.html" class="active" data-en="Blog">وبلاگ</a>
+            </nav>
+            <div class="color-swatches" role="group" aria-label="رنگ قالب" data-en-aria="Template color">
+                <button type="button" class="swatch swatch-blue" data-color-value="blue" aria-label="رنگ آبی" data-en-aria="Blue" aria-pressed="true"></button>
+                <button type="button" class="swatch swatch-violet" data-color-value="violet" aria-label="رنگ بنفش" data-en-aria="Violet" aria-pressed="false"></button>
+                <button type="button" class="swatch swatch-rose" data-color-value="rose" aria-label="رنگ صورتی" data-en-aria="Rose" aria-pressed="false"></button>
+                <button type="button" class="swatch swatch-green" data-color-value="green" aria-label="رنگ سبز" data-en-aria="Green" aria-pressed="false"></button>
+            </div>
+            <button type="button" class="lang-toggle" id="langToggle" aria-label="تغییر زبان" data-en-aria="Switch to Persian">EN</button>
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغییر تم" data-en-aria="Toggle theme"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+            <a href="index.html#contact" class="btn btn-primary topbar-cta" data-en="Start a Project">شروع همکاری</a>
+        </div>
+    </header>
+
+    <!-- نوشته -->
+    <article class="post" id="main" tabindex="-1">
+        <div class="container">
+            <div class="post-inner">
+                <a class="post-back" href="blog.html" data-en="← Back to the blog">بازگشت به وبلاگ →</a>
+                <p class="blog-meta">
+                    <span data-en="1 Oct 2026">۹ مهر ۱۴۰۵</span>
+                    <span class="blog-meta-sep">•</span>
+                    <span data-en="Typography">تایپوگرافی</span>
+                    <span class="blog-meta-sep">•</span>
+                    <span data-en="3 min read">۳ دقیقه خواندن</span>
+                </p>
+                <h1 data-en="Persian typography in interfaces: five mistakes I keep seeing">تایپوگرافی فارسی در رابط کاربری؛ پنج اشتباه تکراری</h1>
+                <p class="post-lead" data-en="Most Persian interfaces that feel foreign are not badly designed. They are Latin interfaces with Persian words poured in. These are the five mistakes I find in almost every audit.">بیشتر رابط‌های فارسی‌ای که غریبه حس می‌شوند، بد طراحی نشده‌اند؛ رابط لاتین‌اند که کلمه فارسی در آن‌ها ریخته شده. این پنج اشتباه را تقریباً در هر بررسی‌ای پیدا می‌کنم.</p>
+                <figure class="post-media">
+                    <img src="images/work-2.jpg" alt="فروشگاه آنلاین" data-en-alt="Online store" onerror="this.onerror=null;this.src='images/default.jpg'">
+                </figure>
+
+                <div class="post-body">
+                    <h2 data-en="1. Line-height borrowed from Latin">۱. فاصله خط قرض‌گرفته از لاتین</h2>
+                    <p data-en="Persian letters are taller and deeper than Latin ones; dots sit above, tails below. A line-height of 1.4 that looks airy in English makes Persian lines collide and feel cramped. For body text I start at 1.9 and adjust from there. It is the single cheapest fix on this list and the one most often skipped.">حرف‌های فارسی از حرف‌های لاتین بلندتر و عمیق‌ترند؛ نقطه‌ها بالا می‌نشینند و دنباله‌ها پایین. فاصله خط ۱٫۴ که در انگلیسی هوادار به نظر می‌رسد، خط‌های فارسی را به هم می‌کوبد و تنگ حسشان می‌کند. برای متن اصلی از ۱٫۹ شروع می‌کنم و از آنجا تنظیم می‌کنم. ارزان‌ترین اصلاح این فهرست است و همان که بیشتر از همه رد می‌شود.</p>
+
+                    <h2 data-en="2. Latin digits in prices">۲. رقم لاتین وسط قیمت</h2>
+                    <p data-en="A price written with Latin digits inside a Persian sentence breaks the reading rhythm and, worse, the thousands separator lands in confusing places. Persian digits with the proper separator read as one number. The exception is technical identifiers — order codes, tracking numbers — where Latin digits are what the user will copy.">قیمتی که با رقم لاتین وسط جمله فارسی نوشته شود، ریتم خواندن را می‌شکند و بدتر، جداکننده هزارگان جاهای گیج‌کننده‌ای می‌نشیند. رقم فارسی با جداکننده درست، یک عدد خوانده می‌شود. استثنا شناسه‌های فنی‌اند — کد سفارش، شماره رهگیری — که کاربر قرار است کپی‌شان کند و رقم لاتین در آن‌ها درست است.</p>
+
+                    <h2 data-en="3. Bold everywhere">۳. بولد همه‌جا</h2>
+                    <p data-en="When the heading, the label, the button and the price are all bold, nothing is. Persian typefaces already carry a lot of visual weight in their strokes; a medium weight with size contrast usually says &quot;important&quot; more clearly than bold at the same size. I keep bold for one level per screen and let size and spacing do the rest.">وقتی تیتر، برچسب، دکمه و قیمت همه بولدند، هیچ‌کدام نیستند. حروف فارسی در خود ضربه‌هایشان وزن بصری زیادی دارند؛ وزن متوسط با تفاوت اندازه معمولاً «مهم» را روشن‌تر از بولد هم‌اندازه می‌گوید. بولد را برای یک سطح در هر صفحه نگه می‌دارم و بقیه را به اندازه و فاصله می‌سپارم.</p>
+
+                    <h2 data-en="4. Justified text with rivers">۴. متن ترازشده با رودخانه</h2>
+                    <p data-en="Justifying Persian body text stretches the spaces between words unevenly, and because Persian words connect, the stretching shows as pale rivers running down the paragraph. Right-aligned text with a ragged left edge reads calmer and, in every test I have run, no slower.">تراز کردن متن اصلی فارسی فاصله بین کلمه‌ها را نابرابر کش می‌دهد و چون کلمه‌های فارسی به هم می‌چسبند، این کشیدگی به صورت رودخانه‌های کم‌رنگ در پاراگراف دیده می‌شود. متن راست‌چین با لبه چپ ناهموار آرام‌تر خوانده می‌شود و در هر تستی که گرفته‌ام، کندتر هم نبوده است.</p>
+
+                    <h2 data-en="5. The half-space treated as decoration">۵. نیم‌فاصله، تزئینی فرض‌شده</h2>
+                    <p data-en="Words like &quot;می‌شود&quot; written with a full space or glued together change how the eye groups them, and in a button they change the width you designed for. This is not pedantry: a missing half-space in a form label is one of the first things users mention when they say an interface &quot;does not feel Persian&quot;. They cannot name it, but they see it.">کلمه‌هایی مثل «می‌شود» که با فاصله کامل یا چسبیده نوشته شوند، گروه‌بندی چشم را عوض می‌کنند و در دکمه، عرضی را که طراحی کرده‌اید تغییر می‌دهند. این وسواس نیست: نیم‌فاصله جاافتاده در برچسب فرم، از اولین چیزهایی است که کاربرها می‌گویند وقتی می‌گویند رابط «فارسی حس نمی‌شود». اسمش را نمی‌دانند، ولی می‌بینندش.</p>
+
+                    <blockquote data-en="Persian typography is not a font choice. It is line-height, digits, weight and half-spaces — the decisions nobody screenshots.">تایپوگرافی فارسی انتخاب فونت نیست؛ فاصله خط، رقم، وزن و نیم‌فاصله است؛ تصمیم‌هایی که هیچ‌کس از آن‌ها اسکرین‌شات نمی‌گیرد.</blockquote>
+
+                    <p data-en="None of these five needs a redesign. An afternoon with the type scale and the number formatting fixes most of them, and the interface stops feeling translated. That feeling — not any single rule — is what users are actually reporting.">هیچ‌کدام از این پنج تا به بازطراحی نیاز ندارد. یک بعدازظهر با مقیاس تایپ و قالب‌بندی عددها بیشترشان را درست می‌کند و رابط دیگر ترجمه‌شده حس نمی‌شود. همان حس — نه هیچ قانون تکی — چیزی است که کاربرها واقعاً گزارش می‌دهند.</p>
+                </div>
+
+                <div class="post-author">
+                    <img src="images/profile.jpg" alt="تصویر پروفایل" data-en-alt="Profile photo" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    <div>
+                        <p class="post-author-name" data-en="Sara Karimi">سارا کریمی</p>
+                        <p class="post-author-role" data-en="Product &amp; UI Designer">طراح محصول و رابط کاربری</p>
+                    </div>
+                    <a class="btn btn-outline post-author-btn" href="index.html#contact" data-en="Start a Project">شروع همکاری</a>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- پاصفحه -->
+    <footer class="footer">
+        <div class="container">
+            <p data-en="Sara Karimi — Tehran, 2026">سارا کریمی — تهران، ۱۴۰۵</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

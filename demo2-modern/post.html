@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!-- Rasta 2.0.0 -->
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-en="How the money-transfer flow went from seven steps to three – Sara Karimi">مسیر انتقال وجه چطور از هفت مرحله به سه مرحله رسید - سارا کریمی</title>
+    <meta name="description" content="مسیر انتقال وجه در اپلیکیشن بانکی زرین چطور از هفت مرحله به سه مرحله رسید و خطاهای کاربر ۳۷٪ کمتر شد." data-en-content="How the money-transfer flow in the Zarrin banking app went from seven steps to three, and user errors fell by 37%.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230066ff'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23ffffff'/%3E%3C/svg%3E">
+    <script>
+        // قبل از اولین نقاشی صفحه: تم، رنگ و زبان ذخیره‌شده اعمال شود تا صفحه نپرد
+        (function () {
+            try {
+                var h = document.documentElement;
+                var t = localStorage.getItem('rasta-demo2-theme');
+                if (t !== 'dark' && t !== 'light') {
+                    t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+                }
+                h.setAttribute('data-theme', t);
+                var c = localStorage.getItem('rasta-demo2-color');
+                if (['blue','violet','rose','green'].indexOf(c) < 0) c = 'blue';
+                h.setAttribute('data-color', c);
+                if (localStorage.getItem('rasta-demo2-lang') === 'en') {
+                    h.setAttribute('lang', 'en');
+                    h.setAttribute('dir', 'ltr');
+                }
+            } catch (e) { /* ذخیره‌سازی در دسترس نیست؛ پیش‌فرض‌ها می‌مانند */ }
+        })();
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main" data-en="Skip to main content">رفتن به محتوای اصلی</a>
+    <!-- نوار بالا -->
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="brand" href="index.html" data-en="Sara Karimi">سارا کریمی</a>
+            <nav class="topbar-nav">
+                <a href="blog.html" class="active" data-en="Blog">وبلاگ</a>
+            </nav>
+            <div class="color-swatches" role="group" aria-label="رنگ قالب" data-en-aria="Template color">
+                <button type="button" class="swatch swatch-blue" data-color-value="blue" aria-label="رنگ آبی" data-en-aria="Blue" aria-pressed="true"></button>
+                <button type="button" class="swatch swatch-violet" data-color-value="violet" aria-label="رنگ بنفش" data-en-aria="Violet" aria-pressed="false"></button>
+                <button type="button" class="swatch swatch-rose" data-color-value="rose" aria-label="رنگ صورتی" data-en-aria="Rose" aria-pressed="false"></button>
+                <button type="button" class="swatch swatch-green" data-color-value="green" aria-label="رنگ سبز" data-en-aria="Green" aria-pressed="false"></button>
+            </div>
+            <button type="button" class="lang-toggle" id="langToggle" aria-label="تغییر زبان" data-en-aria="Switch to Persian">EN</button>
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغییر تم" data-en-aria="Toggle theme"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+            <a href="index.html#contact" class="btn btn-primary topbar-cta" data-en="Start a Project">شروع همکاری</a>
+        </div>
+    </header>
+
+    <!-- نوشته -->
+    <article class="post" id="main" tabindex="-1">
+        <div class="container">
+            <div class="post-inner">
+                <a class="post-back" href="blog.html" data-en="← Back to the blog">بازگشت به وبلاگ →</a>
+                <p class="blog-meta">
+                    <span data-en="3 Nov 2026">۱۲ آبان ۱۴۰۵</span>
+                    <span class="blog-meta-sep">•</span>
+                    <span data-en="User Experience">تجربه کاربری</span>
+                    <span class="blog-meta-sep">•</span>
+                    <span data-en="3 min read">۳ دقیقه خواندن</span>
+                </p>
+                <h1 data-en="How the money-transfer flow went from seven steps to three">مسیر انتقال وجه چطور از هفت مرحله به سه مرحله رسید</h1>
+                <p class="post-lead" data-en="In the Zarrin banking app, transferring money took seven steps and users kept abandoning it halfway. This is what we saw in testing, what we cut, and what changed afterwards.">در اپلیکیشن بانکی زرین، انتقال وجه هفت مرحله داشت و کاربرها وسط راه رهایش می‌کردند. این یادداشت می‌گوید در تست چه دیدیم، چه چیزی را حذف کردیم و بعدش چه اتفاقی افتاد.</p>
+                <figure class="post-media">
+                    <img src="images/work-1.jpg" alt="اپلیکیشن بانکی" data-en-alt="Banking app" onerror="this.onerror=null;this.src='images/default.jpg'">
+                </figure>
+
+                <div class="post-body">
+                    <h2 data-en="First, we watched">اول تماشا کردیم</h2>
+                    <p data-en="Before touching Figma, we sat twelve real users down with the current flow and asked each of them to send money to a saved contact. Nobody failed completely — but almost everyone hesitated at the same two screens. One asked for the transfer type before the amount, which meant choosing a word they did not understand before doing the thing they came for. The other repeated the destination card number in full, and people stopped to check digits they had already checked.">پیش از آنکه سراغ فیگما برویم، دوازده کاربر واقعی را نشاندیم و از هر کدام خواستیم به یک مخاطب ذخیره‌شده پول بفرستند. هیچ‌کس کامل شکست نخورد، اما تقریباً همه در دو صفحه یکسان مکث کردند. یکی پیش از مبلغ، نوع انتقال را می‌پرسید؛ یعنی کاربر باید کلمه‌ای را انتخاب می‌کرد که معنایش را نمی‌دانست، پیش از کاری که برایش آمده بود. صفحه دیگر شماره کارت مقصد را کامل تکرار می‌کرد و آدم‌ها می‌ایستادند تا رقم‌هایی را که قبلاً چک کرده بودند، دوباره چک کنند.</p>
+                    <p data-en="The hesitation was the data. Where people pause, they are deciding whether they trust the screen — and in a banking app, that decision often ends with closing the app.">همان مکث، داده اصلی بود. جایی که آدم مکث می‌کند، دارد تصمیم می‌گیرد به صفحه اعتماد کند یا نه؛ و در اپلیکیشن بانکی، این تصمیم خیلی وقت‌ها با بستن برنامه تمام می‌شود.</p>
+
+                    <h2 data-en="What we cut">چه چیزی را حذف کردیم</h2>
+                    <p data-en="We removed three steps, not by merging screens at random, but by asking of each one: does the user know something here that they did not know on the previous screen? Three times, the answer was no.">سه مرحله را حذف کردیم؛ نه با چسباندن صفحه‌ها به هم، بلکه با یک سوال برای هر مرحله: کاربر اینجا چیزی می‌داند که در صفحه قبل نمی‌دانست؟ سه بار جواب منفی بود.</p>
+                    <ul>
+                        <li data-en="The transfer-type step: the app already knew it from the destination, so we stopped asking.">مرحله نوع انتقال: برنامه از روی مقصد خودش می‌دانست؛ دیگر نپرسیدیم.</li>
+                        <li data-en="The full card-number review: replaced with the contact name and the last four digits.">بازبینی کامل شماره کارت: جایش نام مخاطب و چهار رقم آخر آمد.</li>
+                        <li data-en="The separate description screen: it became one optional line under the amount.">صفحه جدا برای توضیحات: شد یک خط اختیاری زیر مبلغ.</li>
+                    </ul>
+                    <p data-en="What stayed was deliberate: amount, confirmation with the recipient's name in large type, and the receipt. Confirmation actually got bigger — when the flow is short, the one moment of checking should be unmissable.">آنچه ماند، عمدی ماند: مبلغ، تأیید با نام گیرنده با فونت درشت، و رسید. صفحه تأیید حتی بزرگ‌تر شد؛ وقتی مسیر کوتاه است، همان یک لحظه چک کردن باید از چشم نیفتد.</p>
+
+                    <blockquote data-en="Shorter is not the goal. Fewer moments of doubt is the goal — sometimes that means making one screen bigger, not removing it.">کوتاه‌تر شدن هدف نیست؛ کمتر شدن لحظه‌های تردید هدف است. گاهی یعنی یک صفحه را بزرگ‌تر کنی، نه حذفش کنی.</blockquote>
+
+                    <h2 data-en="The second test">تست دوم</h2>
+                    <p data-en="Two weeks later we ran the same task with twelve new users. Errors — wrong amount, wrong contact, backing out mid-flow — fell by 37%. Two people still paused at the confirmation screen, checking a name they had chosen themselves. Support tickets about transfers did not vanish, but the ones that said “I was not sure it went through” mostly did.">دو هفته بعد همان کار را با دوازده کاربر تازه تکرار کردیم. خطاها — مبلغ اشتباه، مخاطب اشتباه، برگشتن وسط مسیر — ۳۷٪ کمتر شد. دو نفر هنوز روی صفحه تأیید مکث کردند؛ اسم را چک می‌کردند، با اینکه خودشان انتخابش کرده بودند. تیکت‌های پشتیبانی درباره انتقال صفر نشد، اما آن‌هایی که می‌گفتند «مطمئن نبودم انجام شد یا نه» تقریباً از بین رفت.</p>
+                    <p data-en="If I had to compress the lesson into one line: count the moments of doubt, not the screens. A flow can have three steps and still feel risky, or seven and feel calm. Ours had seven and felt risky — that was the real problem.">اگر بخواهم درسش را در یک خط بگویم: لحظه‌های تردید را بشمارید، نه صفحه‌ها را. یک مسیر می‌تواند سه مرحله داشته باشد و باز پرخطر حس شود، یا هفت مرحله داشته باشد و آرام باشد. مسیر ما هفت مرحله داشت و پرخطر حس می‌شد؛ مشکل اصلی همان بود.</p>
+                </div>
+
+                <div class="post-author">
+                    <img src="images/profile.jpg" alt="تصویر پروفایل" data-en-alt="Profile photo" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    <div>
+                        <p class="post-author-name" data-en="Sara Karimi">سارا کریمی</p>
+                        <p class="post-author-role" data-en="Product &amp; UI Designer">طراح محصول و رابط کاربری</p>
+                    </div>
+                    <a class="btn btn-outline post-author-btn" href="index.html#contact" data-en="Start a Project">شروع همکاری</a>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- پاصفحه -->
+    <footer class="footer">
+        <div class="container">
+            <p data-en="Sara Karimi — Tehran, 2026">سارا کریمی — تهران، ۱۴۰۵</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!-- Rasta 2.0.0 -->
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-en="Blog – Sara Karimi">وبلاگ - سارا کریمی</title>
+    <meta name="description" content="یادداشت‌های کاری سارا کریمی درباره تجربه کاربری، دیزاین سیستم و تایپوگرافی فارسی." data-en-content="Work notes by Sara Karimi on user experience, design systems and Persian typography.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230066ff'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23ffffff'/%3E%3C/svg%3E">
+    <script>
+        // قبل از اولین نقاشی صفحه: تم، رنگ و زبان ذخیره‌شده اعمال شود تا صفحه نپرد
+        (function () {
+            try {
+                var h = document.documentElement;
+                var t = localStorage.getItem('rasta-demo2-theme');
+                if (t !== 'dark' && t !== 'light') {
+                    t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+                }
+                h.setAttribute('data-theme', t);
+                var c = localStorage.getItem('rasta-demo2-color');
+                if (['blue','violet','rose','green'].indexOf(c) < 0) c = 'blue';
+                h.setAttribute('data-color', c);
+                if (localStorage.getItem('rasta-demo2-lang') === 'en') {
+                    h.setAttribute('lang', 'en');
+                    h.setAttribute('dir', 'ltr');
+                }
+            } catch (e) { /* ذخیره‌سازی در دسترس نیست؛ پیش‌فرض‌ها می‌مانند */ }
+        })();
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main" data-en="Skip to main content">رفتن به محتوای اصلی</a>
+    <!-- نوار بالا -->
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="brand" href="index.html" data-en="Sara Karimi">سارا کریمی</a>
+            <nav class="topbar-nav">
+                <a href="blog.html" class="active" data-en="Blog">وبلاگ</a>
+            </nav>
+            <div class="color-swatches" role="group" aria-label="رنگ قالب" data-en-aria="Template color">
+                <button type="button" class="swatch swatch-blue" data-color-value="blue" aria-label="رنگ آبی" data-en-aria="Blue" aria-pressed="true"></button>
+                <button type="button" class="swatch swatch-violet" data-color-value="violet" aria-label="رنگ بنفش" data-en-aria="Violet" aria-pressed="false"></button>
+                <button type="button" class="swatch swatch-rose" data-color-value="rose" aria-label="رنگ صورتی" data-en-aria="Rose" aria-pressed="false"></button>
+                <button type="button" class="swatch swatch-green" data-color-value="green" aria-label="رنگ سبز" data-en-aria="Green" aria-pressed="false"></button>
+            </div>
+            <button type="button" class="lang-toggle" id="langToggle" aria-label="تغییر زبان" data-en-aria="Switch to Persian">EN</button>
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغییر تم" data-en-aria="Toggle theme"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+            <a href="index.html#contact" class="btn btn-primary topbar-cta" data-en="Start a Project">شروع همکاری</a>
+        </div>
+    </header>
+
+    <!-- سربرگ وبلاگ -->
+    <section class="blog-hero" id="main" tabindex="-1">
+        <div class="container">
+            <p class="hero-badge" data-en="Notes from the work">یادداشت‌های کاری</p>
+            <h1 data-en="Blog">وبلاگ</h1>
+            <p class="blog-lead" data-en="Short notes from real projects: what I changed, what I tested, and what the numbers said afterwards.">یادداشت‌های کوتاهی از پروژه‌های واقعی؛ چه چیزی را عوض کردم، چطور تستش کردم و بعدش عددها چه گفتند.</p>
+        </div>
+    </section>
+
+    <!-- فهرست نوشته‌ها -->
+    <section class="blog-list">
+        <div class="container">
+            <div class="blog-grid">
+                <article class="blog-card">
+                    <a class="blog-card-media" href="post.html">
+                        <img src="images/work-1.jpg" alt="اپلیکیشن بانکی" data-en-alt="Banking app" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    </a>
+                    <div class="blog-card-body">
+                        <p class="blog-meta">
+                            <span data-en="3 Nov 2026">۱۲ آبان ۱۴۰۵</span>
+                            <span class="blog-meta-sep">•</span>
+                            <span data-en="User Experience">تجربه کاربری</span>
+                            <span class="blog-meta-sep">•</span>
+                            <span data-en="3 min read">۳ دقیقه خواندن</span>
+                        </p>
+                        <h2><a href="post.html" data-en="How the money-transfer flow went from seven steps to three">مسیر انتقال وجه چطور از هفت مرحله به سه مرحله رسید</a></h2>
+                        <p class="blog-excerpt" data-en="Users kept abandoning the transfer halfway. We watched twelve of them try, cut three steps, and errors fell by 37%.">کاربرها وسط انتقال وجه رهایش می‌کردند. دوازده نفرشان را تماشا کردیم، سه مرحله را حذف کردیم و خطاها ۳۷٪ کمتر شد.</p>
+                        <a class="blog-more" href="post.html" data-en="Read more →">ادامه مطلب ←</a>
+                    </div>
+                </article>
+
+                <article class="blog-card">
+                    <a class="blog-card-media" href="post2.html">
+                        <img src="images/work-3.jpg" alt="داشبورد مدیریتی" data-en-alt="Admin dashboard" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    </a>
+                    <div class="blog-card-body">
+                        <p class="blog-meta">
+                            <span data-en="20 Oct 2026">۲۸ مهر ۱۴۰۵</span>
+                            <span class="blog-meta-sep">•</span>
+                            <span data-en="Design Systems">دیزاین سیستم</span>
+                            <span class="blog-meta-sep">•</span>
+                            <span data-en="3 min read">۳ دقیقه خواندن</span>
+                        </p>
+                        <h2><a href="post2.html" data-en="A forty-component design system: where I started">دیزاین سیستم چهل کامپوننتی؛ از کجا شروع کردم</a></h2>
+                        <p class="blog-excerpt" data-en="I did not start with buttons. I started by counting how many different table styles three products had quietly grown.">از دکمه شروع نکردم؛ از شمردن شروع کردم. سه محصول، بی‌سر و صدا، چند مدل جدول مختلف ساخته بودند؟</p>
+                        <a class="blog-more" href="post2.html" data-en="Read more →">ادامه مطلب ←</a>
+                    </div>
+                </article>
+
+                <article class="blog-card">
+                    <a class="blog-card-media" href="post3.html">
+                        <img src="images/work-2.jpg" alt="فروشگاه آنلاین" data-en-alt="Online store" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    </a>
+                    <div class="blog-card-body">
+                        <p class="blog-meta">
+                            <span data-en="1 Oct 2026">۹ مهر ۱۴۰۵</span>
+                            <span class="blog-meta-sep">•</span>
+                            <span data-en="Typography">تایپوگرافی</span>
+                            <span class="blog-meta-sep">•</span>
+                            <span data-en="3 min read">۳ دقیقه خواندن</span>
+                        </p>
+                        <h2><a href="post3.html" data-en="Persian typography in interfaces: five mistakes I keep seeing">تایپوگرافی فارسی در رابط کاربری؛ پنج اشتباه تکراری</a></h2>
+                        <p class="blog-excerpt" data-en="Tight line-height, Latin digits in prices, bold everywhere. Small things that make a Persian interface feel foreign.">فاصله خط کم، عدد لاتین وسط قیمت، بولد همه‌جا. جزئیات کوچکی که رابط فارسی را غریبه می‌کنند.</p>
+                        <a class="blog-more" href="post3.html" data-en="Read more →">ادامه مطلب ←</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- پاصفحه -->
+    <footer class="footer">
+        <div class="container">
+            <p data-en="Sara Karimi — Tehran, 2026">سارا کریمی — تهران، ۱۴۰۵</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
