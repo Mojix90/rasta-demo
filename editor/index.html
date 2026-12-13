@@ -980,8 +980,8 @@ window.addEventListener('beforeunload', function () { flushSave(false); });
 window.addEventListener('pagehide', function () { flushSave(false); });
 // دو زبانه: تغییر زبانه دیگر بی‌صدا با ذخیره این زبانه پاک نمی‌شود
 window.addEventListener('storage', function (e) {
-    if (e.key !== 'rasta-editor' || e.newValue === null) return;
-    if (e.newValue === JSON.stringify(state)) return;
+    if (e.key !== 'rasta-editor') return;
+    if (e.newValue !== null && e.newValue === JSON.stringify(state)) return;
     externalChange = true;
     clearTimeout(saveTimer);
     var warn = document.getElementById('externalWarn');
@@ -1570,9 +1570,9 @@ function refreshImageWarnings() {
 }
 function checkRemoteImages() {
     var urls = [];
-    if (/^https:\/\//i.test((state.photo || '').trim())) urls.push(state.photo.trim());
+    if (validHttpsImageUrl(state.photo)) urls.push(state.photo.trim());
     state.portfolio.forEach(function (item) {
-        if (/^https:\/\//i.test((item.image || '').trim())) urls.push(item.image.trim());
+        if (validHttpsImageUrl(item.image)) urls.push(item.image.trim());
     });
     urls.forEach(function (url) {
         // شکست همیشگی کش نمی‌شود؛ بعد از ۳۰ ثانیه دوباره آزموده می‌شود
@@ -1996,6 +1996,7 @@ function normalizePhoneIntl(raw) {
     if (digits.indexOf('00') === 0 && digits.length > 9) return '+' + digits.slice(2);
     if (digits.indexOf('98') === 0 && digits.length === 12) return '+' + digits;
     if (digits.charAt(0) === '0' && digits.length === 11) return '+98' + digits.slice(1);
+    if (digits.charAt(0) === '9' && digits.length === 10) return '+98' + digits;
     return t;
 }
 
@@ -2635,10 +2636,16 @@ function downloadWarnings() {
     // هر مورد نمونه باقی‌مانده جدا شمرده می‌شود؛ ویرایش یا حذف یک مورد،
     // هشدار بقیه موردهای نمونه همان بخش را خاموش نمی‌کند
     var sectionNames = { experience: 'سوابق کاری', portfolio: 'نمونه‌کارها', services: 'خدمات', skills: 'مهارت‌ها' };
+    var identityKeys = { skills: ['fa', 'en'], experience: ['companyFa', 'companyEn', 'roleFa', 'roleEn'],
+        portfolio: ['titleFa', 'titleEn'], services: ['titleFa', 'titleEn'] };
     Object.keys(sectionNames).forEach(function (kind) {
-        var defaults = DEFAULT_STATE[kind].map(function (d) { return JSON.stringify(d); });
+        var keys = identityKeys[kind];
         var remaining = state[kind].filter(function (item) {
-            return defaults.indexOf(JSON.stringify(item)) >= 0;
+            return DEFAULT_STATE[kind].some(function (d) {
+                return keys.some(function (k) {
+                    return (item[k] || '').trim() && (item[k] || '').trim() === (d[k] || '').trim();
+                });
+            });
         }).length;
         if (remaining) {
             warns.push('در بخش «' + sectionNames[kind] + '» هنوز ' + faDigits(remaining) +
