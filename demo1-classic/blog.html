@@ -20,6 +20,8 @@
                 var c = localStorage.getItem('rasta-demo1-color');
                 if (['orange','blue','green','purple'].indexOf(c) < 0) c = 'orange';
                 h.setAttribute('data-color', c);
+                h.classList.add('rasta-pending');
+                setTimeout(function () { h.classList.remove('rasta-pending'); }, 1500);
                 if (localStorage.getItem('rasta-demo1-lang') === 'en') {
                     h.setAttribute('lang', 'en');
                     h.setAttribute('dir', 'ltr');
@@ -34,7 +36,7 @@
     <!-- نوار بالا -->
     <header class="topbar">
         <div class="container topbar-inner">
-            <a class="brand" href="index.html"><span data-en="Rasta">رستا</span> <span class="brand-sub" data-en="· Ali Mohammadi">؛ علی محمدی</span></a>
+            <a class="brand" href="index.html" data-en="Ali Mohammadi">علی محمدی</a>
             <nav class="topnav">
                 <a href="index.html#about" data-en="About">درباره من</a>
                 <a href="index.html#experience" data-en="Experience">سوابق کاری</a>
@@ -55,9 +57,10 @@
             </div>
         </div>
     </header>
+    <main id="main" tabindex="-1">
 
     <!-- سربرگ وبلاگ -->
-    <section class="page-hero" id="main" tabindex="-1">
+    <section class="page-hero">
         <div class="container">
             <p class="hero-eyebrow" data-en="Notes from the workbench">یادداشت‌های کاری</p>
             <h1 data-en="Blog">وبلاگ</h1>
@@ -70,7 +73,7 @@
         <div class="container">
             <div class="blog-grid">
                 <article class="blog-card">
-                    <img src="images/work-1.jpg" alt="تصویر نوشته سرعت لود فروشگاه" data-en-alt="Image for the store load-time post" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    <img src="images/blog-1.jpg" alt="تصویر نوشته سرعت لود فروشگاه" data-en-alt="Image for the store load-time post" onerror="this.onerror=null;this.src='images/blog-default.jpg'" width="800" height="600" loading="lazy">
                     <div class="blog-card-body">
                         <div class="blog-meta">
                             <span data-en="9 Nov 2026">۱۸ آبان ۱۴۰۵</span>
@@ -79,11 +82,11 @@
                         </div>
                         <h2><a href="post.html" data-en="How I took the clothing store's load time from 9 seconds to under 2">چطور لود فروشگاه پوشاک را از ۹ ثانیه به زیر ۲ ثانیه رساندم</a></h2>
                         <p data-en="The homepage shipped 4.2 MB before anyone saw a single product. Three fixes did almost all of the work, and none of them was a new framework.">صفحه اصلی قبل از اینکه کاربر حتی یک محصول ببیند، ۴٫۲ مگابایت دانلود می‌کرد. سه اصلاح تقریباً همه کار را انجام دادند و هیچ‌کدامشان فریم‌ورک جدید نبود.</p>
-                        <a class="blog-more" href="post.html" data-en="Read more →">ادامه مطلب ←</a>
+                        <a class="blog-more" href="post.html" data-en="Read more →" aria-label="ادامه مطلب: چطور لود فروشگاه پوشاک را از ۹ ثانیه به زیر ۲ ثانیه رساندم" data-en-aria="Read more: How I took the clothing store's load time from 9 seconds to under 2">ادامه مطلب ←</a>
                     </div>
                 </article>
                 <article class="blog-card">
-                    <img src="images/work-2.jpg" alt="تصویر نوشته بازبینی کد" data-en-alt="Image for the code-review post" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    <img src="images/blog-2.jpg" alt="تصویر نوشته بازبینی کد" data-en-alt="Image for the code-review post" onerror="this.onerror=null;this.src='images/blog-default.jpg'" width="800" height="600" loading="lazy">
                     <div class="blog-card-body">
                         <div class="blog-meta">
                             <span data-en="24 Sep 2026">۲ مهر ۱۴۰۵</span>
@@ -92,20 +95,20 @@
                         </div>
                         <h2><a href="post2.html" data-en="Code review on a small team: the rules that actually held up">بازبینی کد در تیم کوچک؛ قانون‌هایی که واقعاً جواب دادند</a></h2>
                         <p data-en="We are four developers. Reviews used to sit untouched for two days; now most are closed the same day. The change was not a tool, it was three agreements.">تیم ما چهار توسعه‌دهنده است. قبلاً بازبینی‌ها دو روز دست‌نخورده می‌ماندند؛ حالا بیشترشان همان روز بسته می‌شوند. تغییر از ابزار نیامد، از سه توافق ساده آمد.</p>
-                        <a class="blog-more" href="post2.html" data-en="Read more →">ادامه مطلب ←</a>
+                        <a class="blog-more" href="post2.html" data-en="Read more →" aria-label="ادامه مطلب: بازبینی کد در تیم کوچک؛ قانون‌هایی که واقعاً جواب دادند" data-en-aria="Read more: Code review on a small team: the rules that actually held up">ادامه مطلب ←</a>
                     </div>
                 </article>
                 <article class="blog-card">
-                    <img src="images/work-3.jpg" alt="تصویر نوشته انتخاب فریم‌ورک" data-en-alt="Image for the framework-choice post" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    <img src="images/blog-3.jpg" alt="تصویر نوشته انتخاب فریم‌ورک" data-en-alt="Image for the framework-choice post" onerror="this.onerror=null;this.src='images/blog-default.jpg'" width="800" height="600" loading="lazy">
                     <div class="blog-card-body">
                         <div class="blog-meta">
                             <span data-en="5 Aug 2026">۱۴ مرداد ۱۴۰۵</span>
                             <span class="dot"></span>
-                            <span data-en="3 min read">۳ دقیقه خواندن</span>
+                            <span data-en="4 min read">۴ دقیقه خواندن</span>
                         </div>
                         <h2><a href="post3.html" data-en="Before picking a new framework, ask yourself why">قبل از انتخاب فریم‌ورک جدید، از خودتان بپرسید چرا</a></h2>
                         <p data-en="I try a new framework almost every month and drop most of them within a week. These are the questions that tell me, early, whether one deserves a real project.">تقریباً هر ماه یک فریم‌ورک جدید را امتحان می‌کنم و بیشترشان را ظرف یک هفته کنار می‌گذارم. این سؤال‌ها زود به من می‌گویند کدامشان لیاقت یک پروژه واقعی را دارد.</p>
-                        <a class="blog-more" href="post3.html" data-en="Read more →">ادامه مطلب ←</a>
+                        <a class="blog-more" href="post3.html" data-en="Read more →" aria-label="ادامه مطلب: قبل از انتخاب فریم‌ورک جدید، از خودتان بپرسید چرا" data-en-aria="Read more: Before picking a new framework, ask yourself why">ادامه مطلب ←</a>
                     </div>
                 </article>
             </div>
@@ -113,6 +116,8 @@
     </section>
 
     <!-- پاصفحه -->
+    </main>
+
     <footer class="footer">
         <div class="container">
             <p data-en="© 2026 Ali Mohammadi; built with the Rasta template">© ۱۴۰۵ علی محمدی؛ ساخته‌شده با قالب رستا</p>

@@ -20,6 +20,8 @@
                 var c = localStorage.getItem('rasta-demo1-color');
                 if (['orange','blue','green','purple'].indexOf(c) < 0) c = 'orange';
                 h.setAttribute('data-color', c);
+                h.classList.add('rasta-pending');
+                setTimeout(function () { h.classList.remove('rasta-pending'); }, 1500);
                 if (localStorage.getItem('rasta-demo1-lang') === 'en') {
                     h.setAttribute('lang', 'en');
                     h.setAttribute('dir', 'ltr');
@@ -34,7 +36,7 @@
     <!-- نوار بالا -->
     <header class="topbar">
         <div class="container topbar-inner">
-            <a class="brand" href="index.html"><span data-en="Rasta">رستا</span> <span class="brand-sub" data-en="· Ali Mohammadi">؛ علی محمدی</span></a>
+            <a class="brand" href="index.html" data-en="Ali Mohammadi">علی محمدی</a>
             <nav class="topnav">
                 <a href="index.html#about" data-en="About">درباره من</a>
                 <a href="index.html#experience" data-en="Experience">سوابق کاری</a>
@@ -55,9 +57,10 @@
             </div>
         </div>
     </header>
+    <main id="main" tabindex="-1">
 
     <!-- متن نوشته -->
-    <section class="post-wrap" id="main" tabindex="-1">
+    <section class="post-wrap">
         <div class="container">
             <article class="post-article">
                 <a class="back-link" href="blog.html" data-en="← Back to blog">→ بازگشت به وبلاگ</a>
@@ -69,7 +72,7 @@
                     <span class="dot"></span>
                     <span data-en="Performance">کارایی</span>
                 </div>
-                <img class="post-cover" src="images/work-1.jpg" alt="تصویر فروشگاه پوشاک" data-en-alt="Image of the clothing store" onerror="this.onerror=null;this.src='images/default.jpg'">
+                <img class="post-cover" src="images/blog-1.jpg" alt="تصویر فروشگاه پوشاک" data-en-alt="Image of the clothing store" onerror="this.onerror=null;this.src='images/blog-default.jpg'" width="800" height="600" loading="lazy">
 
                 <p data-en="When I joined the project, the store's homepage took 9 seconds to become usable on a mid-range phone. The owner blamed the server. The server was fine: the page itself shipped 4.2 MB before a visitor saw a single product, and most of that weight was ours, not the network's.">وقتی به پروژه پیوستم، صفحه اصلی فروشگاه روی یک گوشی میان‌رده ۹ ثانیه طول می‌کشید تا قابل استفاده شود. صاحب فروشگاه سرور را مقصر می‌دانست. سرور مشکلی نداشت: خود صفحه قبل از اینکه بازدیدکننده حتی یک محصول ببیند، ۴٫۲ مگابایت دانلود می‌کرد و بیشتر این وزن تقصیر خودمان بود، نه شبکه.</p>
                 <p data-en="I spent the first day measuring instead of fixing. One waterfall chart told the whole story: a hero slider with six full-size photos, three font files nobody used, and a JavaScript bundle that included the admin panel's chart library on the storefront. Three problems, and each one had an owner and a number attached.">روز اول را به جای درست کردن، صرف اندازه‌گیری کردم. یک نمودار آبشاری همه داستان را گفت: اسلایدر بالای صفحه با شش عکس تمام‌اندازه، سه فایل فونت که هیچ‌کس استفاده‌شان نمی‌کرد و یک بسته جاوااسکریپت که کتابخانه نمودار پنل مدیریت را هم روی ویترین فروشگاه بارگذاری می‌کرد. سه مشکل، و برای هر کدام یک مسئول و یک عدد مشخص بود.</p>
@@ -99,6 +102,8 @@
     </section>
 
     <!-- پاصفحه -->
+    </main>
+
     <footer class="footer">
         <div class="container">
             <p data-en="© 2026 Ali Mohammadi; built with the Rasta template">© ۱۴۰۵ علی محمدی؛ ساخته‌شده با قالب رستا</p>

@@ -20,6 +20,8 @@
                 var c = localStorage.getItem('rasta-demo1-color');
                 if (['orange','blue','green','purple'].indexOf(c) < 0) c = 'orange';
                 h.setAttribute('data-color', c);
+                h.classList.add('rasta-pending');
+                setTimeout(function () { h.classList.remove('rasta-pending'); }, 1500);
                 if (localStorage.getItem('rasta-demo1-lang') === 'en') {
                     h.setAttribute('lang', 'en');
                     h.setAttribute('dir', 'ltr');
@@ -34,7 +36,7 @@
     <!-- نوار بالا -->
     <header class="topbar">
         <div class="container topbar-inner">
-            <a class="brand" href="index.html"><span data-en="Rasta">رستا</span> <span class="brand-sub" data-en="· Ali Mohammadi">؛ علی محمدی</span></a>
+            <a class="brand" href="index.html" data-en="Ali Mohammadi">علی محمدی</a>
             <nav class="topnav">
                 <a href="index.html#about" data-en="About">درباره من</a>
                 <a href="index.html#experience" data-en="Experience">سوابق کاری</a>
@@ -55,9 +57,10 @@
             </div>
         </div>
     </header>
+    <main id="main" tabindex="-1">
 
     <!-- متن نوشته -->
-    <section class="post-wrap" id="main" tabindex="-1">
+    <section class="post-wrap">
         <div class="container">
             <article class="post-article">
                 <a class="back-link" href="blog.html" data-en="← Back to blog">→ بازگشت به وبلاگ</a>
@@ -69,18 +72,19 @@
                     <span class="dot"></span>
                     <span data-en="Code Review">بازبینی کد</span>
                 </div>
-                <img class="post-cover" src="images/work-2.jpg" alt="تصویر نوشته بازبینی کد" data-en-alt="Image for the code-review post" onerror="this.onerror=null;this.src='images/default.jpg'">
+                <img class="post-cover" src="images/blog-2.jpg" alt="تصویر نوشته بازبینی کد" data-en-alt="Image for the code-review post" onerror="this.onerror=null;this.src='images/blog-default.jpg'" width="800" height="600" loading="lazy">
 
                 <p data-en="We are four developers. A year ago, a pull request would sit untouched for two days, and by the time anyone looked at it, the author had already moved on to something else and half forgotten why the code was written that way. The review comments, when they finally came, were mostly about naming and spacing. The real problems — a query inside a loop, a missing error state — sailed through, because by then everyone just wanted the thing merged.">تیم ما چهار توسعه‌دهنده است. یک سال پیش، یک درخواست ادغام دو روز دست‌نخورده می‌ماند و وقتی بالاخره کسی سراغش می‌رفت، نویسنده‌اش رفته بود سر کار دیگری و نصف دلیل نوشتن آن کد را فراموش کرده بود. نظرهای بازبینی، وقتی سرانجام می‌رسیدند، بیشتر درباره اسم‌گذاری و فاصله‌ها بود. مشکل‌های واقعی — یک کوئری وسط حلقه، یک حالت خطای جاافتاده — رد می‌شدند، چون آن موقع همه فقط می‌خواستند کار ادغام شود.</p>
                 <p data-en="We tried the obvious fix first: a stricter checklist. It made things slower and nobody read it. What actually changed the habit was three small agreements, none of them about tools.">اول سراغ راه‌حل بدیهی رفتیم: یک چک‌لیست سخت‌گیرانه‌تر. کار را کندتر کرد و هیچ‌کس نخواندش. چیزی که عادت را عوض کرد، سه توافق کوچک بود و هیچ‌کدامشان درباره ابزار نبود.</p>
 
-                <h3 data-en="1. Review before you start something new">۱. قبل از شروع کار تازه، بازبینی کن</h3>
+                <h3 data-en="First rule: review is not leftover work">قانون اول: بازبینی، کارِ مانده نیست</h3>
                 <p data-en="The rule is simple: nobody opens a new task while a review is waiting on them. Not because reviews are more important than features, but because a waiting review blocks a person, and a new task blocks nobody. Within a month, the median wait dropped from two days to about three hours, and the quality of comments went up on its own — people were reading code while its author still remembered writing it.">قانون ساده است: هیچ‌کس وقتی بازبینی‌ای منتظرش است، کار تازه‌ای شروع نمی‌کند. نه چون بازبینی از قابلیت جدید مهم‌تر است؛ چون بازبینیِ منتظر، یک آدم را معطل می‌کند و کار تازه هیچ‌کس را معطل نمی‌کند. ظرف یک ماه، انتظار میانه از دو روز به حدود سه ساعت رسید و کیفیت نظرها خودش بالا رفت؛ آدم‌ها کدی را می‌خواندند که نویسنده‌اش هنوز یادش بود چطور نوشته است.</p>
+                <blockquote data-en="A waiting review blocks a person; a new task blocks nobody.">بازبینیِ منتظر، یک آدم را معطل می‌کند؛ کار تازه هیچ‌کس را معطل نمی‌کند.</blockquote>
 
-                <h3 data-en="2. Small enough to read in one sitting">۲. آن‌قدر کوچک که در یک نشست خوانده شود</h3>
+                <h3 data-en="A soft limit of three hundred lines">سقف نرم سیصد خط</h3>
                 <p data-en="We set a soft limit of about 300 changed lines. Not a hard gate — some changes are honestly bigger — but if a request passes it, the author writes two sentences at the top saying where to start reading and what can be skimmed. That one habit ended the worst reviews we had: the 1,200-line monsters that got an approving tick because nobody could face them.">یک سقف نرم گذاشتیم: حدود ۳۰۰ خط تغییر. دروازه سخت نیست؛ بعضی تغییرها واقعاً بزرگ‌ترند. اما اگر درخواستی از آن رد شود، نویسنده دو جمله بالای آن می‌نویسد که خواندن را از کجا شروع کنیم و کجاها را می‌شود سرسری رد کرد. همین یک عادت بدترین بازبینی‌های ما را تمام کرد: آن هیولاهای ۱۲۰۰ خطی که تیک تأیید می‌گرفتند، چون هیچ‌کس حوصله روبه‌رو شدن با آن‌ها را نداشت.</p>
 
-                <h3 data-en="3. Questions, not orders">۳. سؤال، نه دستور</h3>
+                <h3 data-en="Tone is half of it">لحن، نصف ماجراست</h3>
                 <p data-en="The third agreement was about tone, and it mattered more than I expected. &quot;This is wrong, use a map here&quot; starts an argument. &quot;What happens here if the list is empty?&quot; starts a check. Half the time the author finds the bug themselves while answering. The other half, I learn why the code is the way it is — which, on a team of four, is worth as much as the fix.">توافق سوم درباره لحن بود و بیشتر از چیزی که فکر می‌کردم اثر داشت. «این غلط است، اینجا از مپ استفاده کن» بحث راه می‌اندازد. «اگر لیست خالی باشد اینجا چه اتفاقی می‌افتد؟» بررسی راه می‌اندازد. نصف وقت‌ها نویسنده موقع جواب دادن خودش باگ را پیدا می‌کند. نصف دیگر، من یاد می‌گیرم چرا کد این‌طور نوشته شده؛ که در تیم چهارنفره، به اندازه خود اصلاح ارزش دارد.</p>
 
                 <div class="post-note">
@@ -99,6 +103,8 @@
     </section>
 
     <!-- پاصفحه -->
+    </main>
+
     <footer class="footer">
         <div class="container">
             <p data-en="© 2026 Ali Mohammadi; built with the Rasta template">© ۱۴۰۵ علی محمدی؛ ساخته‌شده با قالب رستا</p>

@@ -20,6 +20,8 @@
                 var c = localStorage.getItem('rasta-demo1-color');
                 if (['orange','blue','green','purple'].indexOf(c) < 0) c = 'orange';
                 h.setAttribute('data-color', c);
+                h.classList.add('rasta-pending');
+                setTimeout(function () { h.classList.remove('rasta-pending'); }, 1500);
                 if (localStorage.getItem('rasta-demo1-lang') === 'en') {
                     h.setAttribute('lang', 'en');
                     h.setAttribute('dir', 'ltr');
@@ -30,11 +32,11 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <a class="skip-link" href="#top" data-en="Skip to main content">رفتن به محتوای اصلی</a>
+    <a class="skip-link" href="#main" data-en="Skip to main content">رفتن به محتوای اصلی</a>
     <!-- نوار بالا: نام، پیوند بخش‌ها، رنگ، زبان، تم -->
     <header class="topbar">
         <div class="container topbar-inner">
-            <a class="brand" href="#top"><span data-en="Rasta">رستا</span> <span class="brand-sub" data-en="· Ali Mohammadi">؛ علی محمدی</span></a>
+            <a class="brand" href="#top" data-en="Ali Mohammadi">علی محمدی</a>
             <nav class="topnav">
                 <a href="#about" data-en="About">درباره من</a>
                 <a href="#experience" data-en="Experience">سوابق کاری</a>
@@ -55,12 +57,12 @@
             </div>
         </div>
     </header>
+    <main id="main" tabindex="-1">
 
     <!-- بخش معرفی -->
     <section class="hero" id="top">
         <div class="container hero-grid">
             <div class="hero-text">
-                <p class="hero-eyebrow" data-en="Resume — Classic Edition">رزومه — نسخه کلاسیک</p>
                 <h1 data-en="Ali Mohammadi">علی محمدی</h1>
                 <p class="job-title" data-en="Senior Frontend Developer">توسعه‌دهنده فرانت‌اند ارشد</p>
                 <p class="hero-pitch" data-en="For eight years I have built frontends for online stores and admin panels; I measure my work by load speed and clean code, not by how many technologies I can list.">هشت سال است که برای فروشگاه‌های اینترنتی و پنل‌های مدیریتی فرانت‌اند می‌سازم؛ کارم را با سرعت لود و کد تمیز می‌سنجم، نه با تعداد تکنولوژی‌ها.</p>
@@ -84,7 +86,7 @@
                 </dl>
             </div>
             <figure class="hero-photo">
-                <img src="images/profile.jpg" alt="تصویر پروفایل" data-en-alt="Profile photo" onerror="this.onerror=null;this.src='images/default.jpg'">
+                <img src="images/profile.jpg" alt="تصویر پروفایل" data-en-alt="Profile photo" onerror="this.onerror=null;this.src='images/default.jpg'" width="600" height="600">
                 <figcaption data-en="Ali Mohammadi — Tehran">علی محمدی — تهران</figcaption>
             </figure>
         </div>
@@ -132,7 +134,7 @@
                     <div class="timeline-content">
                         <div class="timeline-date" data-en="2020 – 2023">۱۳۹۹ - ۱۴۰۲</div>
                         <h3 class="timeline-title" data-en="Frontend Developer">توسعه‌دهنده فرانت‌اند</h3>
-                        <p class="timeline-company" data-en="Pishro Shop Platform">پلتفرم فروشگاهی پیشرو</p>
+                        <p class="timeline-company" data-en="Mehrgan Online Store, Valiasr Street">فروشگاه اینترنتی مهرگان، خیابان ولیعصر</p>
                         <p class="timeline-note" data-en="Built a sales admin panel with live charts; the sales team's reporting went from a full day to a few minutes.">ساخت پنل مدیریت فروش با نمودارهای زنده؛ گزارش‌گیری تیم فروش از یک روز به چند دقیقه رسید.</p>
                     </div>
                 </div>
@@ -140,7 +142,7 @@
                     <div class="timeline-content">
                         <div class="timeline-date" data-en="2018 – 2020">۱۳۹۷ - ۱۳۹۹</div>
                         <h3 class="timeline-title" data-en="Web Designer &amp; Developer">طراح و توسعه‌دهنده وب</h3>
-                        <p class="timeline-company" data-en="Khallagh Design Agency">آژانس طراحی خلاق</p>
+                        <p class="timeline-company" data-en="Raha Design Studio, Karimkhan">استودیو طراحی رها، کریم‌خان</p>
                         <p class="timeline-note" data-en="Designed and shipped 15 corporate websites; most of them still run on the same structure.">طراحی و اجرای ۱۵ وب‌سایت شرکتی؛ بیشترشان هنوز با همان ساختار کار می‌کنند.</p>
                     </div>
                 </div>
@@ -155,26 +157,26 @@
             <h3 class="skills-group-title" data-en="Languages &amp; Frameworks">زبان‌ها و فریم‌ورک‌ها</h3>
             <div class="skills-grid">
                 <div class="skill-card">
-                    <div class="skill-name" data-en="JavaScript">جاوااسکریپت</div>
-                    <div class="skill-bar">
+                    <div class="skill-name"><span data-en="JavaScript">جاوااسکریپت</span><span class="skill-pct" data-en="95%">۹۵٪</span></div>
+                    <div class="skill-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="95" aria-label="جاوااسکریپت" data-en-aria="JavaScript">
                         <div class="skill-progress" style="width: 95%"></div>
                     </div>
                 </div>
                 <div class="skill-card">
-                    <div class="skill-name" data-en="React">ری‌اکت</div>
-                    <div class="skill-bar">
+                    <div class="skill-name"><span data-en="React">ری‌اکت</span><span class="skill-pct" data-en="90%">۹۰٪</span></div>
+                    <div class="skill-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90" aria-label="ری‌اکت" data-en-aria="React">
                         <div class="skill-progress" style="width: 90%"></div>
                     </div>
                 </div>
                 <div class="skill-card">
-                    <div class="skill-name" data-en="TypeScript">تایپ‌اسکریپت</div>
-                    <div class="skill-bar">
+                    <div class="skill-name"><span data-en="TypeScript">تایپ‌اسکریپت</span><span class="skill-pct" data-en="85%">۸۵٪</span></div>
+                    <div class="skill-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85" aria-label="تایپ‌اسکریپت" data-en-aria="TypeScript">
                         <div class="skill-progress" style="width: 85%"></div>
                     </div>
                 </div>
                 <div class="skill-card">
-                    <div class="skill-name" data-en="Vue.js">ویو جی‌اس</div>
-                    <div class="skill-bar">
+                    <div class="skill-name"><span data-en="Vue.js">ویو جی‌اس</span><span class="skill-pct" data-en="80%">۸۰٪</span></div>
+                    <div class="skill-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" aria-label="ویو جی‌اس" data-en-aria="Vue.js">
                         <div class="skill-progress" style="width: 80%"></div>
                     </div>
                 </div>
@@ -182,26 +184,26 @@
             <h3 class="skills-group-title" data-en="Tools">ابزارها</h3>
             <div class="skills-grid">
                 <div class="skill-card">
-                    <div class="skill-name" data-en="HTML &amp; CSS">اچ‌تی‌ام‌ال و سی‌اس‌اس</div>
-                    <div class="skill-bar">
+                    <div class="skill-name"><span data-en="HTML &amp; CSS">اچ‌تی‌ام‌ال و سی‌اس‌اس</span><span class="skill-pct" data-en="98%">۹۸٪</span></div>
+                    <div class="skill-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="98" aria-label="اچ‌تی‌ام‌ال و سی‌اس‌اس" data-en-aria="HTML and CSS">
                         <div class="skill-progress" style="width: 98%"></div>
                     </div>
                 </div>
                 <div class="skill-card">
-                    <div class="skill-name" data-en="Node.js">نود جی‌اس</div>
-                    <div class="skill-bar">
+                    <div class="skill-name"><span data-en="Node.js">نود جی‌اس</span><span class="skill-pct" data-en="75%">۷۵٪</span></div>
+                    <div class="skill-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75" aria-label="نود جی‌اس" data-en-aria="Node.js">
                         <div class="skill-progress" style="width: 75%"></div>
                     </div>
                 </div>
                 <div class="skill-card">
-                    <div class="skill-name" data-en="Git">گیت</div>
-                    <div class="skill-bar">
+                    <div class="skill-name"><span data-en="Git">گیت</span><span class="skill-pct" data-en="88%">۸۸٪</span></div>
+                    <div class="skill-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="88" aria-label="گیت" data-en-aria="Git">
                         <div class="skill-progress" style="width: 88%"></div>
                     </div>
                 </div>
                 <div class="skill-card">
-                    <div class="skill-name" data-en="Vite">ویت</div>
-                    <div class="skill-bar">
+                    <div class="skill-name"><span data-en="Vite">ویت</span><span class="skill-pct" data-en="82%">۸۲٪</span></div>
+                    <div class="skill-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="82" aria-label="ویت" data-en-aria="Vite">
                         <div class="skill-progress" style="width: 82%"></div>
                     </div>
                 </div>
@@ -215,23 +217,23 @@
             <h2 class="section-title" data-en="Portfolio">نمونه کارها</h2>
             <div class="portfolio-grid">
                 <article class="portfolio-item">
-                    <img src="images/work-1.jpg" alt="پروژه اول" data-en-alt="First project" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    <img src="images/work-1.jpg" alt="پروژه اول" data-en-alt="First project" onerror="this.onerror=null;this.src='images/default.jpg'" width="800" height="600" loading="lazy">
                     <div class="portfolio-body">
                         <h3 data-en="Online Store">فروشگاه آنلاین</h3>
-                        <p data-en="A full redesign of the clothing store; homepage load time went from 9 seconds to under 2.">بازطراحی کامل فروشگاه پوشاک؛ لود صفحه اصلی از ۹ ثانیه به زیر ۲ ثانیه رسید.</p>
+                        <p data-en="A full redesign of the clothing store; the home page got lighter and buying on a phone got easier.">بازطراحی کامل فروشگاه پوشاک؛ صفحه اصلی سبک‌تر شد و خرید با گوشی راحت‌تر.</p>
                         <span class="portfolio-tag" data-en="React">ری‌اکت</span>
                     </div>
                 </article>
                 <article class="portfolio-item">
-                    <img src="images/work-2.jpg" alt="پروژه دوم" data-en-alt="Second project" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    <img src="images/work-2.jpg" alt="پروژه دوم" data-en-alt="Second project" onerror="this.onerror=null;this.src='images/default.jpg'" width="800" height="600" loading="lazy">
                     <div class="portfolio-body">
                         <h3 data-en="Admin Dashboard">داشبورد مدیریتی</h3>
-                        <p data-en="A sales panel with live charts and Excel export; reporting went from a full day to a few minutes.">پنل فروش با نمودار زنده و خروجی اکسل؛ گزارش‌گیری از یک روز به چند دقیقه رسید.</p>
+                        <p data-en="A sales panel with live charts and Excel export, built for a sales team that lived in spreadsheets.">پنل فروش با نمودار زنده و خروجی اکسل، برای تیم فروشی که با جدول زندگی می‌کرد.</p>
                         <span class="portfolio-tag" data-en="TypeScript">تایپ‌اسکریپت</span>
                     </div>
                 </article>
                 <article class="portfolio-item">
-                    <img src="images/work-3.jpg" alt="پروژه سوم" data-en-alt="Third project" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    <img src="images/work-3.jpg" alt="پروژه سوم" data-en-alt="Third project" onerror="this.onerror=null;this.src='images/default.jpg'" width="800" height="600" loading="lazy">
                     <div class="portfolio-body">
                         <h3 data-en="Mobile App">اپلیکیشن موبایل</h3>
                         <p data-en="A food-ordering web app; responsive, with an offline mode for the menu and cart.">وب‌اپ سفارش غذا؛ واکنش‌گرا، با حالت آفلاین برای منو و سبد خرید.</p>
@@ -260,11 +262,11 @@
                     <dl class="contact-rows">
                         <div class="contact-row">
                             <dt data-en="Email">ایمیل</dt>
-                            <dd dir="ltr">ali.mohammadi@example.com</dd>
+                            <dd dir="ltr"><a href="mailto:ali.mohammadi@example.com">ali.mohammadi@example.com</a></dd>
                         </div>
                         <div class="contact-row">
                             <dt data-en="Phone">تلفن</dt>
-                            <dd dir="ltr" data-en="+98 912 000 0000">۰۹۱۲ ۰۰۰ ۰۰۰۰</dd>
+                            <dd dir="ltr"><a href="tel:+989120000000" data-en="+98 912 000 0000">۰۹۱۲ ۰۰۰ ۰۰۰۰</a></dd>
                         </div>
                         <div class="contact-row">
                             <dt data-en="City">شهر</dt>
@@ -272,7 +274,7 @@
                         </div>
                     </dl>
                     <div class="contact-qr">
-                        <div class="qr-box" id="contactQr" aria-label="کد QR کارت تماس" data-en-aria="Contact card QR code"></div>
+                        <div class="qr-box" id="contactQr" role="img" aria-label="کد QR کارت تماس" data-en-aria="Contact card QR code"></div>
                         <p data-en="Scan with your phone camera to save my contact details.">با دوربین گوشی اسکن کنید تا اطلاعات تماس ذخیره شود.</p>
                     </div>
                     <div class="contact-card-actions">
@@ -283,15 +285,19 @@
                 <form class="contact-form" novalidate>
                     <div class="form-group">
                         <label for="name" data-en="Full Name">نام و نام خانوادگی</label>
-                        <input type="text" id="name" name="name" required>
+                        <input type="text" id="name" name="name" required maxlength="120" autocomplete="name">
+                        <p class="field-error" id="name-error" hidden></p>
                     </div>
                     <div class="form-group">
                         <label for="email" data-en="Email">ایمیل</label>
-                        <input type="email" id="email" name="email" required>
+                        <input type="email" id="email" name="email" required maxlength="200" autocomplete="email" dir="ltr">
+                        <p class="field-error" id="email-error" hidden></p>
                     </div>
                     <div class="form-group">
                         <label for="message" data-en="Your Message">پیام شما</label>
-                        <textarea id="message" name="message" required></textarea>
+                        <textarea id="message" name="message" required rows="6" aria-describedby="message-counter"></textarea>
+                        <p class="field-error" id="message-error" hidden></p>
+                        <p class="char-counter" id="message-counter">۰ از ۸۰۰ نویسه</p>
                     </div>
                     <button type="submit" class="submit-btn" data-en="Send Message">ارسال پیام</button>
                     <p class="form-note" data-en="There is no server here; Send opens your own email app so the message comes from your address.">سروری در کار نیست؛ «ارسال پیام» ایمیل خودتان را باز می‌کند تا پیام از نشانی شما بیاید.</p>
@@ -302,9 +308,12 @@
     </section>
 
     <!-- پاصفحه -->
+    </main>
+
     <footer class="footer">
         <div class="container">
             <p data-en="© 2026 Ali Mohammadi; built with the Rasta template">© ۱۴۰۵ علی محمدی؛ ساخته‌شده با قالب رستا</p>
+            <p class="footer-blog"><a href="blog.html" data-en="Blog">وبلاگ</a></p>
         </div>
     </footer>
 

@@ -20,6 +20,8 @@
                 var c = localStorage.getItem('rasta-demo1-color');
                 if (['orange','blue','green','purple'].indexOf(c) < 0) c = 'orange';
                 h.setAttribute('data-color', c);
+                h.classList.add('rasta-pending');
+                setTimeout(function () { h.classList.remove('rasta-pending'); }, 1500);
                 if (localStorage.getItem('rasta-demo1-lang') === 'en') {
                     h.setAttribute('lang', 'en');
                     h.setAttribute('dir', 'ltr');
@@ -34,7 +36,7 @@
     <!-- نوار بالا -->
     <header class="topbar">
         <div class="container topbar-inner">
-            <a class="brand" href="index.html"><span data-en="Rasta">رستا</span> <span class="brand-sub" data-en="· Ali Mohammadi">؛ علی محمدی</span></a>
+            <a class="brand" href="index.html" data-en="Ali Mohammadi">علی محمدی</a>
             <nav class="topnav">
                 <a href="index.html#about" data-en="About">درباره من</a>
                 <a href="index.html#experience" data-en="Experience">سوابق کاری</a>
@@ -55,9 +57,10 @@
             </div>
         </div>
     </header>
+    <main id="main" tabindex="-1">
 
     <!-- متن نوشته -->
-    <section class="post-wrap" id="main" tabindex="-1">
+    <section class="post-wrap">
         <div class="container">
             <article class="post-article">
                 <a class="back-link" href="blog.html" data-en="← Back to blog">→ بازگشت به وبلاگ</a>
@@ -65,11 +68,11 @@
                 <div class="blog-meta">
                     <span data-en="5 Aug 2026">۱۴ مرداد ۱۴۰۵</span>
                     <span class="dot"></span>
-                    <span data-en="3 min read">۳ دقیقه خواندن</span>
+                    <span data-en="4 min read">۴ دقیقه خواندن</span>
                     <span class="dot"></span>
                     <span data-en="Frameworks">فریم‌ورک‌ها</span>
                 </div>
-                <img class="post-cover" src="images/work-3.jpg" alt="تصویر نوشته انتخاب فریم‌ورک" data-en-alt="Image for the framework-choice post" onerror="this.onerror=null;this.src='images/default.jpg'">
+                <img class="post-cover" src="images/blog-3.jpg" alt="تصویر نوشته انتخاب فریم‌ورک" data-en-alt="Image for the framework-choice post" onerror="this.onerror=null;this.src='images/blog-default.jpg'" width="800" height="600" loading="lazy">
 
                 <p data-en="I try a new framework almost every month. Most of them I drop within a week, and I used to feel a little guilty about that, as if I were wasting time. I no longer do. The week is the test. What I have stopped doing is letting a good first impression talk me into a real project before I have asked three questions that a demo never answers.">تقریباً هر ماه یک فریم‌ورک جدید را امتحان می‌کنم. بیشترشان را ظرف یک هفته کنار می‌گذارم و قبلاً از این بابت کمی احساس گناه می‌کردم، انگار وقتم را تلف کرده‌ام. دیگر نمی‌کنم. آن یک هفته خودِ آزمون است. چیزی که دیگر نمی‌گذارم اتفاق بیفتد این است که یک برداشت اول خوب، قبل از سه سؤالی که هیچ دمویی جوابشان را نمی‌دهد، مرا به یک پروژه واقعی بکشاند.</p>
 
@@ -88,11 +91,14 @@
 
                 <p data-en="In practice the test takes me three evenings, not a week. The first goes to the boring page. The second I break something on purpose and search for the answer the way I would at night, tired and in a hurry. On the third I write down, roughly, what leaving would cost; the times I could not even estimate it were the times I walked away.">در عمل آزمون سه عصر طول می‌کشد، نه یک هفته. عصر اول مال صفحه کسل‌کننده است. عصر دوم چیزی را عمدی خراب می‌کنم و جواب را همان‌طور می‌گردم که شب می‌گردم؛ خسته و عجله‌ای. عصر سوم تقریبی می‌نویسم بیرون آمدن چقدر هزینه دارد؛ وقت‌هایی که حتی تخمینش هم نمی‌شد زد، همان وقت‌هایی بود که کنار کشیدم.</p>
                 <p data-en="None of this makes the monthly experiment less fun. It just keeps the fun where it belongs: in my evenings, not in a client's store.">هیچ‌کدام از این‌ها آزمایش ماهانه را کم‌لذت‌تر نمی‌کند. فقط لذت را سر جایش نگه می‌دارد: در عصرهای خودم، نه در فروشگاه مشتری.</p>
+                <blockquote data-en="The question is never which framework is best. It is which one I can still explain to the team in six months.">سوال هیچ‌وقت این نیست که کدام فریم‌ورک بهترین است؛ این است که شش ماه بعد هنوز می‌توانم برای تیم توضیحش بدهم یا نه.</blockquote>
             </article>
         </div>
     </section>
 
     <!-- پاصفحه -->
+    </main>
+
     <footer class="footer">
         <div class="container">
             <p data-en="© 2026 Ali Mohammadi; built with the Rasta template">© ۱۴۰۵ علی محمدی؛ ساخته‌شده با قالب رستا</p>
