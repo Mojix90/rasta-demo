@@ -193,7 +193,7 @@ if (form) {
         var len = form.elements.message.value.length;
         var enNow = root.getAttribute('lang') === 'en';
         counter.textContent = enNow ? len + ' of 800 characters' : faNum(len) + ' از ۸۰۰ نویسه';
-        counter.classList.toggle('over', len > 800);
+        counter.classList.toggle('over', len > 800 || encodeURIComponent(form.elements.message.value).length > 1500);
     }
     ['name', 'email', 'message'].forEach(function (key) {
         form.elements[key].addEventListener('input', function () {
