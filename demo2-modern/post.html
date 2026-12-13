@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-en="How the money-transfer flow went from seven steps to three – Sara Karimi">مسیر انتقال وجه چطور از هفت مرحله به سه مرحله رسید - سارا کریمی</title>
-    <meta name="description" content="مسیر انتقال وجه در اپلیکیشن بانکی زرین چطور از هفت مرحله به سه مرحله رسید و خطاهای کاربر ۳۷٪ کمتر شد." data-en-content="How the money-transfer flow in the Zarrin banking app went from seven steps to three, and user errors fell by 37%.">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230066ff'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23ffffff'/%3E%3C/svg%3E">
+    <meta name="description" content="مسیر انتقال وجه در اپلیکیشن بانکی نواپرداز چطور از هفت مرحله به سه مرحله رسید و خطاهای کاربر ۳۷٪ کمتر شد." data-en-content="How the money-transfer flow in the Novapardaz banking app went from seven steps to three, and user errors fell by 37%.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231D4ED8'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23ffffff'/%3E%3C/svg%3E">
     <script>
         // قبل از اولین نقاشی صفحه: تم، رنگ و زبان ذخیره‌شده اعمال شود تا صفحه نپرد
         (function () {
@@ -20,6 +20,8 @@
                 var c = localStorage.getItem('rasta-demo2-color');
                 if (['blue','violet','rose','green'].indexOf(c) < 0) c = 'blue';
                 h.setAttribute('data-color', c);
+                h.classList.add('rasta-pending');
+                setTimeout(function () { h.classList.remove('rasta-pending'); }, 1500);
                 if (localStorage.getItem('rasta-demo2-lang') === 'en') {
                     h.setAttribute('lang', 'en');
                     h.setAttribute('dir', 'ltr');
@@ -46,12 +48,12 @@
             </div>
             <button type="button" class="lang-toggle" id="langToggle" aria-label="تغییر زبان" data-en-aria="Switch to Persian">EN</button>
             <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغییر تم" data-en-aria="Toggle theme"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-            <a href="index.html#contact" class="btn btn-primary topbar-cta" data-en="Start a Project">شروع همکاری</a>
         </div>
     </header>
+    <main id="main" tabindex="-1">
 
     <!-- نوشته -->
-    <article class="post" id="main" tabindex="-1">
+    <article class="post">
         <div class="container">
             <div class="post-inner">
                 <a class="post-back" href="blog.html" data-en="← Back to the blog">بازگشت به وبلاگ →</a>
@@ -63,9 +65,9 @@
                     <span data-en="3 min read">۳ دقیقه خواندن</span>
                 </p>
                 <h1 data-en="How the money-transfer flow went from seven steps to three">مسیر انتقال وجه چطور از هفت مرحله به سه مرحله رسید</h1>
-                <p class="post-lead" data-en="In the Zarrin banking app, transferring money took seven steps and users kept abandoning it halfway. This is what we saw in testing, what we cut, and what changed afterwards.">در اپلیکیشن بانکی زرین، انتقال وجه هفت مرحله داشت و کاربرها وسط راه رهایش می‌کردند. این یادداشت می‌گوید در تست چه دیدیم، چه چیزی را حذف کردیم و بعدش چه اتفاقی افتاد.</p>
+                <p class="post-lead" data-en="In the Novapardaz banking app, transferring money took seven steps and users kept abandoning it halfway. This is what we saw in testing, what we cut, and what changed afterwards.">در اپلیکیشن بانکی نواپرداز، انتقال وجه هفت مرحله داشت و کاربرها وسط راه رهایش می‌کردند. این یادداشت می‌گوید در تست چه دیدیم، چه چیزی را حذف کردیم و بعدش چه اتفاقی افتاد.</p>
                 <figure class="post-media">
-                    <img src="images/work-1.jpg" alt="اپلیکیشن بانکی" data-en-alt="Banking app" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    <img src="images/blog-1.jpg" alt="اپلیکیشن بانکی" data-en-alt="Banking app" onerror="this.onerror=null;this.src='images/blog-default.jpg'" width="800" height="600" loading="lazy">
                 </figure>
 
                 <div class="post-body">
@@ -74,11 +76,12 @@
                     <p data-en="The hesitation was the data. Where people pause, they are deciding whether they trust the screen — and in a banking app, that decision often ends with closing the app.">همان مکث، داده اصلی بود. جایی که آدم مکث می‌کند، دارد تصمیم می‌گیرد به صفحه اعتماد کند یا نه؛ و در اپلیکیشن بانکی، این تصمیم خیلی وقت‌ها با بستن برنامه تمام می‌شود.</p>
 
                     <h2 data-en="What we cut">چه چیزی را حذف کردیم</h2>
-                    <p data-en="We removed three steps, not by merging screens at random, but by asking of each one: does the user know something here that they did not know on the previous screen? Three times, the answer was no.">سه مرحله را حذف کردیم؛ نه با چسباندن صفحه‌ها به هم، بلکه با یک سوال برای هر مرحله: کاربر اینجا چیزی می‌داند که در صفحه قبل نمی‌دانست؟ سه بار جواب منفی بود.</p>
+                    <p data-en="We removed four steps, not by merging screens at random, but by asking of each one: does the user know something here that they did not know on the previous screen? Four times, the answer was no.">چهار مرحله را حذف کردیم؛ نه با چسباندن صفحه‌ها به هم، بلکه با یک سوال برای هر مرحله: کاربر اینجا چیزی می‌داند که در صفحه قبل نمی‌دانست؟ چهار بار جواب منفی بود.</p>
                     <ul>
                         <li data-en="The transfer-type step: the app already knew it from the destination, so we stopped asking.">مرحله نوع انتقال: برنامه از روی مقصد خودش می‌دانست؛ دیگر نپرسیدیم.</li>
                         <li data-en="The full card-number review: replaced with the contact name and the last four digits.">بازبینی کامل شماره کارت: جایش نام مخاطب و چهار رقم آخر آمد.</li>
                         <li data-en="The separate description screen: it became one optional line under the amount.">صفحه جدا برای توضیحات: شد یک خط اختیاری زیر مبلغ.</li>
+                        <li data-en="The source-card picker: the default card moved under the amount, changeable in place.">انتخاب کارت مبدأ در صفحه جدا: کارت پیش‌فرض زیر مبلغ آمد و همان‌جا عوض می‌شود.</li>
                     </ul>
                     <p data-en="What stayed was deliberate: amount, confirmation with the recipient's name in large type, and the receipt. Confirmation actually got bigger — when the flow is short, the one moment of checking should be unmissable.">آنچه ماند، عمدی ماند: مبلغ، تأیید با نام گیرنده با فونت درشت، و رسید. صفحه تأیید حتی بزرگ‌تر شد؛ وقتی مسیر کوتاه است، همان یک لحظه چک کردن باید از چشم نیفتد.</p>
 
@@ -90,7 +93,7 @@
                 </div>
 
                 <div class="post-author">
-                    <img src="images/profile.jpg" alt="تصویر پروفایل" data-en-alt="Profile photo" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    <img src="images/profile.jpg" alt="تصویر پروفایل" data-en-alt="Profile photo" onerror="this.onerror=null;this.src='images/default.jpg'" width="600" height="600">
                     <div>
                         <p class="post-author-name" data-en="Sara Karimi">سارا کریمی</p>
                         <p class="post-author-role" data-en="Product &amp; UI Designer">طراح محصول و رابط کاربری</p>
@@ -102,6 +105,8 @@
     </article>
 
     <!-- پاصفحه -->
+    </main>
+
     <footer class="footer">
         <div class="container">
             <p data-en="Sara Karimi — Tehran, 2026">سارا کریمی — تهران، ۱۴۰۵</p>

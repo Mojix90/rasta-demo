@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-en="A forty-component design system: where I started - Sara Karimi">دیزاین سیستم چهل کامپوننتی؛ از کجا شروع کردم - سارا کریمی</title>
     <meta name="description" content="دیزاین سیستم چهل کامپوننتی استودیو آوا از شمردن شروع شد، نه از دکمه؛ و تحویل طرح از ۹ روز به ۶ روز رسید." data-en-content="Ava Studio's forty-component design system started with counting, not buttons, and handoff went from nine days to six.">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230066ff'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23ffffff'/%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231D4ED8'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23ffffff'/%3E%3C/svg%3E">
     <script>
         // قبل از اولین نقاشی صفحه: تم، رنگ و زبان ذخیره‌شده اعمال شود تا صفحه نپرد
         (function () {
@@ -20,6 +20,8 @@
                 var c = localStorage.getItem('rasta-demo2-color');
                 if (['blue','violet','rose','green'].indexOf(c) < 0) c = 'blue';
                 h.setAttribute('data-color', c);
+                h.classList.add('rasta-pending');
+                setTimeout(function () { h.classList.remove('rasta-pending'); }, 1500);
                 if (localStorage.getItem('rasta-demo2-lang') === 'en') {
                     h.setAttribute('lang', 'en');
                     h.setAttribute('dir', 'ltr');
@@ -46,12 +48,12 @@
             </div>
             <button type="button" class="lang-toggle" id="langToggle" aria-label="تغییر زبان" data-en-aria="Switch to Persian">EN</button>
             <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغییر تم" data-en-aria="Toggle theme"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-            <a href="index.html#contact" class="btn btn-primary topbar-cta" data-en="Start a Project">شروع همکاری</a>
         </div>
     </header>
+    <main id="main" tabindex="-1">
 
     <!-- نوشته -->
-    <article class="post" id="main" tabindex="-1">
+    <article class="post">
         <div class="container">
             <div class="post-inner">
                 <a class="post-back" href="blog.html" data-en="← Back to the blog">بازگشت به وبلاگ →</a>
@@ -65,7 +67,7 @@
                 <h1 data-en="A forty-component design system: where I started">دیزاین سیستم چهل کامپوننتی؛ از کجا شروع کردم</h1>
                 <p class="post-lead" data-en="At Ava Studio, three products had grown up separately and it showed. This is how the design system started — not with buttons, but with counting — and how handoff went from nine days to six.">در استودیو آوا سه محصول جدا از هم بزرگ شده بودند و این دیده می‌شد. دیزاین سیستم از اینجا شروع شد؛ نه با دکمه، با شمردن. و تحویل طرح به توسعه از ۹ روز به ۶ روز رسید.</p>
                 <figure class="post-media">
-                    <img src="images/work-3.jpg" alt="داشبورد مدیریتی" data-en-alt="Admin dashboard" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    <img src="images/blog-2.jpg" alt="داشبورد مدیریتی" data-en-alt="Admin dashboard" onerror="this.onerror=null;this.src='images/blog-default.jpg'" width="800" height="600" loading="lazy">
                 </figure>
 
                 <div class="post-body">
@@ -87,10 +89,11 @@
                     <h2 data-en="What changed afterwards">بعدش چه عوض شد</h2>
                     <p data-en="Handoff went from nine days to six within two months, mostly because developers stopped asking which table to use and designers stopped redrawing the same form. The surprise was consistency of language: error messages started sounding like one person wrote them, because one person had — inside the component, once.">تحویل طرح ظرف دو ماه از ۹ روز به ۶ روز رسید، بیشتر چون توسعه‌دهنده‌ها دیگر نمی‌پرسیدند کدام جدول و طراح‌ها دیگر همان فرم را از نو نمی‌کشیدند. غافلگیری، یکدستی زبان بود: پیام‌های خطا شروع کردند به شبیه نوشته یک نفر شدن، چون یک نفر نوشته بودشان؛ داخل کامپوننت، یک بار.</p>
                     <p data-en="If I started again, I would count first again. The screenshots were the project; the forty components were just what the counting asked for.">اگر دوباره شروع می‌کردم، باز اول می‌شمردم. اسکرین‌شات‌ها خود پروژه بودند؛ چهل کامپوننت فقط همان چیزی بود که شمارش خواسته بود.</p>
+                    <p class="post-next" data-en="Next note: the five Persian typography mistakes I keep seeing in interfaces.">یادداشت بعدی: پنج اشتباه تایپوگرافی فارسی که مدام در رابط‌ها می‌بینم.</p>
                 </div>
 
                 <div class="post-author">
-                    <img src="images/profile.jpg" alt="تصویر پروفایل" data-en-alt="Profile photo" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    <img src="images/profile.jpg" alt="تصویر پروفایل" data-en-alt="Profile photo" onerror="this.onerror=null;this.src='images/default.jpg'" width="600" height="600">
                     <div>
                         <p class="post-author-name" data-en="Sara Karimi">سارا کریمی</p>
                         <p class="post-author-role" data-en="Product &amp; UI Designer">طراح محصول و رابط کاربری</p>
@@ -102,6 +105,8 @@
     </article>
 
     <!-- پاصفحه -->
+    </main>
+
     <footer class="footer">
         <div class="container">
             <p data-en="Sara Karimi — Tehran, 2026">سارا کریمی — تهران، ۱۴۰۵</p>

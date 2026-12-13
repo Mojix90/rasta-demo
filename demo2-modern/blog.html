@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-en="Blog – Sara Karimi">وبلاگ - سارا کریمی</title>
     <meta name="description" content="یادداشت‌های کاری سارا کریمی درباره تجربه کاربری، دیزاین سیستم و تایپوگرافی فارسی." data-en-content="Work notes by Sara Karimi on user experience, design systems and Persian typography.">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230066ff'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23ffffff'/%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231D4ED8'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23ffffff'/%3E%3C/svg%3E">
     <script>
         // قبل از اولین نقاشی صفحه: تم، رنگ و زبان ذخیره‌شده اعمال شود تا صفحه نپرد
         (function () {
@@ -20,6 +20,8 @@
                 var c = localStorage.getItem('rasta-demo2-color');
                 if (['blue','violet','rose','green'].indexOf(c) < 0) c = 'blue';
                 h.setAttribute('data-color', c);
+                h.classList.add('rasta-pending');
+                setTimeout(function () { h.classList.remove('rasta-pending'); }, 1500);
                 if (localStorage.getItem('rasta-demo2-lang') === 'en') {
                     h.setAttribute('lang', 'en');
                     h.setAttribute('dir', 'ltr');
@@ -46,12 +48,12 @@
             </div>
             <button type="button" class="lang-toggle" id="langToggle" aria-label="تغییر زبان" data-en-aria="Switch to Persian">EN</button>
             <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغییر تم" data-en-aria="Toggle theme"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-            <a href="index.html#contact" class="btn btn-primary topbar-cta" data-en="Start a Project">شروع همکاری</a>
         </div>
     </header>
+    <main id="main" tabindex="-1">
 
     <!-- سربرگ وبلاگ -->
-    <section class="blog-hero" id="main" tabindex="-1">
+    <section class="blog-hero">
         <div class="container">
             <p class="hero-badge" data-en="Notes from the work">یادداشت‌های کاری</p>
             <h1 data-en="Blog">وبلاگ</h1>
@@ -64,8 +66,8 @@
         <div class="container">
             <div class="blog-grid">
                 <article class="blog-card">
-                    <a class="blog-card-media" href="post.html">
-                        <img src="images/work-1.jpg" alt="اپلیکیشن بانکی" data-en-alt="Banking app" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    <a class="blog-card-media" href="post.html" aria-label="مسیر انتقال وجه چطور از هفت مرحله به سه مرحله رسید" data-en-aria="How the money-transfer flow went from seven steps to three">
+                        <img src="images/blog-1.jpg" alt="اپلیکیشن بانکی" data-en-alt="Banking app" onerror="this.onerror=null;this.src='images/blog-default.jpg'" width="800" height="600" loading="lazy">
                     </a>
                     <div class="blog-card-body">
                         <p class="blog-meta">
@@ -76,14 +78,14 @@
                             <span data-en="3 min read">۳ دقیقه خواندن</span>
                         </p>
                         <h2><a href="post.html" data-en="How the money-transfer flow went from seven steps to three">مسیر انتقال وجه چطور از هفت مرحله به سه مرحله رسید</a></h2>
-                        <p class="blog-excerpt" data-en="Users kept abandoning the transfer halfway. We watched twelve of them try, cut three steps, and errors fell by 37%.">کاربرها وسط انتقال وجه رهایش می‌کردند. دوازده نفرشان را تماشا کردیم، سه مرحله را حذف کردیم و خطاها ۳۷٪ کمتر شد.</p>
-                        <a class="blog-more" href="post.html" data-en="Read more →">ادامه مطلب ←</a>
+                        <p class="blog-excerpt" data-en="Users kept abandoning the transfer halfway. We watched twelve of them try, then cut four steps.">کاربرها وسط انتقال وجه رهایش می‌کردند. دوازده نفرشان را تماشا کردیم و چهار مرحله را حذف کردیم.</p>
+                        <a class="blog-more" href="post.html" data-en="Read more →" aria-label="ادامه مطلب: مسیر انتقال وجه چطور از هفت مرحله به سه مرحله رسید" data-en-aria="Read more: How the money-transfer flow went from seven steps to three">ادامه مطلب ←</a>
                     </div>
                 </article>
 
                 <article class="blog-card">
-                    <a class="blog-card-media" href="post2.html">
-                        <img src="images/work-3.jpg" alt="داشبورد مدیریتی" data-en-alt="Admin dashboard" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    <a class="blog-card-media" href="post2.html" aria-label="دیزاین سیستم چهل کامپوننتی؛ از کجا شروع کردم" data-en-aria="A forty-component design system: where I started">
+                        <img src="images/blog-2.jpg" alt="داشبورد مدیریتی" data-en-alt="Admin dashboard" onerror="this.onerror=null;this.src='images/blog-default.jpg'" width="800" height="600" loading="lazy">
                     </a>
                     <div class="blog-card-body">
                         <p class="blog-meta">
@@ -95,13 +97,13 @@
                         </p>
                         <h2><a href="post2.html" data-en="A forty-component design system: where I started">دیزاین سیستم چهل کامپوننتی؛ از کجا شروع کردم</a></h2>
                         <p class="blog-excerpt" data-en="I did not start with buttons. I started by counting how many different table styles three products had quietly grown.">از دکمه شروع نکردم؛ از شمردن شروع کردم. سه محصول، بی‌سر و صدا، چند مدل جدول مختلف ساخته بودند؟</p>
-                        <a class="blog-more" href="post2.html" data-en="Read more →">ادامه مطلب ←</a>
+                        <a class="blog-more" href="post2.html" data-en="Read more →" aria-label="ادامه مطلب: دیزاین سیستم چهل کامپوننتی؛ از کجا شروع کردم" data-en-aria="Read more: A forty-component design system: where I started">ادامه مطلب ←</a>
                     </div>
                 </article>
 
                 <article class="blog-card">
-                    <a class="blog-card-media" href="post3.html">
-                        <img src="images/work-2.jpg" alt="فروشگاه آنلاین" data-en-alt="Online store" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    <a class="blog-card-media" href="post3.html" aria-label="تایپوگرافی فارسی در رابط کاربری؛ پنج اشتباه تکراری" data-en-aria="Persian typography in interfaces: five mistakes I keep seeing">
+                        <img src="images/blog-3.jpg" alt="فروشگاه آنلاین" data-en-alt="Online store" onerror="this.onerror=null;this.src='images/blog-default.jpg'" width="800" height="600" loading="lazy">
                     </a>
                     <div class="blog-card-body">
                         <p class="blog-meta">
@@ -113,7 +115,7 @@
                         </p>
                         <h2><a href="post3.html" data-en="Persian typography in interfaces: five mistakes I keep seeing">تایپوگرافی فارسی در رابط کاربری؛ پنج اشتباه تکراری</a></h2>
                         <p class="blog-excerpt" data-en="Tight line-height, Latin digits in prices, bold everywhere. Small things that make a Persian interface feel foreign.">فاصله خط کم، عدد لاتین وسط قیمت، بولد همه‌جا. جزئیات کوچکی که رابط فارسی را غریبه می‌کنند.</p>
-                        <a class="blog-more" href="post3.html" data-en="Read more →">ادامه مطلب ←</a>
+                        <a class="blog-more" href="post3.html" data-en="Read more →" aria-label="ادامه مطلب: تایپوگرافی فارسی در رابط کاربری؛ پنج اشتباه تکراری" data-en-aria="Read more: Persian typography in interfaces: five mistakes I keep seeing">ادامه مطلب ←</a>
                     </div>
                 </article>
             </div>
@@ -121,6 +123,8 @@
     </section>
 
     <!-- پاصفحه -->
+    </main>
+
     <footer class="footer">
         <div class="container">
             <p data-en="Sara Karimi — Tehran, 2026">سارا کریمی — تهران، ۱۴۰۵</p>

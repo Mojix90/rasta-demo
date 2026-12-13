@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-en="Persian typography in interfaces: five mistakes I keep seeing - Sara Karimi">تایپوگرافی فارسی در رابط کاربری؛ پنج اشتباه تکراری - سارا کریمی</title>
     <meta name="description" content="پنج اشتباه تکراری تایپوگرافی فارسی در رابط کاربری؛ فاصله خط، رقم قیمت، بولد، تراز متن و نیم‌فاصله." data-en-content="Five recurring Persian typography mistakes in interfaces: line-height, price digits, bold, justification and the half-space.">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230066ff'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23ffffff'/%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231D4ED8'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23ffffff'/%3E%3C/svg%3E">
     <script>
         // قبل از اولین نقاشی صفحه: تم، رنگ و زبان ذخیره‌شده اعمال شود تا صفحه نپرد
         (function () {
@@ -20,6 +20,8 @@
                 var c = localStorage.getItem('rasta-demo2-color');
                 if (['blue','violet','rose','green'].indexOf(c) < 0) c = 'blue';
                 h.setAttribute('data-color', c);
+                h.classList.add('rasta-pending');
+                setTimeout(function () { h.classList.remove('rasta-pending'); }, 1500);
                 if (localStorage.getItem('rasta-demo2-lang') === 'en') {
                     h.setAttribute('lang', 'en');
                     h.setAttribute('dir', 'ltr');
@@ -46,12 +48,12 @@
             </div>
             <button type="button" class="lang-toggle" id="langToggle" aria-label="تغییر زبان" data-en-aria="Switch to Persian">EN</button>
             <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغییر تم" data-en-aria="Toggle theme"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-            <a href="index.html#contact" class="btn btn-primary topbar-cta" data-en="Start a Project">شروع همکاری</a>
         </div>
     </header>
+    <main id="main" tabindex="-1">
 
     <!-- نوشته -->
-    <article class="post" id="main" tabindex="-1">
+    <article class="post">
         <div class="container">
             <div class="post-inner">
                 <a class="post-back" href="blog.html" data-en="← Back to the blog">بازگشت به وبلاگ →</a>
@@ -65,7 +67,7 @@
                 <h1 data-en="Persian typography in interfaces: five mistakes I keep seeing">تایپوگرافی فارسی در رابط کاربری؛ پنج اشتباه تکراری</h1>
                 <p class="post-lead" data-en="Most Persian interfaces that feel foreign are not badly designed. They are Latin interfaces with Persian words poured in. These are the five mistakes I find in almost every audit.">بیشتر رابط‌های فارسی‌ای که غریبه حس می‌شوند، بد طراحی نشده‌اند؛ رابط لاتین‌اند که کلمه فارسی در آن‌ها ریخته شده. این پنج اشتباه را تقریباً در هر بررسی‌ای پیدا می‌کنم.</p>
                 <figure class="post-media">
-                    <img src="images/work-2.jpg" alt="فروشگاه آنلاین" data-en-alt="Online store" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    <img src="images/blog-3.jpg" alt="فروشگاه آنلاین" data-en-alt="Online store" onerror="this.onerror=null;this.src='images/blog-default.jpg'" width="800" height="600" loading="lazy">
                 </figure>
 
                 <div class="post-body">
@@ -90,7 +92,7 @@
                 </div>
 
                 <div class="post-author">
-                    <img src="images/profile.jpg" alt="تصویر پروفایل" data-en-alt="Profile photo" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    <img src="images/profile.jpg" alt="تصویر پروفایل" data-en-alt="Profile photo" onerror="this.onerror=null;this.src='images/default.jpg'" width="600" height="600">
                     <div>
                         <p class="post-author-name" data-en="Sara Karimi">سارا کریمی</p>
                         <p class="post-author-role" data-en="Product &amp; UI Designer">طراح محصول و رابط کاربری</p>
@@ -102,6 +104,8 @@
     </article>
 
     <!-- پاصفحه -->
+    </main>
+
     <footer class="footer">
         <div class="container">
             <p data-en="Sara Karimi — Tehran, 2026">سارا کریمی — تهران، ۱۴۰۵</p>

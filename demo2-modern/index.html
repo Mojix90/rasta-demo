@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-en="Rasta – Modern Demo">رستا - نمونه مدرن</title>
     <meta name="description" content="رزومه سارا کریمی، طراح محصول و رابط کاربری در تهران؛ نمونه کارها، مهارت‌ها، سوابق و کارت تماس." data-en-content="Resume of Sara Karimi, product and UI designer in Tehran: selected work, skills, experience and contact card.">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230066ff'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23ffffff'/%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231D4ED8'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23ffffff'/%3E%3C/svg%3E">
     <script>
         // قبل از اولین نقاشی صفحه: تم، رنگ و زبان ذخیره‌شده اعمال شود تا صفحه نپرد
         (function () {
@@ -20,6 +20,8 @@
                 var c = localStorage.getItem('rasta-demo2-color');
                 if (['blue','violet','rose','green'].indexOf(c) < 0) c = 'blue';
                 h.setAttribute('data-color', c);
+                h.classList.add('rasta-pending');
+                setTimeout(function () { h.classList.remove('rasta-pending'); }, 1500);
                 if (localStorage.getItem('rasta-demo2-lang') === 'en') {
                     h.setAttribute('lang', 'en');
                     h.setAttribute('dir', 'ltr');
@@ -30,7 +32,7 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <a class="skip-link" href="#top" data-en="Skip to main content">رفتن به محتوای اصلی</a>
+    <a class="skip-link" href="#main" data-en="Skip to main content">رفتن به محتوای اصلی</a>
     <!-- نوار بالا: نام، وبلاگ، رنگ، زبان، تم، دکمه شروع همکاری -->
     <header class="topbar">
         <div class="container topbar-inner">
@@ -46,46 +48,30 @@
             </div>
             <button type="button" class="lang-toggle" id="langToggle" aria-label="تغییر زبان" data-en-aria="Switch to Persian">EN</button>
             <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغییر تم" data-en-aria="Toggle theme"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-            <a href="#contact" class="btn btn-primary topbar-cta" data-en="Start a Project">شروع همکاری</a>
         </div>
     </header>
+    <main id="main" tabindex="-1">
 
-    <!-- هیرو -->
+    <!-- هیرو: معرفی شخصی سارا، با خط دفتر و قاب عکس -->
     <section class="hero" id="top">
-        <div class="container">
+        <div class="container hero-grid">
             <div class="hero-content">
-                <p class="hero-badge" data-en="Available for new projects">در دسترس برای پروژه جدید</p>
+                <p class="hero-kicker" data-en="Tehran — product design, Persian typography">تهران — طراحی محصول و تایپوگرافی فارسی</p>
                 <h1 data-en="Sara Karimi">سارا کریمی</h1>
                 <p class="job-title" data-en="Product &amp; UI Designer">طراح محصول و رابط کاربری</p>
+                <p class="hero-lead" data-en="I watch where people hesitate, then remove the step that made them hesitate. In the Novapardaz banking app that meant a money-transfer flow people could finish without stopping to re-check digits they had already checked.">جایی را پیدا می‌کنم که کاربر مکث می‌کند، بعد همان مرحله‌ای را برمی‌دارم که مکث را ساخته است. در اپلیکیشن بانکی نواپرداز یعنی مسیر انتقال وجهی که آدم بدون چک دوباره رقم‌های چک‌شده تمامش می‌کند.</p>
                 <div class="contact-buttons">
-                    <a href="#contact" class="btn btn-primary" data-en="Contact Me">تماس با من</a>
-                    <a href="#portfolio" class="btn btn-outline" data-en="View My Work">نمونه کارها</a>
+                    <a href="#contact" class="btn btn-primary" data-en="Write to Me">به من بنویسید</a>
+                    <a href="#portfolio" class="btn btn-outline" data-en="See the Work">نمونه‌کارها</a>
                 </div>
-                <dl class="hero-stats">
-                    <div class="hero-stat">
-                        <dt data-en="Years of Experience">سال تجربه</dt>
-                        <dd data-en="6+">۶+</dd>
-                    </div>
-                    <div class="hero-stat">
-                        <dt data-en="Projects">پروژه</dt>
-                        <dd data-en="40+">۴۰+</dd>
-                    </div>
-                    <div class="hero-stat">
-                        <dt data-en="Clients">مشتری</dt>
-                        <dd data-en="18">۱۸</dd>
-                    </div>
-                </dl>
+                <p class="hero-facts" data-en="Six years with Persian products at Novapardaz, Ava and Rangin; a forty-component design system still in use across three products.">شش سال با محصول فارسی در نواپرداز، آوا و رنگین؛ دیزاین سیستمی چهل‌کامپوننتی که هنوز در سه محصول استفاده می‌شود.</p>
             </div>
+            <figure class="hero-photo">
+                <img src="images/profile.jpg" alt="تصویر پروفایل سارا کریمی" data-en-alt="Profile photo of Sara Karimi" onerror="this.onerror=null;this.src='images/default.jpg'" width="600" height="600">
+                <figcaption data-en="Sara Karimi — Vanak, Tehran">سارا کریمی — ونک، تهران</figcaption>
+            </figure>
         </div>
     </section>
-
-    <!-- نوار متحرک -->
-    <div class="marquee" aria-hidden="true">
-        <div class="marquee-track">
-            <span class="marquee-line" data-en="Product Design • Design Systems • Prototyping • User Research • Motion Design • Persian Typography • ">طراحی محصول • دیزاین سیستم • پروتوتایپ • تحقیق کاربر • موشن دیزاین • تایپوگرافی فارسی •&nbsp;</span>
-            <span class="marquee-line" data-en="Product Design • Design Systems • Prototyping • User Research • Motion Design • Persian Typography • ">طراحی محصول • دیزاین سیستم • پروتوتایپ • تحقیق کاربر • موشن دیزاین • تایپوگرافی فارسی •&nbsp;</span>
-        </div>
-    </div>
 
     <!-- نمونه کارها -->
     <section class="portfolio" id="portfolio">
@@ -93,7 +79,7 @@
             <h2 class="section-title" data-en="Selected Work">نمونه کارها</h2>
             <div class="portfolio-grid">
                 <div class="portfolio-item">
-                    <img src="images/work-1.jpg" alt="اپلیکیشن بانکی" data-en-alt="Banking app" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    <img src="images/work-1.jpg" alt="اپلیکیشن بانکی" data-en-alt="Banking app" onerror="this.onerror=null;this.src='images/default.jpg'" width="800" height="1200" loading="lazy">
                     <span class="portfolio-number" data-en="01">۰۱</span>
                     <div class="portfolio-overlay">
                         <h3 data-en="Banking App">اپلیکیشن بانکی</h3>
@@ -102,7 +88,7 @@
                     </div>
                 </div>
                 <div class="portfolio-item">
-                    <img src="images/work-2.jpg" alt="فروشگاه آنلاین" data-en-alt="Online store" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    <img src="images/work-2.jpg" alt="فروشگاه آنلاین" data-en-alt="Online store" onerror="this.onerror=null;this.src='images/default.jpg'" width="800" height="600" loading="lazy">
                     <span class="portfolio-number" data-en="02">۰۲</span>
                     <div class="portfolio-overlay">
                         <h3 data-en="Online Store">فروشگاه آنلاین</h3>
@@ -111,7 +97,7 @@
                     </div>
                 </div>
                 <div class="portfolio-item">
-                    <img src="images/work-3.jpg" alt="داشبورد مدیریتی" data-en-alt="Admin dashboard" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    <img src="images/work-3.jpg" alt="داشبورد مدیریتی" data-en-alt="Admin dashboard" onerror="this.onerror=null;this.src='images/default.jpg'" width="800" height="600" loading="lazy">
                     <span class="portfolio-number" data-en="03">۰۳</span>
                     <div class="portfolio-overlay">
                         <h3 data-en="Admin Dashboard">داشبورد مدیریتی</h3>
@@ -120,7 +106,7 @@
                     </div>
                 </div>
                 <div class="portfolio-item">
-                    <img src="images/work-4.jpg" alt="سیستم رزرواسیون" data-en-alt="Booking system" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    <img src="images/work-4.jpg" alt="سیستم رزرواسیون" data-en-alt="Booking system" onerror="this.onerror=null;this.src='images/default.jpg'" width="800" height="600" loading="lazy">
                     <span class="portfolio-number" data-en="04">۰۴</span>
                     <div class="portfolio-overlay">
                         <h3 data-en="Booking System">سیستم رزرواسیون</h3>
@@ -129,7 +115,7 @@
                     </div>
                 </div>
                 <div class="portfolio-item">
-                    <img src="images/work-5.jpg" alt="شبکه اجتماعی" data-en-alt="Social network" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    <img src="images/work-5.jpg" alt="شبکه اجتماعی" data-en-alt="Social network" onerror="this.onerror=null;this.src='images/default.jpg'" width="800" height="600" loading="lazy">
                     <span class="portfolio-number" data-en="05">۰۵</span>
                     <div class="portfolio-overlay">
                         <h3 data-en="Social Network">شبکه اجتماعی</h3>
@@ -147,7 +133,7 @@
             <h2 class="section-title" data-en="About Me">درباره من</h2>
             <div class="about-content">
                 <div class="about-text">
-                    <p data-en="I spent two years on the Zarrin banking app, mostly on the money-transfer flow — seven steps, and users kept getting lost halfway. We tested it with twelve real users, removed three steps, and errors in the second round were 37% lower than the first; two people still paused at the confirmation screen, and we left that for the next release.">دو سال روی اپلیکیشن بانکی زرین کار کردم؛ بیشترش روی مسیر انتقال وجه، که هفت مرحله داشت و کاربر وسطش گم می‌شد. با دوازده کاربر واقعی تستش کردیم، سه مرحله را حذف کردیم و خطاهای تست دوم ۳۷٪ کمتر از تست اول شد؛ هنوز هم دو نفر در صفحه تأیید مکث کردند و آن را برای نسخه بعد گذاشتیم.</p>
+                    <p data-en="I spent two years on the Novapardaz banking app, mostly on the money-transfer flow — seven steps, and users kept getting lost halfway. We tested it with twelve real users, removed four steps, and errors in the second round were 37% lower than the first; two people still paused at the confirmation screen, and we left that for the next release.">دو سال روی اپلیکیشن بانکی نواپرداز کار کردم؛ بیشترش روی مسیر انتقال وجه، که هفت مرحله داشت و کاربر وسطش گم می‌شد. با دوازده کاربر واقعی تستش کردیم، چهار مرحله را حذف کردیم و خطاهای تست دوم ۳۷٪ کمتر از تست اول شد؛ هنوز هم دو نفر در صفحه تأیید مکث کردند و آن را برای نسخه بعد گذاشتیم.</p>
                     <p data-en="At Ava Studio I built a design system with more than forty components for three products, from buttons and forms to tables and modals. Design handoff to the development team went from nine days to six, because we no longer started every screen from zero. Most of my time these days goes to Persian typography — the details nobody notices but everybody feels.">در استودیو آوا برای سه محصول یک دیزاین سیستم با بیش از چهل کامپوننت ساختم؛ از دکمه و فرم تا جدول و مودال. تحویل طرح به تیم توسعه از ۹ روز به ۶ روز رسید، چون دیگر برای هر صفحه از صفر شروع نمی‌کردیم. بیشتر وقتم این روزها روی تایپوگرافی فارسی می‌گذرد؛ همان جزئیاتی که دیده نمی‌شوند ولی حس محصول را می‌سازند.</p>
                     <h3 class="process-title" data-en="How I Work">فرایند کار</h3>
                     <ol class="process">
@@ -181,9 +167,6 @@
                         </li>
                     </ol>
                 </div>
-                <div class="profile-image">
-                    <img src="images/profile.jpg" alt="تصویر پروفایل" data-en-alt="Profile photo" onerror="this.onerror=null;this.src='images/default.jpg'">
-                </div>
             </div>
         </div>
     </section>
@@ -192,84 +175,48 @@
     <section class="skills" id="skills">
         <div class="container">
             <h2 class="section-title" data-en="Skills">مهارت‌ها</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="skill-circle">
-                        <svg width="150" height="150">
-                            <circle class="bg" cx="75" cy="75" r="65"></circle>
-                            <circle class="progress" cx="75" cy="75" r="65"
-                                    stroke-dasharray="408"
-                                    stroke-dashoffset="33"></circle>
-                        </svg>
-                        <div class="skill-percentage" data-en="92%">۹۲٪</div>
+            <div class="skills-list">
+                <div class="skill-row">
+                    <div class="skill-main">
+                        <span class="skill-name" data-en="Figma">فیگما</span>
+                        <span class="skill-note" data-en="Design systems and components">دیزاین سیستم و کامپوننت</span>
                     </div>
-                    <div class="skill-name" data-en="Figma">فیگما</div>
-                    <div class="skill-note" data-en="Design systems and components">دیزاین سیستم و کامپوننت</div>
+                    <span class="skill-level" data-en="Expert">متخصص</span>
                 </div>
-                <div class="skill-card">
-                    <div class="skill-circle">
-                        <svg width="150" height="150">
-                            <circle class="bg" cx="75" cy="75" r="65"></circle>
-                            <circle class="progress" cx="75" cy="75" r="65"
-                                    stroke-dasharray="408"
-                                    stroke-dashoffset="49"></circle>
-                        </svg>
-                        <div class="skill-percentage" data-en="88%">۸۸٪</div>
+                <div class="skill-row">
+                    <div class="skill-main">
+                        <span class="skill-name" data-en="UI Design">طراحی رابط کاربری</span>
+                        <span class="skill-note" data-en="Layout and Persian typography">چیدمان و تایپوگرافی فارسی</span>
                     </div>
-                    <div class="skill-name" data-en="UI Design">طراحی رابط کاربری</div>
-                    <div class="skill-note" data-en="Layout and Persian typography">چیدمان و تایپوگرافی فارسی</div>
+                    <span class="skill-level" data-en="Advanced">پیشرفته</span>
                 </div>
-                <div class="skill-card">
-                    <div class="skill-circle">
-                        <svg width="150" height="150">
-                            <circle class="bg" cx="75" cy="75" r="65"></circle>
-                            <circle class="progress" cx="75" cy="75" r="65"
-                                    stroke-dasharray="408"
-                                    stroke-dashoffset="20"></circle>
-                        </svg>
-                        <div class="skill-percentage" data-en="95%">۹۵٪</div>
+                <div class="skill-row">
+                    <div class="skill-main">
+                        <span class="skill-name" data-en="Prototyping &amp; Wireframing">پروتوتایپ و وایرفریم</span>
+                        <span class="skill-note" data-en="Flows and interactive testing">جریان کار و تست تعاملی</span>
                     </div>
-                    <div class="skill-name" data-en="Prototyping &amp; Wireframing">پروتوتایپ و وایرفریم</div>
-                    <div class="skill-note" data-en="Flows and interactive testing">جریان کار و تست تعاملی</div>
+                    <span class="skill-level" data-en="Expert">متخصص</span>
                 </div>
-                <div class="skill-card">
-                    <div class="skill-circle">
-                        <svg width="150" height="150">
-                            <circle class="bg" cx="75" cy="75" r="65"></circle>
-                            <circle class="progress" cx="75" cy="75" r="65"
-                                    stroke-dasharray="408"
-                                    stroke-dashoffset="82"></circle>
-                        </svg>
-                        <div class="skill-percentage" data-en="80%">۸۰٪</div>
+                <div class="skill-row">
+                    <div class="skill-main">
+                        <span class="skill-name" data-en="User Research">تحقیق کاربر</span>
+                        <span class="skill-note" data-en="Interviews and usability testing">مصاحبه و تست کاربردپذیری</span>
                     </div>
-                    <div class="skill-name" data-en="User Research">تحقیق کاربر</div>
-                    <div class="skill-note" data-en="Interviews and usability testing">مصاحبه و تست کاربردپذیری</div>
+                    <span class="skill-level" data-en="Advanced">پیشرفته</span>
                 </div>
-                <div class="skill-card">
-                    <div class="skill-circle">
-                        <svg width="150" height="150">
-                            <circle class="bg" cx="75" cy="75" r="65"></circle>
-                            <circle class="progress" cx="75" cy="75" r="65"
-                                    stroke-dasharray="408"
-                                    stroke-dashoffset="90"></circle>
-                        </svg>
-                        <div class="skill-percentage" data-en="78%">۷۸٪</div>
+                <div class="skill-row">
+                    <div class="skill-main">
+                        <span class="skill-name" data-en="Motion Design">موشن دیزاین</span>
+                        <span class="skill-note" data-en="Movement and screen transitions">حرکت و گذر بین صفحه‌ها</span>
                     </div>
-                    <div class="skill-name" data-en="Motion Design">موشن دیزاین</div>
-                    <div class="skill-note" data-en="Movement and screen transitions">حرکت و گذر بین صفحه‌ها</div>
+                    <span class="skill-level" data-en="Good">خوب</span>
                 </div>
-                <div class="skill-card">
-                    <div class="skill-circle">
-                        <svg width="150" height="150">
-                            <circle class="bg" cx="75" cy="75" r="65"></circle>
-                            <circle class="progress" cx="75" cy="75" r="65"
-                                    stroke-dasharray="408"
-                                    stroke-dashoffset="184"></circle>
-                        </svg>
-                        <div class="skill-percentage" data-en="55%">۵۵٪</div>
+                <div class="skill-row">
+                    <div class="skill-main">
+                        <span class="skill-name" data-en="HTML &amp; CSS">اچ‌تی‌ام‌ال و سی‌اس‌اس</span>
+                        <span class="skill-note" data-en="Building designs in the browser">پیاده‌سازی طرح در مرورگر</span>
                     </div>
-                    <div class="skill-name" data-en="HTML &amp; CSS">اچ‌تی‌ام‌ال و سی‌اس‌اس</div>
-                    <div class="skill-note" data-en="Building designs in the browser">پیاده‌سازی طرح در مرورگر</div>
+                    <span class="skill-level" data-en="Learning">در حال یادگیری</span>
                 </div>
             </div>
         </div>
@@ -289,7 +236,7 @@
                 <div class="experience-card">
                     <div class="timeline-date" data-en="2020 – 2022">۱۳۹۹ - ۱۴۰۱</div>
                     <h3 class="timeline-title" data-en="UI Designer">طراح رابط کاربری</h3>
-                    <p class="timeline-company" data-en="Zarrin Fintech Startup">استارتاپ فین‌تک زرین</p>
+                    <p class="timeline-company" data-en="Novapardaz Fintech Startup">استارتاپ فین‌تک نواپرداز</p>
                     <p class="timeline-note" data-en="The money-transfer flow went from 7 steps to 3; test errors fell by 37%.">مسیر انتقال وجه از ۷ مرحله به ۳ مرحله؛ خطای تست کاربر ۳۷٪ کمتر شد.</p>
                 </div>
                 <div class="experience-card">
@@ -308,25 +255,25 @@
             <h2 class="section-title" data-en="Contact">تماس با من</h2>
             <div class="contact-wrapper">
                 <div class="contact-info">
-                    <h3 data-en="Let's Work Together">بیایید با هم کار کنیم</h3>
-                    <p class="contact-lead" data-en="If you have a project that needs design, I would be glad to talk it through. Fill in the form and I will get back to you as soon as I can.">اگر پروژه‌ای دارید که نیاز به طراحی دارد، خوشحال می‌شوم درباره آن صحبت کنیم. فرم را پر کنید تا در اسرع وقت با شما تماس بگیرم.</p>
+                    <h3 data-en="Is there a flow your users keep abandoning halfway?">مسیری دارید که کاربر وسطش رهایش می‌کند؟</h3>
+                    <p class="contact-lead" data-en="Tell me where people pause — a checkout, a signup, a transfer. I will reply with what I would watch first, before any redesign.">بنویسید کاربر کجا مکث می‌کند؛ خرید، ثبت‌نام یا انتقال وجه. جواب می‌دهم اول چه چیزی را تماشا می‌کنم، پیش از هر بازطراحی.</p>
                     <p class="contact-availability" data-en="I read email on Mondays and Thursdays; I have room for a new project from January 2027.">ایمیل‌ها را دوشنبه و پنجشنبه می‌خوانم؛ برای پروژه جدید از بهمن ۱۴۰۵ وقت دارم.</p>
 
                     <!-- کارت تماس: کد QR و فایل کارت -->
                     <div class="contact-card">
                         <div class="contact-card-main">
-                            <div class="contact-qr" id="contactQr" aria-hidden="true"></div>
+                            <div class="contact-qr" id="contactQr" role="img" aria-label="کد QR کارت تماس" data-en-aria="Contact card QR code"></div>
                             <div class="contact-card-body">
                                 <h4 data-en="Contact Card">کارت تماس</h4>
                                 <p class="contact-card-hint" data-en="Scan the code with your phone camera to save my details.">کد را با دوربین گوشی اسکن کنید تا اطلاعات تماس ذخیره شود.</p>
                                 <dl class="contact-rows">
                                     <div class="contact-row">
                                         <dt data-en="Email">ایمیل</dt>
-                                        <dd class="ltr-text">sara.karimi@example.com</dd>
+                                        <dd class="ltr-text"><a href="mailto:sara.karimi@example.com">sara.karimi@example.com</a></dd>
                                     </div>
                                     <div class="contact-row">
                                         <dt data-en="Phone">تلفن</dt>
-                                        <dd data-en="0912 000 0000">۰۹۱۲ ۰۰۰ ۰۰۰۰</dd>
+                                        <dd><a href="tel:+989120000000" data-en="+98 912 000 0000">۰۹۱۲ ۰۰۰ ۰۰۰۰</a></dd>
                                     </div>
                                     <div class="contact-row">
                                         <dt data-en="City">شهر</dt>
@@ -344,15 +291,19 @@
                 <form class="contact-form" novalidate>
                     <div class="form-group">
                         <label for="name" data-en="Full Name">نام و نام خانوادگی</label>
-                        <input type="text" id="name" name="name" required>
+                        <input type="text" id="name" name="name" required maxlength="120" autocomplete="name">
+                        <p class="field-error" id="name-error" hidden></p>
                     </div>
                     <div class="form-group">
                         <label for="email" data-en="Email">ایمیل</label>
-                        <input type="email" id="email" name="email" required>
+                        <input type="email" id="email" name="email" required maxlength="200" autocomplete="email" dir="ltr">
+                        <p class="field-error" id="email-error" hidden></p>
                     </div>
                     <div class="form-group">
                         <label for="message" data-en="Your Message">پیام شما</label>
-                        <textarea id="message" name="message" required></textarea>
+                        <textarea id="message" name="message" required rows="6" aria-describedby="message-counter"></textarea>
+                        <p class="field-error" id="message-error" hidden></p>
+                        <p class="char-counter" id="message-counter">۰ از ۸۰۰ نویسه</p>
                     </div>
                     <button type="submit" class="submit-btn" data-en="Send Message">ارسال پیام</button>
                     <p class="form-note" data-en="This form is not connected to anything; Send opens your email app and the message goes out from you.">این فرم به جایی وصل نیست؛ با «ارسال پیام» برنامه ایمیل خودتان باز می‌شود و پیام از طرف شما فرستاده می‌شود.</p>
@@ -363,9 +314,12 @@
     </section>
 
     <!-- پاصفحه -->
+    </main>
+
     <footer class="footer">
         <div class="container">
             <p data-en="Sara Karimi — Tehran, 2026">سارا کریمی — تهران، ۱۴۰۵</p>
+            <p class="footer-blog"><a href="blog.html" data-en="Blog">وبلاگ</a></p>
         </div>
     </footer>
 
