@@ -20,6 +20,8 @@
                 var c = localStorage.getItem('rasta-demo3-color');
                 if (['black','brown','green','navy'].indexOf(c) < 0) c = 'black';
                 h.setAttribute('data-color', c);
+                h.classList.add('rasta-pending');
+                setTimeout(function () { h.classList.remove('rasta-pending'); }, 1500);
                 if (localStorage.getItem('rasta-demo3-lang') === 'en') {
                     h.setAttribute('lang', 'en');
                     h.setAttribute('dir', 'ltr');
@@ -31,30 +33,37 @@
 </head>
 <body>
     <a class="skip-link" href="#main" data-en="Skip to main content">رفتن به محتوای اصلی</a>
-    <!-- تولبار شناور: تم، زبان و رنگ -->
-    <div class="toolbar" role="toolbar" aria-label="تنظیمات نمایش" data-en-aria="Display settings">
-        <button class="toolbar-btn" id="themeToggle" aria-label="تغییر تم روشن و تیره" data-en-aria="Toggle light and dark theme">
+    <!-- نوار بالای باریک: نام، تم، زبان و رنگ -->
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="brand" href="index.html" data-en="Negar Hosseini">نگار حسینی</a>
+            <div class="topbar-controls" role="group" aria-label="تنظیمات نمایش" data-en-aria="Display settings">
+        <button type="button" class="toolbar-btn" id="themeToggle" aria-label="تغییر تم روشن و تیره" data-en-aria="Toggle light and dark theme">
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         </button>
         <span class="toolbar-divider" aria-hidden="true"></span>
-        <button class="toolbar-btn lang-btn" id="langToggle" aria-label="تغییر زبان" data-en-aria="Switch to Persian">EN</button>
+        <button type="button" class="toolbar-btn lang-btn" id="langToggle" aria-label="تغییر زبان" data-en-aria="Switch to Persian">EN</button>
         <span class="toolbar-divider" aria-hidden="true"></span>
         <div class="swatches" role="group" aria-label="رنگ تأکیدی" data-en-aria="Accent color">
-            <button class="swatch swatch-black" data-color-value="black" aria-label="رنگ مشکی" data-en-aria="Black" aria-pressed="true"></button>
-            <button class="swatch swatch-brown" data-color-value="brown" aria-label="رنگ خاکی" data-en-aria="Brown" aria-pressed="false"></button>
-            <button class="swatch swatch-green" data-color-value="green" aria-label="رنگ سبز تیره" data-en-aria="Dark green" aria-pressed="false"></button>
-            <button class="swatch swatch-navy" data-color-value="navy" aria-label="رنگ سرمه‌ای" data-en-aria="Navy" aria-pressed="false"></button>
+            <button type="button" class="swatch swatch-black" data-color-value="black" aria-label="رنگ مشکی" data-en-aria="Black" aria-pressed="true"></button>
+            <button type="button" class="swatch swatch-brown" data-color-value="brown" aria-label="رنگ خاکی" data-en-aria="Brown" aria-pressed="false"></button>
+            <button type="button" class="swatch swatch-green" data-color-value="green" aria-label="رنگ سبز تیره" data-en-aria="Dark green" aria-pressed="false"></button>
+            <button type="button" class="swatch swatch-navy" data-color-value="navy" aria-label="رنگ سرمه‌ای" data-en-aria="Navy" aria-pressed="false"></button>
         </div>
-    </div>
+            </div>
+        </div>
+    </header>
 
+    <main id="main" tabindex="-1">
     <!-- هیرو -->
-    <section class="hero" id="main" tabindex="-1">
+    <section class="hero">
         <div class="container">
             <div class="hero-content">
                 <h1 data-en="Negar Hosseini">نگار حسینی</h1>
                 <p class="job-title" data-en="Graphic Designer">طراح گرافیک</p>
                 <p class="hero-meta" data-en="Tehran — 2026">تهران — ۱۴۰۵</p>
+                <a class="hero-cta" href="#contact" data-en="Contact me">تماس با من</a>
                 <nav class="hero-index" aria-label="فهرست بخش‌ها" data-en-aria="Section index">
                     <a class="hero-index-item" href="#portfolio"><span class="hero-index-number" data-en="01">۰۱</span><span data-en="Portfolio">نمونه‌کارها</span></a>
                     <a class="hero-index-item" href="#skills"><span class="hero-index-number" data-en="02">۰۲</span><span data-en="Skills">مهارت‌ها</span></a>
@@ -73,7 +82,7 @@
             <h2 class="section-title" data-en="Portfolio">نمونه کارها</h2>
             <div class="portfolio-grid">
                 <div class="portfolio-item">
-                    <img src="images/work-1.jpg" alt="پروژه اول" data-en-alt="First project" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    <img src="images/work-1.jpg" alt="پروژه اول" data-en-alt="First project" onerror="this.onerror=null;this.src='images/default.jpg'" width="800" height="600" loading="lazy">
                     <div class="portfolio-info">
                         <div class="portfolio-head">
                             <h3 data-en="Brand Identity">هویت بصری برند</h3>
@@ -83,7 +92,7 @@
                     </div>
                 </div>
                 <div class="portfolio-item">
-                    <img src="images/work-2.jpg" alt="پروژه دوم" data-en-alt="Second project" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    <img src="images/work-2.jpg" alt="پروژه دوم" data-en-alt="Second project" onerror="this.onerror=null;this.src='images/default.jpg'" width="800" height="600" loading="lazy">
                     <div class="portfolio-info">
                         <div class="portfolio-head">
                             <h3 data-en="Poster Design">طراحی پوستر</h3>
@@ -93,7 +102,7 @@
                     </div>
                 </div>
                 <div class="portfolio-item">
-                    <img src="images/work-3.jpg" alt="پروژه سوم" data-en-alt="Third project" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    <img src="images/work-3.jpg" alt="پروژه سوم" data-en-alt="Third project" onerror="this.onerror=null;this.src='images/default.jpg'" width="800" height="600" loading="lazy">
                     <div class="portfolio-info">
                         <div class="portfolio-head">
                             <h3 data-en="Product Catalogue">کاتالوگ محصولات</h3>
@@ -103,7 +112,7 @@
                     </div>
                 </div>
                 <div class="portfolio-item">
-                    <img src="images/work-4.jpg" alt="پروژه چهارم" data-en-alt="Fourth project" onerror="this.onerror=null;this.src='images/default.jpg'">
+                    <img src="images/work-4.jpg" alt="پروژه چهارم" data-en-alt="Fourth project" onerror="this.onerror=null;this.src='images/default.jpg'" width="800" height="600" loading="lazy">
                     <div class="portfolio-info">
                         <div class="portfolio-head">
                             <h3 data-en="Packaging">بسته‌بندی</h3>
@@ -158,6 +167,16 @@
                     <p data-en="I drew a café logo three times from scratch. The third time, the owner looked at it and said, “That's the one.” That was the moment the work felt finished — not when I handed over the files.">لوگوی یک کافه را سه بار از اول کشیدم؛ بار سوم صاحب کافه به طرح نگاه کرد و گفت «همینه». همان لحظه فهمیدم کار تمام شده؛ نه وقتی فایل را تحویل دادم.</p>
                     <p data-en="For one book cover, I spent three weeks on the curve of a single letter until it matched what I had in mind. That is what typography means to me: a Persian letter should look as beautiful as it reads.">برای جلد یک کتاب، سه هفته روی انحنای یک حرف ماندم تا همان‌طور شود که در ذهنم بود. تایپوگرافی برای من همین است؛ حرف فارسی باید همان‌قدر زیبا دیده شود که خوانده می‌شود.</p>
                 </div>
+                <aside class="about-side">
+                    <h3 class="about-side-title" data-en="Places I have worked for">جاهایی که برایشان کار کرده‌ام</h3>
+                    <ul class="client-list">
+                        <li data-en="Donyaye Tasvir Publishing">انتشارات دنیای تصویر</li>
+                        <li data-en="Naghsh Branding Studio">استودیو برندینگ نقش</li>
+                        <li data-en="Aftab Printing &amp; Advertising">چاپخانه و تبلیغات آفتاب</li>
+                        <li data-en="Local cafés in Tehran">کافه‌های محلی تهران</li>
+                    </ul>
+                    <p class="about-sign" data-en="Negar Hosseini — Tehran">نگار حسینی — تهران</p>
+                </aside>
             </div>
         </div>
     </section>
@@ -204,11 +223,11 @@
                     <dl class="card-rows">
                         <div class="card-row">
                             <dt data-en="Email">ایمیل</dt>
-                            <dd class="ltr">negar.hosseini@example.com</dd>
+                            <dd class="ltr"><a href="mailto:negar.hosseini@example.com">negar.hosseini@example.com</a></dd>
                         </div>
                         <div class="card-row">
                             <dt data-en="Phone">تلفن</dt>
-                            <dd class="ltr" data-en="+98 912 000 0000">۰۹۱۲ ۰۰۰ ۰۰۰۰</dd>
+                            <dd class="ltr"><a href="tel:+989120000000" data-en="+98 912 000 0000">۰۹۱۲ ۰۰۰ ۰۰۰۰</a></dd>
                         </div>
                         <div class="card-row">
                             <dt data-en="City">شهر</dt>
@@ -229,15 +248,19 @@
             <form class="contact-form" novalidate>
                 <div class="form-group">
                     <label for="name" data-en="Full name">نام و نام خانوادگی</label>
-                    <input type="text" id="name" name="name" required>
+                    <input type="text" id="name" name="name" required maxlength="120" autocomplete="name">
+                        <p class="field-error" id="name-error" hidden></p>
                 </div>
                 <div class="form-group">
                     <label for="email" data-en="Email">ایمیل</label>
-                    <input type="email" id="email" name="email" required>
+                    <input type="email" id="email" name="email" required maxlength="200" autocomplete="email" dir="ltr">
+                        <p class="field-error" id="email-error" hidden></p>
                 </div>
                 <div class="form-group">
                     <label for="message" data-en="Your message">پیام شما</label>
-                    <textarea id="message" name="message" required></textarea>
+                    <textarea id="message" name="message" required rows="6" aria-describedby="message-counter"></textarea>
+                        <p class="field-error" id="message-error" hidden></p>
+                        <p class="char-counter" id="message-counter">۰ از ۸۰۰ نویسه</p>
                 </div>
                 <button type="submit" class="submit-btn" data-en="Send message">ارسال پیام</button>
                 <p class="form-note" data-en="No server sits behind this form; the send button opens your own email so the message arrives from your address.">پشت این فرم سروری نیست؛ دکمه ارسال، ایمیل خودتان را باز می‌کند تا پیام با نشانی شما برسد.</p>
@@ -247,6 +270,8 @@
     </section>
 
     <!-- پاصفحه -->
+    </main>
+
     <footer class="footer">
         <div class="container">
             <p data-en="Negar Hosseini, 2026">نگار حسینی، ۱۴۰۵</p>
