@@ -1203,3 +1203,9 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: #b3261
 }
 .hero-cta:hover { color: var(--accent-color); }
 @media print { .hero-cta { display: none !important; } }
+
+@media print { .reveal-hidden { opacity: 1 !important; } main section { transition: none !important; } }
+@media (max-width: 640px) {
+  .post-card { flex-direction: column; gap: 18px; }
+  .post-thumb { width: 100%; }
+}
