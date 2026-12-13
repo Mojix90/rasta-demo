@@ -5,31 +5,37 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>رستا — ویرایشگر رزومه</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232c3e50'/%3E%3Ccircle cx='20' cy='44' r='6' fill='%23e67e22'/%3E%3C/svg%3E">
 <style>
 @font-face {
     font-family: 'IRANSansXFaNum';
     src: url('fonts/IRANSansXFaNum-Regular.woff2') format('woff2');
     font-weight: 400;
+    font-display: swap;
 }
 @font-face {
     font-family: 'IRANSansXFaNum';
     src: url('fonts/IRANSansXFaNum-Medium.woff2') format('woff2');
     font-weight: 500;
+    font-display: swap;
 }
 @font-face {
     font-family: 'IRANSansXFaNum';
     src: url('fonts/IRANSansXFaNum-DemiBold.woff2') format('woff2');
     font-weight: 600;
+    font-display: swap;
 }
 @font-face {
     font-family: 'IRANSansXFaNum';
     src: url('fonts/IRANSansXFaNum-Bold.woff2') format('woff2');
     font-weight: 700;
+    font-display: swap;
 }
 @font-face {
     font-family: 'IRANSansXFaNum';
     src: url('fonts/IRANSansXFaNum-ExtraBold.woff2') format('woff2');
     font-weight: 800;
+    font-display: swap;
 }
 
 :root {
@@ -44,11 +50,18 @@
     --line: #e3ddd0;
     --line-soft: #ede8db;
     --field: #fbf9f4;
-    --radius: 14px;
+    --radius: 10px;
     --shadow: 0 1px 2px rgba(34, 48, 60, .05), 0 8px 24px rgba(34, 48, 60, .06);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
+
+.skip-link {
+    position: absolute; top: -70px; inset-inline-start: 16px; z-index: 2000;
+    padding: 10px 18px; border-radius: 8px; background: var(--navy); color: #fff;
+    font-weight: 700; text-decoration: none; transition: top .2s ease;
+}
+.skip-link:focus { top: 12px; }
 
 body {
     font-family: 'IRANSansXFaNum', sans-serif;
@@ -89,7 +102,7 @@ body {
     font-family: inherit;
     font-size: .92rem;
     font-weight: 700;
-    border-radius: 10px;
+    border-radius: 8px;
     padding: 9px 18px;
     cursor: pointer;
     border: 1px solid transparent;
@@ -103,6 +116,8 @@ body {
 .btn-primary:hover { background: #9c4d0b; }
 .btn-ghost { background: rgba(255,255,255,.08); color: #fff; border-color: rgba(255,255,255,.25); }
 .btn-ghost:hover { background: rgba(255,255,255,.16); }
+.btn-quiet { background: transparent; color: rgba(255,255,255,.72); border-color: transparent; font-weight: 600; padding-inline: 10px; }
+.btn-quiet:hover { color: #fff; background: rgba(255,255,255,.08); }
 .btn-soft { background: var(--field); color: var(--ink); border-color: var(--line); }
 .btn-soft:hover { border-color: var(--accent); color: var(--accent-dark); }
 .btn svg { width: 17px; height: 17px; flex-shrink: 0; }
@@ -131,7 +146,7 @@ body {
 }
 .intro h1 { font-size: 1.25rem; font-weight: 800; margin-bottom: 6px; }
 .intro p { font-size: .92rem; color: var(--ink-soft); }
-.intro p b { color: var(--accent-dark); }
+.intro p b { color: #8f4d12; }
 
 .card {
     background: var(--panel);
@@ -157,14 +172,25 @@ body {
 }
 :focus-visible { outline: 2.5px solid var(--accent-dark); outline-offset: 2px; }
 .field .note.warn, .warn-note { color: #8f3d0c; font-weight: 700; }
-.warn-note { font-size: .85rem; background: #fdf0e2; border: 1px solid #f0c491; border-radius: 10px; padding: 10px 14px; }
-.photo-file { font-size: .85rem; font-family: inherit; margin-top: 8px; max-width: 100%; }
+.warn-note { font-size: .85rem; background: #fdf0e2; border: 1px solid #f0c491; border-radius: 8px; padding: 10px 14px; }
+.save-warn { margin-top: 4px; }
+.save-warn .btn { margin-top: 8px; }
+.file-pick { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; position: relative; }
+.file-pick label {
+    font-size: .85rem; font-weight: 700; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center;
+    background: var(--field); border: 1.5px solid var(--line); border-radius: 8px;
+    padding: 7px 14px; margin: 0;
+}
+.file-pick label:hover { border-color: var(--accent); color: var(--accent-dark); }
+.file-pick input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.file-pick:focus-within label { outline: 2.5px solid var(--accent-dark); outline-offset: 2px; }
+.file-name { font-size: .8rem; color: var(--ink-soft); overflow-wrap: anywhere; }
 .backup-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .backup-actions .btn { flex: 1; justify-content: center; min-width: 150px; }
-.remove-img-btn { font-family: inherit; font-size: .82rem; font-weight: 700; color: #b03a2e; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 5px 12px; cursor: pointer; margin-top: 8px; }
+.remove-img-btn { font-family: inherit; font-size: .82rem; font-weight: 700; color: #b03a2e; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 5px 12px; min-height: 44px; cursor: pointer; margin-top: 8px; }
 .card-num {
     width: 30px; height: 30px;
-    border-radius: 9px;
+    border-radius: 8px;
     background: var(--navy);
     color: #fff;
     font-weight: 800;
@@ -172,7 +198,8 @@ body {
     display: flex; align-items: center; justify-content: center;
     flex-shrink: 0;
 }
-.card-head h2 { font-size: 1.02rem; font-weight: 800; }
+.card-heading { margin: 0; font-size: inherit; }
+.card-head .card-title { font-size: 1.02rem; font-weight: 800; }
 .card-head .hint { font-size: .8rem; color: var(--ink-soft); margin-right: auto; }
 .card-head .chev { transition: transform .25s ease; color: var(--ink-soft); flex-shrink: 0; }
 .card.closed .chev { transform: rotate(90deg); }
@@ -181,7 +208,7 @@ body {
 
 .field label {
     display: block;
-    font-size: .85rem;
+    font-size: .75rem;
     font-weight: 700;
     margin-bottom: 6px;
     color: var(--ink);
@@ -189,10 +216,11 @@ body {
 .field label .en-tag {
     font-size: .68rem;
     font-weight: 700;
-    color: #fff;
-    background: #5d7488;
+    color: var(--ink-soft);
+    background: transparent;
+    border: 1px solid var(--line);
     border-radius: 5px;
-    padding: 1px 6px;
+    padding: 0 4px;
     margin-right: 6px;
     vertical-align: 2px;
     letter-spacing: .04em;
@@ -204,29 +232,31 @@ body {
 .field textarea {
     width: 100%;
     font-family: inherit;
-    font-size: .95rem;
+    font-size: .9375rem;
     color: var(--ink);
     background: var(--field);
     border: 1.5px solid var(--line);
-    border-radius: 10px;
+    border-radius: 8px;
     padding: 10px 13px;
     transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
 }
-.field textarea { resize: vertical; min-height: 84px; line-height: 1.9; }
+.field textarea { resize: vertical; min-height: 104px; line-height: 1.9; }
+.field textarea.tall { min-height: 148px; }
 .field input:focus, .field textarea:focus {
-    outline: none;
-    border-color: var(--accent);
+    outline: 2.5px solid var(--accent-dark);
+    outline-offset: 1px;
+    border-color: var(--accent-dark);
     background: #fff;
     box-shadow: 0 0 0 3px rgba(230, 126, 34, .16);
 }
-.field input[dir="ltr"], .field textarea[dir="ltr"] { text-align: left; }
+.field input[dir="ltr"], .field textarea[dir="ltr"] { text-align: left; unicode-bidi: isolate; }
 .field .note { font-size: .78rem; color: var(--ink-soft); margin-top: 5px; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
 /* آیتم‌های تکرارشونده */
 .repeat-item {
     border: 1.5px dashed var(--line);
-    border-radius: 12px;
+    border-radius: 10px;
     padding: 14px;
     display: flex;
     flex-direction: column;
@@ -236,9 +266,9 @@ body {
 }
 .repeat-item .remove-btn {
     position: absolute;
-    top: 10px;
-    left: 10px;
-    width: 28px; height: 28px;
+    top: 6px;
+    left: 6px;
+    width: 44px; height: 44px;
     border-radius: 8px;
     border: 1px solid var(--line);
     background: #fff;
@@ -254,10 +284,10 @@ body {
     font-family: inherit;
     font-size: .9rem;
     font-weight: 700;
-    color: var(--accent-dark);
+    color: #8f4d12;
     background: #fff6ec;
     border: 1.5px dashed #f0c491;
-    border-radius: 10px;
+    border-radius: 8px;
     padding: 10px;
     cursor: pointer;
     transition: background .15s ease;
@@ -282,7 +312,7 @@ body {
 .layout-picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .layout-opt {
     border: 2px solid var(--line);
-    border-radius: 12px;
+    border-radius: 10px;
     padding: 10px 8px 8px;
     cursor: pointer;
     background: #fff;
@@ -312,7 +342,7 @@ body {
 /* انتخاب رنگ و کنترل‌های قطعه‌ای */
 .swatches { display: flex; gap: 10px; flex-wrap: wrap; }
 .swatch {
-    width: 40px; height: 40px;
+    width: 44px; height: 44px;
     border-radius: 50%;
     border: 3px solid #fff;
     box-shadow: 0 0 0 1.5px var(--line), 0 3px 8px rgba(34,48,60,.15);
@@ -326,7 +356,7 @@ body {
     display: inline-flex;
     background: var(--field);
     border: 1.5px solid var(--line);
-    border-radius: 11px;
+    border-radius: 10px;
     padding: 3px;
     gap: 3px;
 }
@@ -338,7 +368,8 @@ body {
     background: transparent;
     color: var(--ink-soft);
     padding: 7px 16px;
-    border-radius: 8px;
+    min-height: 44px;
+    border-radius: 7px;
     cursor: pointer;
     transition: background .15s ease, color .15s ease;
 }
@@ -351,7 +382,7 @@ body {
 .preview-frame {
     background: #fff;
     border: 1px solid var(--line);
-    border-radius: 16px;
+    border-radius: 10px;
     box-shadow: 0 12px 40px rgba(34,48,60,.12);
     overflow: hidden;
 }
@@ -363,8 +394,6 @@ body {
     background: #fbf9f4;
     border-bottom: 1px solid var(--line-soft);
 }
-.preview-dots { display: flex; gap: 6px; }
-.preview-dots i { width: 11px; height: 11px; border-radius: 50%; display: block; }
 .preview-url {
     flex: 1;
     background: #fff;
@@ -441,10 +470,19 @@ body {
     .appbar-actions { margin-right: 0; }
     .appbar-actions .btn { padding: 8px 12px; font-size: .85rem; }
     .field-row { grid-template-columns: 1fr; }
+    .intro { padding: 12px 14px; }
+    .intro h1 { font-size: 1.05rem; margin-bottom: 3px; }
+    .intro p { font-size: .85rem; line-height: 1.75; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    .preview-live i { animation: none !important; }
+    .layout-opt:hover, .swatch:hover { transform: none; }
 }
 </style>
 </head>
 <body data-mobile-tab="form">
+<a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
 
 <header class="appbar">
     <div class="appbar-inner">
@@ -453,20 +491,20 @@ body {
             <span class="brand-sub">ویرایشگر رزومه — بدون کد، بدون نصب</span>
         </div>
         <div class="appbar-actions">
-            <button class="btn btn-ghost" id="resetBtn" type="button">شروع از نو</button>
+            <button class="btn btn-quiet" id="resetBtn" type="button">شروع از نو</button>
             <button class="btn btn-ghost" id="printBtn" type="button">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-                چاپ / PDF
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                چاپ (PDF از پنجره چاپ)
             </button>
             <button class="btn btn-primary" id="downloadBtn" type="button">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
                 دانلود فایل نهایی
             </button>
         </div>
     </div>
 </header>
 
-<main class="workspace">
+<main class="workspace" id="main" tabindex="-1">
     <div class="mobile-tabs">
         <button type="button" data-tab="form" class="selected" aria-pressed="true">فرم اطلاعات</button>
         <button type="button" data-tab="preview" aria-pressed="false">پیش‌نمایش زنده</button>
@@ -476,120 +514,127 @@ body {
     <div class="form-col">
         <div class="intro">
             <h1>رزومه‌ات را همین‌جا بساز</h1>
-            <p>فرم را پر کن، نتیجه را <b>همان لحظه</b> در پیش‌نمایش ببین و در پایان یک فایل آماده تحویل بگیر؛ فایلی که روی هاست ایستا یا هاست PHP کار می‌کند و برای باز شدنش به اینترنت نیاز ندارد؛ مگر عکس‌هایی که با آدرس اینترنتی گذاشته باشی. اطلاعاتت خودکار در همین مرورگر ذخیره می‌شود.</p>
+            <p>فرم را پر کن، نتیجه را <b>همان لحظه</b> در پیش‌نمایش ببین و در پایان یک فایل آماده تحویل بگیر؛ فایلی که روی هاست ایستا یا هاست PHP معمول کار می‌کند و برای باز شدنش به اینترنت نیاز ندارد؛ مگر عکس‌هایی که با آدرس اینترنتی گذاشته باشی. اطلاعاتت خودکار در همین مرورگر ذخیره می‌شود.</p>
         </div>
+        <p class="warn-note" id="loadWarn" role="alert" hidden></p>
+        <div class="warn-note save-warn" id="externalWarn" role="alert" hidden>
+            <span>همین ویرایشگر در یک زبانه (تب) دیگر هم باز است و آنجا تغییر کرده است. برای اینکه ویرایش‌های هیچ‌کدام بی‌صدا روی دیگری ننشیند، ذخیره خودکار این زبانه متوقف شد. یا نسخه زبانه دیگر را بارگذاری کن، یا اگر ویرایش‌های همین زبانه را می‌خواهی، «همین نسخه بماند» را بزن.</span><br>
+            <button class="btn btn-soft" id="externalReloadBtn" type="button">بارگذاری نسخه زبانه دیگر</button>
+            <button class="btn btn-soft" id="externalKeepBtn" type="button">همین نسخه بماند</button>
+        </div>
+        <p class="warn-note" id="libWarn" role="alert" hidden></p>
 
         <section class="card" data-card>
-            <button type="button" class="card-head" aria-expanded="true"><span class="card-num">۱</span><h2>مشخصات اصلی</h2><span class="hint">نام و معرفی</span><span class="chev">▾</span></button>
-            <div class="card-body">
+            <h2 class="card-heading"><button type="button" class="card-head" aria-expanded="true" aria-controls="card-body-1"><span class="card-num">۱</span><span class="card-title">مشخصات اصلی</span><span class="hint">نام و معرفی</span><span class="chev" aria-hidden="true">▾</span></button></h2>
+            <div class="card-body" id="card-body-1">
                 <div class="field-row">
-                    <div class="field"><label for="f-name-fa">نام و نام خانوادگی</label><input type="text" id="f-name-fa" data-bind="nameFa" maxlength="120"></div>
-                    <div class="field"><label for="f-name-en">نام انگلیسی<span class="en-tag">EN</span></label><input type="text" id="f-name-en" data-bind="nameEn" dir="ltr" maxlength="120"></div>
+                    <div class="field"><label for="f-name-fa">نام و نام خانوادگی</label><input type="text" id="f-name-fa" data-bind="nameFa" maxlength="120" autocomplete="name"></div>
+                    <div class="field"><label for="f-name-en">نام انگلیسی<span class="en-tag">EN</span></label><input type="text" id="f-name-en" data-bind="nameEn" dir="ltr" maxlength="120" autocomplete="name"></div>
                 </div>
                 <div class="field-row">
-                    <div class="field"><label for="f-title-fa">عنوان شغلی</label><input type="text" id="f-title-fa" data-bind="titleFa" maxlength="160"></div>
-                    <div class="field"><label for="f-title-en">عنوان شغلی انگلیسی<span class="en-tag">EN</span></label><input type="text" id="f-title-en" data-bind="titleEn" dir="ltr" maxlength="160"></div>
+                    <div class="field"><label for="f-title-fa">عنوان شغلی</label><input type="text" id="f-title-fa" data-bind="titleFa" maxlength="160" autocomplete="organization-title"></div>
+                    <div class="field"><label for="f-title-en">عنوان شغلی انگلیسی<span class="en-tag">EN</span></label><input type="text" id="f-title-en" data-bind="titleEn" dir="ltr" maxlength="160" autocomplete="organization-title"></div>
                 </div>
-                <div class="field"><label for="f-about-fa">درباره من</label><textarea id="f-about-fa" data-bind="aboutFa" maxlength="2000"></textarea></div>
-                <div class="field"><label for="f-about-en">درباره من، انگلیسی<span class="en-tag">EN</span></label><textarea id="f-about-en" data-bind="aboutEn" dir="ltr" maxlength="2000"></textarea></div>
+                <div class="field"><label for="f-about-fa">درباره من</label><textarea id="f-about-fa" class="tall" data-bind="aboutFa" maxlength="2000" rows="5"></textarea></div>
+                <div class="field"><label for="f-about-en">درباره من، انگلیسی<span class="en-tag">EN</span></label><textarea id="f-about-en" class="tall" data-bind="aboutEn" dir="ltr" maxlength="2000" rows="5"></textarea></div>
                 <div class="field-row">
-                    <div class="field"><label for="f-city-fa">شهر</label><input type="text" id="f-city-fa" data-bind="cityFa" maxlength="100"></div>
-                    <div class="field"><label for="f-city-en">شهر، انگلیسی<span class="en-tag">EN</span></label><input type="text" id="f-city-en" data-bind="cityEn" dir="ltr" maxlength="100"></div>
+                    <div class="field"><label for="f-city-fa">شهر</label><input type="text" id="f-city-fa" data-bind="cityFa" maxlength="100" autocomplete="address-level2"></div>
+                    <div class="field"><label for="f-city-en">شهر، انگلیسی<span class="en-tag">EN</span></label><input type="text" id="f-city-en" data-bind="cityEn" dir="ltr" maxlength="100" autocomplete="address-level2"></div>
                 </div>
                 <div class="field">
                     <label for="f-photo">آدرس عکس پروفایل</label>
-                    <input type="url" id="f-photo" data-bind="photo" dir="ltr" placeholder="https://…" maxlength="2048">
+                    <input type="url" id="f-photo" data-bind="photo" dir="ltr" placeholder="https://…" maxlength="2048" autocomplete="photo">
                     <p class="note">اگر خالی بماند، حرف اول نامت به‌جای عکس نمایش داده می‌شود. عکس اینترنتی در فایل نهایی برای نمایش به اینترنت نیاز دارد؛ اگر می‌خواهی فایل کاملاً آفلاین باشد، عکس را از دستگاهت انتخاب کن تا داخل خود فایل جا بگیرد؛ عکس انتخاب‌شده برای سبک ماندن فایل و ذخیره خودکار، خودکار کوچک می‌شود.</p>
-                    <p class="warn-note" id="photoWarn" hidden></p>
-                    <input type="file" id="f-photo-file" class="photo-file" accept="image/png,image/jpeg,image/gif,image/webp" aria-label="انتخاب عکس از دستگاه">
+                    <p class="warn-note" id="photoWarn" role="status" aria-live="polite" hidden></p>
+                    <span class="file-pick"><label for="f-photo-file">انتخاب عکس از دستگاه</label><input type="file" id="f-photo-file" class="photo-file" accept="image/png,image/jpeg,image/gif,image/webp" aria-label="انتخاب عکس از دستگاه"><span class="file-name" id="photoFileName"></span></span>
                     <button type="button" class="remove-img-btn" id="photoRemoveBtn" hidden>حذف عکس انتخاب‌شده</button>
                 </div>
             </div>
         </section>
 
         <section class="card" data-card>
-            <button type="button" class="card-head" aria-expanded="true"><span class="card-num">۲</span><h2>تماس و شبکه‌ها</h2><span class="hint">کد QR و کارت تماس از همین‌ها ساخته می‌شود</span><span class="chev">▾</span></button>
-            <div class="card-body">
+            <h2 class="card-heading"><button type="button" class="card-head" aria-expanded="true" aria-controls="card-body-2"><span class="card-num">۲</span><span class="card-title">تماس و شبکه‌ها</span><span class="hint">کد QR و کارت تماس از همین‌ها ساخته می‌شود</span><span class="chev" aria-hidden="true">▾</span></button></h2>
+            <div class="card-body" id="card-body-2">
+                <div class="field"><label for="f-email">ایمیل</label><input type="email" id="f-email" data-bind="email" dir="ltr" maxlength="200" autocomplete="email"></div>
                 <div class="field-row">
-                    <div class="field"><label for="f-email">ایمیل</label><input type="email" id="f-email" data-bind="email" dir="ltr" maxlength="200"></div>
-                    <div class="field"><label for="f-phone">شماره تماس</label><input type="tel" id="f-phone" data-bind="phone" dir="ltr" maxlength="40"></div>
+                    <div class="field"><label for="f-phone">شماره تماس</label><input type="tel" id="f-phone" data-bind="phone" dir="ltr" maxlength="40" autocomplete="tel"></div>
+                    <div class="field"><label for="f-website">وب‌سایت</label><input type="url" id="f-website" data-bind="website" dir="ltr" placeholder="https://…" maxlength="500" autocomplete="url"></div>
                 </div>
-                <div class="field"><label for="f-website">وب‌سایت</label><input type="url" id="f-website" data-bind="website" dir="ltr" placeholder="https://…" maxlength="500"></div>
                 <div class="field-row">
-                    <div class="field"><label for="f-github">گیت‌هاب</label><input type="text" id="f-github" data-bind="github" dir="ltr" placeholder="نام کاربری" maxlength="100"></div>
-                    <div class="field"><label for="f-linkedin">لینکدین</label><input type="text" id="f-linkedin" data-bind="linkedin" dir="ltr" placeholder="نام کاربری" maxlength="100"></div>
+                    <div class="field"><label for="f-github">گیت‌هاب</label><input type="text" id="f-github" data-bind="github" dir="ltr" placeholder="نام کاربری" maxlength="100" autocomplete="off"></div>
+                    <div class="field"><label for="f-linkedin">لینکدین</label><input type="text" id="f-linkedin" data-bind="linkedin" dir="ltr" placeholder="نام کاربری" maxlength="100" autocomplete="off"></div>
                 </div>
-                <p class="warn-note" id="qrWarn" hidden></p>
+                <p class="warn-note" id="qrWarn" role="status" aria-live="polite" hidden></p>
                 <div class="field-row">
-                    <div class="field"><label for="f-instagram">اینستاگرام</label><input type="text" id="f-instagram" data-bind="instagram" dir="ltr" placeholder="نام کاربری" maxlength="100"></div>
-                    <div class="field"><label for="f-telegram">تلگرام</label><input type="text" id="f-telegram" data-bind="telegram" dir="ltr" placeholder="نام کاربری" maxlength="100"></div>
+                    <div class="field"><label for="f-instagram">اینستاگرام</label><input type="text" id="f-instagram" data-bind="instagram" dir="ltr" placeholder="نام کاربری" maxlength="100" autocomplete="off"></div>
+                    <div class="field"><label for="f-telegram">تلگرام</label><input type="text" id="f-telegram" data-bind="telegram" dir="ltr" placeholder="نام کاربری" maxlength="100" autocomplete="off"></div>
                 </div>
             </div>
         </section>
 
         <section class="card" data-card>
-            <button type="button" class="card-head" aria-expanded="true"><span class="card-num">۳</span><h2>مهارت‌ها</h2><span class="hint">با درصد تسلط</span><span class="chev">▾</span></button>
-            <div class="card-body">
+            <h2 class="card-heading"><button type="button" class="card-head" aria-expanded="true" aria-controls="card-body-3"><span class="card-num">۳</span><span class="card-title">مهارت‌ها</span><span class="hint">با درصد تسلط</span><span class="chev" aria-hidden="true">▾</span></button></h2>
+            <div class="card-body" id="card-body-3">
                 <div id="skillsList"></div>
                 <button class="add-btn" type="button" data-add="skills">+ افزودن مهارت</button>
             </div>
         </section>
 
         <section class="card" data-card>
-            <button type="button" class="card-head" aria-expanded="true"><span class="card-num">۴</span><h2>سوابق کاری</h2><span class="hint">از تازه‌ترین شروع کن</span><span class="chev">▾</span></button>
-            <div class="card-body">
+            <h2 class="card-heading"><button type="button" class="card-head" aria-expanded="true" aria-controls="card-body-4"><span class="card-num">۴</span><span class="card-title">سوابق کاری</span><span class="hint">از تازه‌ترین شروع کن</span><span class="chev" aria-hidden="true">▾</span></button></h2>
+            <div class="card-body" id="card-body-4">
                 <div id="experienceList"></div>
                 <button class="add-btn" type="button" data-add="experience">+ افزودن سابقه</button>
             </div>
         </section>
 
         <section class="card" data-card>
-            <button type="button" class="card-head" aria-expanded="true"><span class="card-num">۵</span><h2>نمونه‌کارها</h2><span class="hint">عنوان، توضیح کوتاه، برچسب</span><span class="chev">▾</span></button>
-            <div class="card-body">
+            <h2 class="card-heading"><button type="button" class="card-head" aria-expanded="true" aria-controls="card-body-5"><span class="card-num">۵</span><span class="card-title">نمونه‌کارها</span><span class="hint">عنوان، توضیح کوتاه، برچسب</span><span class="chev" aria-hidden="true">▾</span></button></h2>
+            <div class="card-body" id="card-body-5">
                 <div id="portfolioList"></div>
                 <button class="add-btn" type="button" data-add="portfolio">+ افزودن نمونه‌کار</button>
             </div>
         </section>
 
         <section class="card" data-card>
-            <button type="button" class="card-head" aria-expanded="true"><span class="card-num">۶</span><h2>خدمات</h2><span class="hint">اختیاری؛ خالی بماند نمایش داده نمی‌شود</span><span class="chev">▾</span></button>
-            <div class="card-body">
+            <h2 class="card-heading"><button type="button" class="card-head" aria-expanded="true" aria-controls="card-body-6"><span class="card-num">۶</span><span class="card-title">خدمات</span><span class="hint">اختیاری؛ خالی بماند نمایش داده نمی‌شود</span><span class="chev" aria-hidden="true">▾</span></button></h2>
+            <div class="card-body" id="card-body-6">
                 <div id="servicesList"></div>
                 <button class="add-btn" type="button" data-add="services">+ افزودن خدمت</button>
             </div>
         </section>
 
         <section class="card" data-card>
-            <button type="button" class="card-head" aria-expanded="true"><span class="card-num">۷</span><h2>ظاهر و زبان</h2><span class="hint">چیدمان، رنگ، تم</span><span class="chev">▾</span></button>
-            <div class="card-body">
+            <h2 class="card-heading"><button type="button" class="card-head" aria-expanded="true" aria-controls="card-body-7"><span class="card-num">۷</span><span class="card-title">ظاهر و زبان</span><span class="hint">چیدمان، رنگ، تم</span><span class="chev" aria-hidden="true">▾</span></button></h2>
+            <div class="card-body" id="card-body-7">
                 <div class="field">
-                    <label>چیدمان</label>
-                    <div class="layout-picker" id="layoutPicker">
-                        <div class="layout-opt" data-layout="classic" role="button" tabindex="0" aria-pressed="false">
+                    <span id="layoutLabel" style="display:block;font-size:.75rem;font-weight:700;margin-bottom:6px">چیدمان</span>
+                    <div class="layout-picker" id="layoutPicker" role="radiogroup" aria-labelledby="layoutLabel">
+                        <div class="layout-opt" data-layout="classic" role="radio" tabindex="0" aria-checked="false" aria-label="چیدمان کلاسیک">
                             <div class="wire wire-classic"><i></i><i></i><i></i><b></b></div><span>کلاسیک</span>
                         </div>
-                        <div class="layout-opt" data-layout="modern" role="button" tabindex="0" aria-pressed="false">
+                        <div class="layout-opt" data-layout="modern" role="radio" tabindex="0" aria-checked="false" aria-label="چیدمان مدرن">
                             <div class="wire wire-modern"><i></i><i></i><b></b><i></i><i></i></div><span>مدرن</span>
                         </div>
-                        <div class="layout-opt" data-layout="minimal" role="button" tabindex="0" aria-pressed="false">
+                        <div class="layout-opt" data-layout="minimal" role="radio" tabindex="0" aria-checked="false" aria-label="چیدمان مینیمال">
                             <div class="wire wire-minimal"><i></i><i></i><i></i><i></i></div><span>مینیمال</span>
                         </div>
                     </div>
                 </div>
                 <div class="appearance-row">
                     <span>رنگ اصلی</span>
-                    <div class="swatches" id="colorSwatches"></div>
+                    <div class="swatches" id="colorSwatches" role="group" aria-label="رنگ اصلی"></div>
                 </div>
                 <div class="appearance-row">
                     <span>حالت نمایش</span>
-                    <div class="segmented" id="themeSeg">
+                    <div class="segmented" id="themeSeg" role="group" aria-label="حالت نمایش">
                         <button type="button" data-theme="light" aria-pressed="false">روشن</button>
                         <button type="button" data-theme="dark" aria-pressed="false">تاریک</button>
                     </div>
                 </div>
                 <div class="appearance-row">
                     <span>زبان شروع صفحه</span>
-                    <div class="segmented" id="langSeg">
+                    <div class="segmented" id="langSeg" role="group" aria-label="زبان شروع صفحه">
                         <button type="button" data-lang="fa" aria-pressed="false">فارسی</button>
                         <button type="button" data-lang="en" aria-pressed="false">English</button>
                     </div>
@@ -598,8 +643,8 @@ body {
             </div>
         </section>
         <section class="card" data-card>
-            <button type="button" class="card-head" aria-expanded="true"><span class="card-num">۸</span><h2>پشتیبان و بازیابی</h2><span class="hint">انتقال به مرورگر یا دستگاه دیگر</span><span class="chev">▾</span></button>
-            <div class="card-body">
+            <h2 class="card-heading"><button type="button" class="card-head" aria-expanded="true" aria-controls="card-body-8"><span class="card-num">۸</span><span class="card-title">پشتیبان و بازیابی</span><span class="hint">انتقال به مرورگر یا دستگاه دیگر</span><span class="chev" aria-hidden="true">▾</span></button></h2>
+            <div class="card-body" id="card-body-8">
                 <p class="note" style="font-size:.88rem;color:var(--ink-soft)">اطلاعات فرم خودکار در همین مرورگر ذخیره می‌شود، اما اگر مرورگر یا دستگاه را عوض کنی، آن ذخیره همراهت نمی‌آید. «دانلود پشتیبان» یک فایل کوچک از همه اطلاعات فرم می‌دهد؛ نگهش دار و هر وقت خواستی با «بازیابی از پشتیبان» همان فرم را برگردان. بازیابی، اطلاعات فعلی فرم را با اطلاعات پشتیبان جایگزین می‌کند.</p>
                 <div class="backup-actions">
                     <button class="btn btn-soft" id="backupBtn" type="button">دانلود پشتیبان</button>
@@ -609,21 +654,24 @@ body {
             </div>
         </section>
         <p class="saved-note" id="savedNote" role="status" aria-live="polite">تغییرها خودکار در همین مرورگر ذخیره می‌شوند.</p>
+        <div class="warn-note save-warn" id="saveWarn" role="alert" hidden>
+            <span id="saveWarnText"></span><br>
+            <button class="btn btn-soft" id="saveWarnBackupBtn" type="button">دانلود پشتیبان</button>
+        </div>
     </div>
 
     <!-- ستون پیش‌نمایش -->
     <div class="preview-col">
         <div class="preview-frame">
             <div class="preview-bar">
-                <span class="preview-dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span>
                 <span class="preview-url">رزومه شما — پیش‌نمایش زنده</span>
                 <span class="preview-live"><i></i>زنده</span>
             </div>
-            <iframe id="preview" title="پیش‌نمایش رزومه" sandbox="allow-scripts"></iframe>
+            <iframe id="preview" title="پیش‌نمایش رزومه" sandbox="allow-scripts allow-modals allow-downloads"></iframe>
             <div class="preview-foot">
                 <button class="btn btn-primary" id="downloadBtn2" type="button">دانلود فایل نهایی</button>
                 <button class="btn btn-soft" id="vcardBtn" type="button">دانلود کارت تماس</button>
-                <button class="btn btn-soft" id="printBtn2" type="button">چاپ / PDF</button>
+                <button class="btn btn-soft" id="printBtn2" type="button">چاپ (PDF از پنجره چاپ)</button>
             </div>
         </div>
     </div>
@@ -638,12 +686,12 @@ body {
 
 // text و textDark برای متن‌های کوچک‌اند تا کنتراستشان روی پس‌زمینه کافی باشد
 var PALETTES = [
-    { id: 'orange', name: 'نارنجی', accent: '#e67e22', accentDark: '#a75b18', soft: '#fdf0e2', btn: '#b95a0e', text: '#a75b18', textDark: '#eea86a' },
-    { id: 'blue',   name: 'آبی',    accent: '#2471a3', accentDark: '#1a5a84', soft: '#e8f1f8', text: '#2471a3', textDark: '#98bcd3' },
-    { id: 'green',  name: 'سبز',    accent: '#1e8449', accentDark: '#166b3a', soft: '#e7f4ec', text: '#1c7e46', textDark: '#90c2a5' },
-    { id: 'purple', name: 'بنفش',   accent: '#7d3c98', accentDark: '#65307c', soft: '#f2eaf7', text: '#7d3c98', textDark: '#c9afd4' },
-    { id: 'rose',   name: 'رز',     accent: '#c2185b', accentDark: '#9c1449', soft: '#fbe9f1', text: '#c2185b', textDark: '#e7a4bf' },
-    { id: 'earth',  name: 'خاکی',   accent: '#9a6b3f', accentDark: '#7d5630', soft: '#f5ede2', text: '#92653b', textDark: '#cbb39d' }
+    { id: 'orange', name: 'نارنجی', accent: '#e67e22', accentDark: '#a75b18', soft: '#fdf0e2', btn: '#9c4d0b', text: '#a75b18', textDark: '#eea86a' },
+    { id: 'blue',   name: 'آبی',    accent: '#2471a3', accentDark: '#1a5a84', soft: '#e8f1f8', btn: '#1a5a84', text: '#2471a3', textDark: '#98bcd3' },
+    { id: 'green',  name: 'سبز',    accent: '#1e8449', accentDark: '#166b3a', soft: '#e7f4ec', btn: '#166b3a', text: '#1c7e46', textDark: '#90c2a5' },
+    { id: 'purple', name: 'بنفش',   accent: '#7d3c98', accentDark: '#65307c', soft: '#f2eaf7', btn: '#65307c', text: '#7d3c98', textDark: '#c9afd4' },
+    { id: 'rose',   name: 'رز',     accent: '#c2185b', accentDark: '#9c1449', soft: '#fbe9f1', btn: '#9c1449', text: '#c2185b', textDark: '#e7a4bf' },
+    { id: 'earth',  name: 'خاکی',   accent: '#9a6b3f', accentDark: '#7d5630', soft: '#f5ede2', btn: '#7d5630', text: '#85552c', textDark: '#cbb39d' }
 ];
 
 var DEFAULT_STATE = {
@@ -668,15 +716,15 @@ var DEFAULT_STATE = {
           noteFa: 'بازطراحی فروشگاه پوشاک؛ لود ۹ ثانیه به زیر ۲ ثانیه، تبدیل سبد خرید دو برابر.',
           noteEn: 'Rebuilt the clothing store; load time from 9s to under 2s, cart conversion doubled.' },
         { roleFa: 'توسعه‌دهنده فرانت‌اند', roleEn: 'Frontend Developer',
-          companyFa: 'پلتفرم فروشگاهی پیشرو', companyEn: 'Pishro Shop Platform',
+          companyFa: 'فروشگاه اینترنتی مهرگان، خیابان ولیعصر', companyEn: 'Mehrgan Online Store',
           periodFa: '۱۳۹۹ - ۱۴۰۲', periodEn: '2020 – 2023',
           noteFa: 'ساخت پنل مدیریت فروش با نمودارهای زنده؛ گزارش‌گیری تیم فروش از یک روز به چند دقیقه رسید.',
           noteEn: 'Built a sales panel with live charts; reporting went from a day to a few minutes.' }
     ],
     portfolio: [
         { titleFa: 'فروشگاه آنلاین', titleEn: 'Online Store',
-          descFa: 'بازطراحی کامل فروشگاه پوشاک؛ لود صفحه اصلی از ۹ ثانیه به زیر ۲ ثانیه رسید.',
-          descEn: 'Full rebuild of a clothing store; home page load from 9s to under 2s.',
+          descFa: 'بازطراحی کامل فروشگاه پوشاک؛ صفحه اصلی سبک‌تر شد و خرید با گوشی راحت‌تر.',
+          descEn: 'Full rebuild of a clothing store; a lighter home page and easier buying on a phone.',
           tag: 'React', image: '' },
         { titleFa: 'داشبورد مدیریتی', titleEn: 'Admin Dashboard',
           descFa: 'پنل فروش با نمودار زنده و خروجی اکسل؛ گزارش‌گیری از یک روز به چند دقیقه رسید.',
@@ -706,21 +754,39 @@ var REPEAT_CAPS = { fa: 120, en: 120, roleFa: 160, roleEn: 160, companyFa: 160,
     companyEn: 160, periodFa: 60, periodEn: 60, noteFa: 1000, noteEn: 1000,
     titleFa: 160, titleEn: 160, descFa: 1000, descEn: 1000, tag: 60, image: 1100000 };
 // نویسه‌های بیرون از BMP (ایموجی) دو واحدی‌اند؛ برش وسط آن‌ها رشته را خراب می‌کند
+// نویسه‌های کنترل جهت متن (bidi) از متن کاربر حذف می‌شوند تا چیدمان را به‌هم نریزند
+function stripBidi(t) {
+    return String(t).replace(/[\u202A-\u202E\u2066-\u2069]/g, '');
+}
 function stripLoneSurrogates(t) {
     return t.replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '');
 }
 function capText(v, cap) {
-    var t = stripLoneSurrogates(asText(v));
+    var t = stripBidi(stripLoneSurrogates(asText(v)));
     if (t.length <= cap) return t;
     var cut = t.slice(0, cap);
     var last = cut.charCodeAt(cut.length - 1);
     if (last >= 0xD800 && last <= 0xDBFF) cut = cut.slice(0, -1);
     return cut;
 }
-// حرف اول واقعی، نه نیمِ یک ایموجی
+// حرف اول واقعی: یک گرافم کامل (ایموجی خانواده، پرچم، رنگ پوست، حرف با نشانه)
 function firstLetter(raw, fallback) {
-    var a = Array.from(String(raw || '').trim());
-    return a.length ? a[0] : fallback;
+    var text = stripBidi(String(raw || '')).trim();
+    if (!text) return fallback;
+    var parts = null;
+    try {
+        if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+            parts = Array.from(new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text),
+                function (seg) { return seg.segment; });
+        }
+    } catch (e) { parts = null; }
+    if (!parts) parts = Array.from(text);
+    for (var i = 0; i < parts.length; i++) {
+        // نویسه نامرئی/قالب‌بندی به‌تنهایی حرف اول نمی‌شود
+        if (/^[\s\u00AD\u200B-\u200F\uFEFF\u0300-\u036F]+$/.test(parts[i])) continue;
+        return parts[i];
+    }
+    return fallback;
 }
 function safeEncode(s) {
     try { return encodeURIComponent(s); }
@@ -739,27 +805,74 @@ function asText(v) {
     return '';
 }
 function clampPercent(v) {
+    if (v === null || v === undefined || v === '' || typeof v === 'boolean') return 80;
     var n = Number(v);
     if (!isFinite(n)) return 80;
     return Math.max(0, Math.min(100, Math.round(n)));
 }
 
 // ذخیره خراب یا دست‌کاری‌شده نباید ویرایشگر را از کار بیندازد
+function emptyState() {
+    var out = { layout: 'classic', color: 'orange', theme: 'light', lang: 'fa' };
+    STRING_KEYS.forEach(function (k) { out[k] = ''; });
+    Object.keys(REPEAT_SCHEMA).forEach(function (k) { out[k] = []; });
+    return out;
+}
+// سقف مجموع تصویرهای دستگاهی (data URL)؛ هر تصویر جدا سقف دارد،
+// اما مجموعشان هم نباید ذخیره خودکار و فایل نهایی را از پا بیندازد
+var IMAGE_BUDGET = 3500000;
+var lastSanitizeTrimmed = 0;
+var lastSanitizeReport = null;
+function freshSanitizeReport() {
+    return { droppedItems: 0, truncatedFields: 0, invalidPercents: 0, trimmedImages: 0 };
+}
+function imageTotal(st) {
+    var total = 0;
+    if (/^data:image\//i.test(st.photo || '')) total += st.photo.length;
+    (st.portfolio || []).forEach(function (item) {
+        if (/^data:image\//i.test(item.image || '')) total += item.image.length;
+    });
+    return total;
+}
 function sanitizeState(saved) {
-    var out = JSON.parse(JSON.stringify(DEFAULT_STATE));
-    if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return out;
+    lastSanitizeTrimmed = 0;
+    lastSanitizeReport = freshSanitizeReport();
+    // فقط اجرای اول نمونه دارد؛ داده ذخیره‌شده/پشتیبان ناقص با خالی پر می‌شود،
+    // نه با اطلاعات نمونه، تا نمونه بی‌صدا برنگردد
+    if (!saved || typeof saved !== 'object' || Array.isArray(saved)) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+    var out = emptyState();
     STRING_KEYS.forEach(function (k) {
-        if (k in saved) out[k] = capText(saved[k], FIELD_CAPS[k] || 500);
+        if (k in saved) {
+            if (typeof saved[k] === 'string' && saved[k].length > (FIELD_CAPS[k] || 500)) lastSanitizeReport.truncatedFields++;
+            out[k] = capText(saved[k], FIELD_CAPS[k] || 500);
+        }
     });
     Object.keys(REPEAT_SCHEMA).forEach(function (kind) {
         if (!(kind in saved)) return;
         if (!Array.isArray(saved[kind])) { out[kind] = []; return; }
+        if (saved[kind].length > 30) lastSanitizeReport.droppedItems += saved[kind].length - 30;
         out[kind] = saved[kind].slice(0, 30)
-            .filter(function (item) { return item && typeof item === 'object' && !Array.isArray(item); })
+            .filter(function (item) {
+                var okItem = item && typeof item === 'object' && !Array.isArray(item);
+                if (!okItem) lastSanitizeReport.droppedItems++;
+                return okItem;
+            })
             .map(function (item) {
                 var clean = {};
-                REPEAT_SCHEMA[kind].forEach(function (f) { clean[f] = capText(item[f], REPEAT_CAPS[f] || 500); });
-                if (kind === 'skills') clean.percent = clampPercent(item.percent);
+                REPEAT_SCHEMA[kind].forEach(function (f) {
+                    if (typeof item[f] === 'string' && item[f].length > (REPEAT_CAPS[f] || 500)) lastSanitizeReport.truncatedFields++;
+                    clean[f] = capText(item[f], REPEAT_CAPS[f] || 500);
+                });
+                if (kind === 'skills') {
+                    var pv = item.percent;
+                    if (pv === null || pv === undefined || pv === '' || typeof pv === 'boolean' ||
+                        !isFinite(Number(pv)) || Number(pv) < 0 || Number(pv) > 100) {
+                        lastSanitizeReport.invalidPercents++;
+                    }
+                    clean.percent = clampPercent(pv);
+                }
                 return clean;
             });
     });
@@ -767,50 +880,130 @@ function sanitizeState(saved) {
     if (PALETTES.some(function (p) { return p.id === saved.color; })) out.color = saved.color;
     if (saved.theme === 'light' || saved.theme === 'dark') out.theme = saved.theme;
     if (saved.lang === 'fa' || saved.lang === 'en') out.lang = saved.lang;
+    // مجموع تصویرها از سقف رد شود: از آخرین نمونه‌کار شروع به حذف می‌کنیم
+    // تا عکس پروفایل و نمونه‌کارهای اول بمانند؛ حذف بی‌صدا نیست (هشدار نام‌دار)
+    var total = imageTotal(out);
+    for (var pi = out.portfolio.length - 1; pi >= 0 && total > IMAGE_BUDGET; pi--) {
+        if (/^data:image\//i.test(out.portfolio[pi].image || '')) {
+            total -= out.portfolio[pi].image.length;
+            out.portfolio[pi].image = '';
+            lastSanitizeTrimmed++;
+            lastSanitizeReport.trimmedImages++;
+        }
+    }
+    if (total > IMAGE_BUDGET && /^data:image\//i.test(out.photo || '')) {
+        out.photo = '';
+        lastSanitizeTrimmed++;
+        lastSanitizeReport.trimmedImages++;
+    }
     return out;
 }
 
 var state;
-try { state = loadState(); } catch (e) { state = sanitizeState(null); }
+var loadWarning = '';
+try { state = loadState(); } catch (e) { state = emptyState(); loadWarning = 'corrupt'; }
 
 function loadState() {
+    var raw = null;
     try {
-        var raw = localStorage.getItem('rasta-editor');
-        if (raw) return sanitizeState(JSON.parse(raw));
-    } catch (e) { /* ذخیره‌سازی در دسترس نیست یا خراب است */ }
-    return sanitizeState(null);
+        raw = localStorage.getItem('rasta-editor');
+    } catch (e) {
+        // ذخیره‌سازی در دسترس نیست؛ نمونه اولیه می‌ماند اما هشدار داده می‌شود
+        loadWarning = 'unavailable';
+        return sanitizeState(null);
+    }
+    if (!raw) return sanitizeState(null); // اجرای اول: نمونه اولیه
+    var parsed = null;
+    try { parsed = JSON.parse(raw); } catch (e) { parsed = null; }
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        // ذخیره خراب است؛ نمونه بی‌صدا برنمی‌گردد، فرم خالی با هشدار باز می‌شود
+        loadWarning = 'corrupt';
+        return emptyState();
+    }
+    var clean = sanitizeState(parsed);
+    if (lastSanitizeTrimmed) loadWarning = 'trimmed';
+    return clean;
 }
+(function () {
+    if (!loadWarning) return;
+    var warn = document.getElementById('loadWarn');
+    if (!warn) return;
+    warn.hidden = false;
+    warn.textContent = loadWarning === 'corrupt'
+        ? 'ذخیره قبلی این مرورگر خوانا نبود و بازیابی نشد؛ برای اینکه اطلاعات نمونه بی‌صدا جای اطلاعات تو ننشیند، فرم خالی باز شد. اگر فایل پشتیبان داری، از بخش «پشتیبان و بازیابی» آن را برگردان.'
+        : loadWarning === 'trimmed'
+        ? 'بعضی تصویرهای ذخیره‌شده به‌خاطر سقف مجموع حجم تصویرهای دستگاهی (حدود ۳٫۵ مگابایت) حذف شدند تا ذخیره خودکار جا شود؛ بقیه اطلاعاتت سر جایش است. اگر آن تصویرها را لازم داری، دوباره انتخابشان کن و این بار کمتر تصویر دستگاهی بگذار.'
+        : 'این مرورگر اجازه ذخیره‌سازی خودکار نمی‌دهد؛ اطلاعات فرم بعد از بستن صفحه نمی‌ماند. پیش از بستن، از بخش «پشتیبان و بازیابی» روی «دانلود پشتیبان» بزن.';
+})();
 
 var saveTimer = null;
 var saveDirty = false;
-function flushSave() {
+var saveBlocked = false;
+var externalChange = false;
+function flushSave(fromEdit) {
+    if (externalChange) return; // زبانه دیگر برنده است تا کاربر انتخاب کند
     if (!saveDirty) return;
+    // بعد از شکست، تلاش خودکار (بستن/پس‌زمینه) تکرار نمی‌شود تا حلقه نسازد؛
+    // ویرایش تازه کاربر یک تلاش تازه می‌گیرد تا اگر داده سبک شد، ذخیره برگردد
+    if (saveBlocked && !fromEdit) return;
     clearTimeout(saveTimer);
     var note = document.getElementById('savedNote');
+    var warn = document.getElementById('saveWarn');
     try {
         var payload = JSON.stringify(state);
         if (payload.length > 4800000) throw new Error('autosave too large');
         localStorage.setItem('rasta-editor', payload);
         saveDirty = false;
+        saveBlocked = false;
+        if (warn) warn.hidden = true;
         if (note) note.textContent = 'ذخیره شد؛ دفعه بعد که بیایی، همین‌جا ادامه می‌دهی.';
     } catch (e) {
-        // ذخیره قبلی پاک می‌شود تا نسخه قدیمی هنگام باز کردن دوباره،
-        // بی‌صدا جای ویرایش‌های تازه را نگیرد
-        try { localStorage.removeItem('rasta-editor'); } catch (e2) {}
-        if (note) note.textContent = 'ذخیره‌سازی خودکار ممکن نشد؛ مرورگر اجازه نداد یا حافظه‌اش پر است و ذخیره قبلی هم پاک شد تا نسخه قدیمی برنگردد. پیش از بستن صفحه، از بخش «پشتیبان و بازیابی» روی «دانلود پشتیبان» بزن تا اطلاعات فرم در یک فایل JSON نگه داشته شود؛ فایل نهایی را هم دانلود کن.';
+        // ذخیره قبلی دست‌نخورده می‌ماند؛ پاک کردنش یعنی از دست رفتن آخرین
+        // نسخه سالم. هشدار می‌ماند تا کاربر پشتیبان بگیرد یا داده را سبک کند
+        saveBlocked = true;
+        var msg = 'ذخیره‌سازی خودکار ممکن نشد؛ مرورگر اجازه نداد یا حافظه‌اش پر است. ذخیره قبلی سر جایش ماند، اما ویرایش‌های تازه ذخیره نشده‌اند و با بستن صفحه از دست می‌روند. همین حالا پشتیبان بگیر تا اطلاعات فرم در یک فایل JSON نگه داشته شود؛ فایل نهایی را هم دانلود کن. اگر تصویر دستگاهی زیاد گذاشته‌ای، چندتایی را حذف کن تا ذخیره خودکار دوباره جا شود.';
+        var warnText = document.getElementById('saveWarnText');
+        if (warn && warnText) { warnText.textContent = msg; warn.hidden = false; }
+        if (note) note.textContent = 'ذخیره خودکار متوقف شده است؛ هشدار زیر را ببین و پشتیبان بگیر.';
     }
 }
 function saveState() {
     saveDirty = true;
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(flushSave, 400);
+    saveTimer = setTimeout(function () { flushSave(true); }, 400);
 }
 // ویرایش لحظه آخر با بستن یا رفتن به پس‌زمینه از دست نرود
 document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden') flushSave();
 });
-window.addEventListener('beforeunload', flushSave);
-window.addEventListener('pagehide', flushSave);
+window.addEventListener('beforeunload', function () { flushSave(false); });
+window.addEventListener('pagehide', function () { flushSave(false); });
+// دو زبانه: تغییر زبانه دیگر بی‌صدا با ذخیره این زبانه پاک نمی‌شود
+window.addEventListener('storage', function (e) {
+    if (e.key !== 'rasta-editor' || e.newValue === null) return;
+    if (e.newValue === JSON.stringify(state)) return;
+    externalChange = true;
+    clearTimeout(saveTimer);
+    var warn = document.getElementById('externalWarn');
+    if (warn) warn.hidden = false;
+});
+(function () {
+    var reloadBtn = document.getElementById('externalReloadBtn');
+    var keepBtn = document.getElementById('externalKeepBtn');
+    if (reloadBtn) reloadBtn.addEventListener('click', function () {
+        clearTimeout(saveTimer);
+        saveDirty = false;
+        externalChange = false;
+        location.reload();
+    });
+    if (keepBtn) keepBtn.addEventListener('click', function () {
+        externalChange = false;
+        var warn = document.getElementById('externalWarn');
+        if (warn) warn.hidden = true;
+        saveDirty = true;
+        flushSave(true);
+    });
+})();
 
 function esc(s) {
     return String(s == null ? '' : s)
@@ -818,12 +1011,26 @@ function esc(s) {
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
+// فقط قالب‌های دستگاهی پذیرفته‌شده «عکس انتخاب‌شده» حساب می‌شوند؛
+// data URL با قالب دیگر (مثل SVG) در خروجی نمی‌نشیند و باید هشدار بگیرد
+function isUploadedImage(v) {
+    return /^data:image\/(png|jpe?g|gif|webp);base64,/i.test(v || '');
+}
+function validHttpsImageUrl(v) {
+    var u = (v || '').trim();
+    if (!/^https:\/\/[^\s"'<>\\]+$/i.test(u)) return false;
+    var authority = u.slice(8).split(/[/?#]/)[0];
+    return authority.indexOf('@') < 0 && authority.indexOf('.') > 0;
+}
+function isInvalidDataImage(v) {
+    return /^data:/i.test((v || '').trim()) && !isUploadedImage((v || '').trim());
+}
 // عکس دستگاهی هرگز به‌صورت متن data URL در فیلد آدرس دیده نمی‌شود
 function syncPhotoField() {
     var input = document.getElementById('f-photo');
     if (!input) return;
     var removeBtn = document.getElementById('photoRemoveBtn');
-    if (/^data:image\//i.test(state.photo || '')) {
+    if (isUploadedImage(state.photo)) {
         input.value = '';
         input.placeholder = 'تصویر از دستگاه انتخاب شده است';
         input.dataset.hasUpload = '1';
@@ -837,7 +1044,7 @@ function syncPhotoField() {
 }
 document.querySelectorAll('[data-bind]').forEach(function (input) {
     var key = input.getAttribute('data-bind');
-    input.value = /^data:image\//i.test(state[key] || '') ? '' : (state[key] || '');
+    input.value = /^data:/i.test(state[key] || '') ? '' : (state[key] || '');
     input.addEventListener('input', function () {
         // تایپ آدرس، عکس انتخاب‌شده از دستگاه را بی‌صدا نابود نمی‌کند؛
         // جایگزینی فقط با حذف صریح عکس ممکن است
@@ -943,8 +1150,12 @@ function renderRepeat(kind) {
         remove.type = 'button';
         remove.className = 'remove-btn';
         remove.textContent = '×';
-        remove.title = 'حذف این مورد';
-        remove.setAttribute('aria-label', 'حذف این مورد');
+        var kindNames = { skills: 'مهارت', experience: 'سابقه کاری', portfolio: 'نمونه‌کار', services: 'خدمت' };
+        var itemName = (item.fa || item.roleFa || item.titleFa || '').trim();
+        var removeLabel = 'حذف ' + (kindNames[kind] || 'مورد') + ' ' + faDigits(index + 1) +
+            (itemName ? ' (' + itemName + ')' : '');
+        remove.title = removeLabel;
+        remove.setAttribute('aria-label', removeLabel);
         remove.addEventListener('click', function () {
             state[kind].splice(index, 1);
             renderRepeat(kind);
@@ -966,8 +1177,10 @@ function renderRepeat(kind) {
             input.id = inputId;
             if (!f.textarea) input.type = 'text';
             input.maxLength = REPEAT_CAPS[f.key] || 500;
+            input.setAttribute('autocomplete', 'off');
             if (f.ltr) input.dir = 'ltr';
-            input.value = item[f.key] || '';
+            input.value = (kind === 'portfolio' && f.key === 'image' && /^data:/i.test(item[f.key] || ''))
+                ? '' : (item[f.key] || '');
             input.addEventListener('input', function () {
                 // تایپ آدرس، تصویر انتخاب‌شده از دستگاه را بی‌صدا نابود نمی‌کند
                 if (input.dataset.hasUpload) {
@@ -984,7 +1197,7 @@ function renderRepeat(kind) {
             });
             if (kind === 'portfolio' && f.key === 'image') {
                 input.maxLength = 2048;
-                if (/^data:image\//i.test(item.image || '')) {
+                if (isUploadedImage(item.image)) {
                     input.value = '';
                     input.placeholder = 'تصویر از دستگاه انتخاب شده است';
                     input.dataset.hasUpload = '1';
@@ -995,30 +1208,55 @@ function renderRepeat(kind) {
                 var imgWarn = document.createElement('p');
                 imgWarn.className = 'warn-note portfolio-img-warn';
                 imgWarn.setAttribute('data-index', index);
+                imgWarn.setAttribute('role', 'status');
+                imgWarn.setAttribute('aria-live', 'polite');
                 imgWarn.hidden = true;
                 wrap.appendChild(imgWarn);
-                input.addEventListener('change', function () {
-                    if (input.dataset.hasUpload) { input.value = ''; return; }
+                function checkPortfolioUrl() {
+                    if (input.dataset.hasUpload) return;
                     var v = input.value.trim();
-                    if (!v || /^https:\/\/[^\s"'<>]+$/i.test(v)) return;
-                    alert('این آدرس تصویر نمونه‌کار پذیرفته نمی‌شود؛ آدرس باید با https:// شروع شود. تصویر را یا با آدرس امن بگذار یا از دستگاهت انتخاب کن؛ تا آن وقت این تصویر در فایل نهایی نمایش داده نمی‌شود.');
-                });
+                    if (isInvalidDataImage(item.image) && !v) {
+                        imgWarn.hidden = false;
+                        imgWarn.textContent = 'تصویر ذخیره‌شده این نمونه‌کار قالب پذیرفته‌شده‌ای ندارد (مثل SVG) و در فایل نهایی گذاشته نمی‌شود؛ یک تصویر JPG یا PNG یا GIF یا WebP از دستگاه انتخاب کن یا آدرس https بگذار.';
+                        return;
+                    }
+                    if (!v || validHttpsImageUrl(v) || 'https://'.indexOf(v.toLowerCase()) === 0) {
+                        imgWarn.hidden = true; imgWarn.textContent = '';
+                        return;
+                    }
+                    imgWarn.hidden = false;
+                    imgWarn.textContent = 'این آدرس تصویر نمونه‌کار پذیرفته نمی‌شود؛ آدرس باید با https:// شروع شود و نام کاربری و @ پیش از دامنه نداشته باشد. تصویر را یا با آدرس امن بگذار یا از دستگاهت انتخاب کن؛ تا آن وقت این تصویر در فایل نهایی نمایش داده نمی‌شود.';
+                }
+                checkPortfolioUrl();
+                input.addEventListener('input', checkPortfolioUrl);
+                input.addEventListener('change', checkPortfolioUrl);
+                var pickWrap = document.createElement('span');
+                pickWrap.className = 'file-pick';
+                var pickLabel = document.createElement('label');
+                pickLabel.textContent = 'انتخاب تصویر از دستگاه';
+                var pickName = document.createElement('span');
+                pickName.className = 'file-name';
                 var fileIn = document.createElement('input');
                 fileIn.type = 'file';
                 fileIn.className = 'photo-file portfolio-file';
+                fileIn.id = 'f-portfolio-' + index + '-file';
+                pickLabel.setAttribute('for', fileIn.id);
                 fileIn.accept = 'image/png,image/jpeg,image/gif,image/webp';
                 fileIn.setAttribute('aria-label', 'انتخاب تصویر نمونه‌کار از دستگاه');
                 fileIn.addEventListener('change', function () {
                     var file = fileIn.files && fileIn.files[0];
                     if (!file) return;
+                    pickName.textContent = file.name;
                     if (!imageTypeOk(file)) {
                         alert(BAD_IMAGE_MSG);
                         fileIn.value = '';
+                        pickName.textContent = '';
                         return;
                     }
                     if (file.size > 800000) {
                         alert('این تصویر خیلی بزرگ است؛ تصویری کوچک‌تر از ۸۰۰ کیلوبایت انتخاب کن تا فایل نهایی سنگین نشود.');
                         fileIn.value = '';
+                        pickName.textContent = '';
                         return;
                     }
                     var reader = new FileReader();
@@ -1029,13 +1267,25 @@ function renderRepeat(kind) {
                             fileIn.value = '';
                             return;
                         }
-                        probeImage(dataUrl, function (okImg) {
+                        probeImage(dataUrl, function (okImg, reason) {
                             if (!okImg) {
-                                alert('این فایل به‌عنوان عکس خوانده نشد؛ شاید خراب است. یک تصویر سالم دیگر انتخاب کن.');
+                                alert(reason === 'too-large' ? TOO_LARGE_IMG_MSG
+                                    : 'این فایل به‌عنوان عکس خوانده نشد؛ شاید خراب است. یک تصویر سالم دیگر انتخاب کن.');
                                 fileIn.value = '';
+                                pickName.textContent = '';
                                 return;
                             }
-                            shrinkImage(dataUrl, 1000, 400000, function (small) {
+                            shrinkImage(dataUrl, 1000, 400000, function (small, flatNote) {
+                                if (!small) { alert(flatNote); fileIn.value = ''; pickName.textContent = ''; return; }
+                                var others = imageTotal(state) -
+                                    (/^data:image\//i.test(item.image || '') ? item.image.length : 0);
+                                if (others + small.length > IMAGE_BUDGET) {
+                                    alert('مجموع تصویرهای دستگاهی از سقف حدود ۳٫۵ مگابایت رد می‌شود؛ برای گذاشتن این تصویر، اول یکی از تصویرهای دستگاهی قبلی را حذف کن.');
+                                    fileIn.value = '';
+                                    pickName.textContent = '';
+                                    return;
+                                }
+                                if (flatNote) alert(flatNote);
                                 item.image = small;
                                 renderRepeat('portfolio');
                                 schedulePreview();
@@ -1043,11 +1293,14 @@ function renderRepeat(kind) {
                             });
                         });
                     };
-                    reader.onerror = function () { alert('خواندن این تصویر ممکن نشد؛ یک تصویر دیگر امتحان کن.'); };
+                    reader.onerror = function () { alert('خواندن این تصویر ممکن نشد؛ یک تصویر دیگر امتحان کن.'); fileIn.value = ''; pickName.textContent = ''; };
                     reader.readAsDataURL(file);
                 });
-                wrap.appendChild(fileIn);
-                if (/^data:image\//i.test(item.image || '')) {
+                pickWrap.appendChild(pickLabel);
+                pickWrap.appendChild(fileIn);
+                pickWrap.appendChild(pickName);
+                wrap.appendChild(pickWrap);
+                if (isUploadedImage(item.image)) {
                     var rmImg = document.createElement('button');
                     rmImg.type = 'button';
                     rmImg.className = 'remove-img-btn';
@@ -1122,7 +1375,9 @@ document.querySelectorAll('[data-add]').forEach(function (btn) {
 
 document.querySelectorAll('[data-card] .card-head').forEach(function (head) {
     head.addEventListener('click', function () {
-        var closed = head.parentElement.classList.toggle('closed');
+        var card = head.closest('[data-card]');
+        if (!card) return;
+        var closed = card.classList.toggle('closed');
         head.setAttribute('aria-expanded', closed ? 'false' : 'true');
     });
 });
@@ -1132,7 +1387,8 @@ function syncAppearance() {
     document.querySelectorAll('#layoutPicker .layout-opt').forEach(function (opt) {
         var on = opt.getAttribute('data-layout') === state.layout;
         opt.classList.toggle('selected', on);
-        opt.setAttribute('aria-pressed', on ? 'true' : 'false');
+        opt.setAttribute('aria-checked', on ? 'true' : 'false');
+        opt.tabIndex = on ? 0 : -1;
     });
     document.querySelectorAll('#colorSwatches .swatch').forEach(function (sw) {
         var on = sw.getAttribute('data-color') === state.color;
@@ -1170,7 +1426,8 @@ PALETTES.forEach(function (p) {
     swatchBox.appendChild(sw);
 });
 
-document.querySelectorAll('#layoutPicker .layout-opt').forEach(function (opt) {
+var layoutOpts = Array.prototype.slice.call(document.querySelectorAll('#layoutPicker .layout-opt'));
+layoutOpts.forEach(function (opt, optIndex) {
     function choose() {
         state.layout = opt.getAttribute('data-layout');
         syncAppearance();
@@ -1178,7 +1435,22 @@ document.querySelectorAll('#layoutPicker .layout-opt').forEach(function (opt) {
         saveState();
     }
     opt.addEventListener('click', choose);
-    opt.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(); } });
+    opt.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(); return; }
+        // الگوی radiogroup: جهت‌نما انتخاب را جابه‌جا می‌کند (راست‌چین: چپ یعنی بعدی)
+        var next = null;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') next = (optIndex + 1) % layoutOpts.length;
+        else if (e.key === 'ArrowUp' || e.key === 'ArrowRight') next = (optIndex + layoutOpts.length - 1) % layoutOpts.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = layoutOpts.length - 1;
+        if (next === null) return;
+        e.preventDefault();
+        state.layout = layoutOpts[next].getAttribute('data-layout');
+        syncAppearance();
+        schedulePreview();
+        saveState();
+        layoutOpts[next].focus();
+    });
 });
 document.querySelectorAll('#themeSeg button').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -1205,10 +1477,20 @@ var BAD_IMAGE_MSG = 'این قالب تصویر پشتیبانی نمی‌شود
 // عکس خراب یا جعلی نباید بی‌صدا رد شود؛ پیش از پذیرفتن، واقعاً بازش می‌کنیم
 function probeImage(src, done) {
     var img = new Image();
-    img.onload = function () { done(true); };
-    img.onerror = function () { done(false); };
+    var finished = false;
+    function finish(ok, reason) { if (!finished) { finished = true; done(ok, reason); } }
+    var timer = setTimeout(function () { finish(false); }, 8000);
+    img.onload = function () {
+        clearTimeout(timer);
+        // سقف ابعاد: تصویر غول‌پیکر (بمب رمزگشایی) پذیرفته نمی‌شود
+        var px = (img.naturalWidth || 0) * (img.naturalHeight || 0);
+        if (px > 25000000) { finish(false, 'too-large'); return; }
+        finish(true);
+    };
+    img.onerror = function () { clearTimeout(timer); finish(false); };
     img.src = src;
 }
+var TOO_LARGE_IMG_MSG = 'ابعاد این تصویر خیلی بزرگ است (بیش از ۲۵ مگاپیکسل)؛ یک نسخه کوچک‌تر از آن انتخاب کن.';
 
 // تصویر دستگاهی پیش از نشستن در فرم کوچک می‌شود تا سقف‌های اعلام‌شده
 // (عکس ۱٫۵ مگابایت، نمونه‌کار ۸۰۰ کیلوبایت) واقعاً در ذخیره خودکار جا شوند
@@ -1217,7 +1499,11 @@ function shrinkImage(dataUrl, maxDim, maxChars, done) {
     img.onload = function () {
         try {
             var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
-            if (!w || !h) { done(dataUrl); return; }
+            if (!w || !h) {
+                done(dataUrl.length <= maxChars ? dataUrl : '',
+                     dataUrl.length <= maxChars ? '' : 'این تصویر برای جا گرفتن در فایل نهایی بیش از حد بزرگ است؛ یک تصویر سبک‌تر انتخاب کن.');
+                return;
+            }
             var scale = Math.min(1, maxDim / Math.max(w, h));
             var quality = 0.85, out = '';
             for (var attempt = 0; attempt < 8; attempt++) {
@@ -1234,16 +1520,32 @@ function shrinkImage(dataUrl, maxDim, maxChars, done) {
                 else scale *= 0.8;
             }
             // فایل کوچکِ آماده (مثلاً PNG سبک یا GIF) دست‌نخورده می‌ماند
-            if (dataUrl.length <= maxChars && dataUrl.length <= out.length) done(dataUrl);
-            else done(out);
-        } catch (e) { done(dataUrl); }
+            if (dataUrl.length <= maxChars && dataUrl.length <= out.length) { done(dataUrl, ''); return; }
+            if (!out || out.length > maxChars) {
+                // خروجی بزرگ‌تر از سقف بی‌صدا برگردانده نمی‌شود
+                done('', 'این تصویر حتی بعد از کوچک‌سازی برای جا گرفتن در فایل نهایی بیش از حد بزرگ ماند؛ یک تصویر سبک‌تر یا کوچک‌تر انتخاب کن.');
+                return;
+            }
+            var flat = '';
+            if (/^data:image\/(png|gif);/i.test(dataUrl)) {
+                flat = 'تصویر برای سبک ماندن فایل به JPEG تبدیل شد؛ شفافیت PNG و حرکت GIF در فایل نهایی نمی‌ماند.';
+            }
+            done(out, flat);
+        } catch (e) {
+            done(dataUrl.length <= maxChars ? dataUrl : '',
+                 dataUrl.length <= maxChars ? '' : 'این تصویر برای جا گرفتن در فایل نهایی بیش از حد بزرگ است؛ یک تصویر سبک‌تر انتخاب کن.');
+        }
     };
-    img.onerror = function () { done(dataUrl); };
+    img.onerror = function () {
+        done(dataUrl.length <= maxChars ? dataUrl : '',
+             dataUrl.length <= maxChars ? '' : 'این تصویر برای جا گرفتن در فایل نهایی بیش از حد بزرگ است؛ یک تصویر سبک‌تر انتخاب کن.');
+    };
     img.src = dataUrl;
 }
 
 // تصویر اینترنتی خراب نباید بی‌صدا ناپدید شود؛ در ویرایشگر هشدار می‌گیرد
 var remoteImageHealth = {};
+var remoteImageHealthAt = {};
 function refreshImageWarnings() {
     var warn = document.getElementById('photoWarn');
     var photoUrl = (state.photo || '').trim();
@@ -1273,10 +1575,16 @@ function checkRemoteImages() {
         if (/^https:\/\//i.test((item.image || '').trim())) urls.push(item.image.trim());
     });
     urls.forEach(function (url) {
+        // شکست همیشگی کش نمی‌شود؛ بعد از ۳۰ ثانیه دوباره آزموده می‌شود
+        if (remoteImageHealth[url] === 'bad' &&
+            Date.now() - (remoteImageHealthAt[url] || 0) > 30000) {
+            delete remoteImageHealth[url];
+        }
         if (remoteImageHealth[url]) return;
         remoteImageHealth[url] = 'pending';
         probeImage(url, function (okImg) {
             remoteImageHealth[url] = okImg ? 'ok' : 'bad';
+            remoteImageHealthAt[url] = Date.now();
             refreshImageWarnings();
         });
     });
@@ -1288,16 +1596,29 @@ function checkRemoteImages() {
     var urlInput = document.getElementById('f-photo');
     var warn = document.getElementById('photoWarn');
     if (!urlInput) return;
-    urlInput.addEventListener('change', function () {
-        if (urlInput.dataset.hasUpload) { urlInput.value = ''; return; }
+    function checkPhotoUrl() {
+        if (urlInput.dataset.hasUpload) return;
         var v = urlInput.value.trim();
-        if (!v || /^https:\/\/[^\s"'<>]+$/i.test(v)) {
+        if (isInvalidDataImage(state.photo) && !v) {
+            if (warn) {
+                warn.hidden = false;
+                warn.textContent = 'عکس ذخیره‌شده قالب پذیرفته‌شده‌ای ندارد (مثل SVG) و در فایل نهایی گذاشته نمی‌شود؛ حرف اول نامت به‌جای آن دیده می‌شود. یک عکس JPG یا PNG یا GIF یا WebP از دستگاه انتخاب کن یا آدرس https بگذار.';
+            }
+            return;
+        }
+        if (!v || validHttpsImageUrl(v) || 'https://'.indexOf(v.toLowerCase()) === 0) {
             if (warn) { warn.hidden = true; warn.textContent = ''; }
             return;
         }
-        var msg = 'این آدرس عکس پذیرفته نمی‌شود؛ آدرس باید با https:// شروع شود. عکس را یا با آدرس امن بگذار یا از دستگاهت انتخاب کن؛ تا آن وقت حرف اول نامت به‌جای عکس نمایش داده می‌شود.';
+        var msg = 'این آدرس عکس پذیرفته نمی‌شود؛ آدرس باید با https:// شروع شود و نام کاربری و @ پیش از دامنه نداشته باشد. عکس را یا با آدرس امن بگذار یا از دستگاهت انتخاب کن؛ تا آن وقت حرف اول نامت به‌جای عکس نمایش داده می‌شود.';
         if (warn) { warn.hidden = false; warn.textContent = msg; }
-        alert(msg);
+    }
+    window.__rastaCheckPhotoUrl = checkPhotoUrl;
+    checkPhotoUrl();
+    urlInput.addEventListener('input', checkPhotoUrl);
+    urlInput.addEventListener('change', function () {
+        if (urlInput.dataset.hasUpload) { urlInput.value = ''; return; }
+        checkPhotoUrl();
     });
 })();
 
@@ -1308,14 +1629,18 @@ function checkRemoteImages() {
     fileInput.addEventListener('change', function () {
         var file = fileInput.files && fileInput.files[0];
         if (!file) return;
+        var nameEl = document.getElementById('photoFileName');
+        if (nameEl) nameEl.textContent = file.name;
         if (!imageTypeOk(file)) {
             alert(BAD_IMAGE_MSG);
             fileInput.value = '';
+            if (nameEl) nameEl.textContent = '';
             return;
         }
         if (file.size > 1500000) {
             alert('این عکس خیلی بزرگ است؛ عکسی کوچک‌تر از یک‌ونیم مگابایت انتخاب کن تا فایل نهایی سنگین نشود.');
             fileInput.value = '';
+            if (nameEl) nameEl.textContent = '';
             return;
         }
         var reader = new FileReader();
@@ -1324,15 +1649,28 @@ function checkRemoteImages() {
             if (!/^data:image\/(png|jpe?g|gif|webp);base64,/i.test(dataUrl)) {
                 alert(BAD_IMAGE_MSG);
                 fileInput.value = '';
+                if (nameEl) nameEl.textContent = '';
                 return;
             }
-            probeImage(dataUrl, function (okImg) {
+            probeImage(dataUrl, function (okImg, reason) {
                 if (!okImg) {
-                    alert('این فایل به‌عنوان عکس خوانده نشد؛ شاید خراب است. یک عکس سالم دیگر انتخاب کن.');
+                    alert(reason === 'too-large' ? TOO_LARGE_IMG_MSG
+                        : 'این فایل به‌عنوان عکس خوانده نشد؛ شاید خراب است. یک عکس سالم دیگر انتخاب کن.');
                     fileInput.value = '';
+                    if (nameEl) nameEl.textContent = '';
                     return;
                 }
-                shrinkImage(dataUrl, 800, 550000, function (small) {
+                shrinkImage(dataUrl, 800, 550000, function (small, flatNote) {
+                    if (!small) { alert(flatNote); fileInput.value = ''; if (nameEl) nameEl.textContent = ''; return; }
+                    var others = imageTotal(state) -
+                        (/^data:image\//i.test(state.photo || '') ? state.photo.length : 0);
+                    if (others + small.length > IMAGE_BUDGET) {
+                        alert('مجموع تصویرهای دستگاهی از سقف حدود ۳٫۵ مگابایت رد می‌شود؛ برای گذاشتن این عکس، اول یکی از تصویرهای دستگاهی قبلی را حذف کن.');
+                        fileInput.value = '';
+                        if (nameEl) nameEl.textContent = '';
+                        return;
+                    }
+                    if (flatNote) alert(flatNote);
                     state.photo = small;
                     syncPhotoField();
                     var warn = document.getElementById('photoWarn');
@@ -1342,25 +1680,101 @@ function checkRemoteImages() {
                 });
             });
         };
-        reader.onerror = function () { alert('خواندن این عکس ممکن نشد؛ یک عکس دیگر امتحان کن.'); };
+        reader.onerror = function () { alert('خواندن این عکس ممکن نشد؛ یک عکس دیگر امتحان کن.'); fileInput.value = ''; if (nameEl) nameEl.textContent = ''; };
         reader.readAsDataURL(file);
     });
 })();
 
-// نشانی کامل شبکه اجتماعی که چسبانده شود، به نام کاربری تبدیل می‌شود تا لینک خراب نشود
-function normalizeSocial(raw) {
-    var user = String(raw || '').trim();
-    user = user.replace(/^https?:\/\//i, '').replace(/^www\./i, '');
-    user = user.replace(/^(github\.com|linkedin\.com|instagram\.com|t\.me|telegram\.me)\//i, '');
-    user = user.replace(/^(in|company|school)\//i, '');
-    user = user.split(/[/?#\s]/)[0].replace(/^@/, '').replace(/[^A-Za-z0-9._-]/g, '');
-    return user.replace(/^\.+|\.+$/g, '');
+// نام کاربری شبکه اجتماعی: نشانی کامل فقط از همان شبکه پذیرفته می‌شود؛
+// نشانی شبکه دیگر، مسیر نوشته/ریل/دعوت و نام کاربری نامعتبر رد می‌شوند،
+// نه اینکه بی‌صدا به نام کاربری دیگری تبدیل شوند
+var SOCIAL_HOSTS = {
+    github: ['github.com'],
+    linkedin: ['linkedin.com'],
+    instagram: ['instagram.com'],
+    telegram: ['t.me', 'telegram.me']
+};
+var SOCIAL_KNOWN_HOSTS = ['github.com', 'linkedin.com', 'instagram.com', 't.me', 'telegram.me', 'telegram.org'];
+function validSocialUser(kind, user) {
+    if (!user) return false;
+    if (kind === 'github') {
+        return user.length <= 39 && /^[A-Za-z0-9](?:-?[A-Za-z0-9])*$/.test(user);
+    }
+    if (kind === 'linkedin') {
+        return user.length >= 3 && user.length <= 100 &&
+            /^[A-Za-z0-9](?:-?[A-Za-z0-9])*$/.test(user);
+    }
+    if (kind === 'instagram') {
+        return user.length <= 30 && /^[A-Za-z0-9](?:[._]?[A-Za-z0-9])*$/.test(user) &&
+            ['p', 'reel', 'reels', 'stories', 'explore', 'accounts', 'tv'].indexOf(user.toLowerCase()) < 0;
+    }
+    if (kind === 'telegram') {
+        return user.length >= 5 && user.length <= 32 && /^[A-Za-z][A-Za-z0-9_]*$/.test(user) &&
+            ['joinchat', 'addstickers', 'share', 'proxy', 's'].indexOf(user.toLowerCase()) < 0;
+    }
+    return /^[A-Za-z0-9](?:[._-]?[A-Za-z0-9])*$/.test(user);
+}
+function normalizeSocial(raw, kind) {
+    var user = stripBidi(String(raw || '')).trim();
+    if (!user) return '';
+    if (/[\\\s"'<>]/.test(user)) return '';
+    var hostMatch = user.match(/^(?:https?:\/\/)?(?:www\.)?([A-Za-z0-9.-]+\.[A-Za-z]{2,})(\/.*)?$/i);
+    var looksLikeHost = hostMatch && (user.indexOf('/') >= 0 || /^(?:https?:\/\/)/i.test(user) ||
+        SOCIAL_KNOWN_HOSTS.indexOf(hostMatch[1].toLowerCase()) >= 0);
+    if (looksLikeHost) {
+        var host = hostMatch[1].toLowerCase();
+        var allowed = kind ? (SOCIAL_HOSTS[kind] || []) : SOCIAL_KNOWN_HOSTS;
+        if (allowed.indexOf(host) < 0) return ''; // نشانی شبکه دیگر یا میزبان ناشناخته
+        var path = (hostMatch[2] || '').replace(/^\//, '').replace(/\/$/, '');
+        var segments = path ? path.split('/') : [];
+        if (kind === 'linkedin') {
+            if (segments.length !== 2 || segments[0].toLowerCase() !== 'in') return '';
+            user = segments[1];
+        } else {
+            if (segments.length !== 1) return ''; // مسیر نوشته/ریل/دعوت/مخزن نام کاربری نیست
+            user = segments[0];
+        }
+        user = user.split(/[?#]/)[0];
+        return validSocialUser(kind, user) ? user : '';
+    }
+    if (/[\/?#:]/.test(user)) return '';
+    user = user.replace(/^@/, '');
+    if (user.indexOf('@') >= 0) return '';
+    return validSocialUser(kind, user) ? user : '';
 }
 ['github', 'linkedin', 'instagram', 'telegram'].forEach(function (key) {
     var input = document.querySelector('[data-bind="' + key + '"]');
     if (!input) return;
+    var socialWarn = document.createElement('p');
+    socialWarn.className = 'warn-note';
+    socialWarn.setAttribute('role', 'status');
+    socialWarn.setAttribute('aria-live', 'polite');
+    socialWarn.hidden = true;
+    input.parentNode.appendChild(socialWarn);
+    function checkSocial() {
+        var cleanNow = normalizeSocial(input.value, key);
+        if (input.value.trim() && !cleanNow) {
+            socialWarn.hidden = false;
+            socialWarn.textContent = 'این نام کاربری برای همین شبکه پذیرفته نمی‌شود؛ فقط نام کاربری همان شبکه را بنویس یا نشانی کامل پروفایل همان شبکه را بچسبان (نشانی شبکه دیگر و مسیر نوشته و ریل قبول نیست). تا وقتی اصلاحش نکنی، این مورد در فایل نهایی و کارت تماس گذاشته نمی‌شود.';
+        } else {
+            socialWarn.hidden = true;
+            socialWarn.textContent = '';
+        }
+        return cleanNow;
+    }
+    input.addEventListener('input', checkSocial);
+    checkSocial();
     input.addEventListener('change', function () {
-        var clean = normalizeSocial(input.value);
+        var clean = normalizeSocial(input.value, key);
+        if (input.value.trim() && !clean) {
+            // متن کاربر پاک نمی‌شود تا خودش اصلاحش کند؛ فقط هشدار می‌گیرد
+            // و در خروجی گذاشته نمی‌شود
+            socialWarn.hidden = false;
+            socialWarn.textContent = 'این نام کاربری برای همین شبکه پذیرفته نمی‌شود؛ فقط نام کاربری همان شبکه را بنویس یا نشانی کامل پروفایل همان شبکه را بچسبان (نشانی شبکه دیگر و مسیر نوشته و ریل قبول نیست). تا وقتی اصلاحش نکنی، این مورد در فایل نهایی و کارت تماس گذاشته نمی‌شود.';
+            return;
+        }
+        socialWarn.hidden = true;
+        socialWarn.textContent = '';
         if (clean !== input.value) {
             input.value = clean;
             state[key] = clean;
@@ -1429,12 +1843,17 @@ function anyText(item, keys) {
 }
 // نام فایل امن: بدون مسیر و نویسه غیرمجاز، همیشه با پسوند
 function safeFileBase(raw, fallback) {
-    var name = capText(String(raw || '')
-        .replace(/[\\/:*?"<>|\u0000-\u001f]/g, ' ')
+    // نام فایل کارت تماس لاتین می‌ماند تا روی همه سیستم‌ها سالم باز شود؛
+    // نام کاملاً غیرلاتین به نام جایگزین می‌رسد و نام‌های رزروشده ویندوز هم رد می‌شوند
+    var ascii = String(raw || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    var name = capText(ascii
+        .replace(/[^A-Za-z0-9._-]+/g, ' ')
         .replace(/\s+/g, '-')
         .replace(/^[.-]+|[.-]+$/g, ''), 60)
         .replace(/[.-]+$/g, '');
-    return name || fallback;
+    if (!/[A-Za-z0-9]/.test(name)) return fallback;
+    if (/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|$)/i.test(name)) name += '-contact';
+    return name;
 }
 // جی‌سان داخل اسکریپت: هیچ متنی نباید از اسکریپت بیرون بزند
 function jsonForScript(value) {
@@ -1445,8 +1864,10 @@ function jsonForScript(value) {
 function ui(key) { return t(UI_STRINGS[key][0], UI_STRINGS[key][1]); }
 
 function vEsc(s) {
-    return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;')
-        .replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+    return String(s)
+        .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '')
+        .replace(/\\/g, '\\\\').replace(/;/g, '\\;')
+        .replace(/,/g, '\\,').replace(/\r\n|\r|\n/g, '\\n');
 }
 // خط‌های بلند کارت تماس طبق استاندارد تا می‌خورند (سقف ۷۵ بایت)
 function foldLine(line) {
@@ -1463,44 +1884,47 @@ function foldLine(line) {
 }
 function buildVCard(short) {
     var lines = ['BEGIN:VCARD', 'VERSION:3.0'];
-    var fn = (state.nameEn || state.nameFa || '').trim();
-    if (fn) {
-        lines.push('FN:' + vEsc(fn));
-        if (!short) {
-            var parts = fn.split(/\s+/);
-            var family = parts.length > 1 ? parts[parts.length - 1] : '';
-            var given = parts.length > 1 ? parts.slice(0, -1).join(' ') : fn;
-            lines.push('N:' + vEsc(family) + ';' + vEsc(given) + ';;;');
-        }
-    }
+    var fn = stripBidi((state.nameEn || state.nameFa || '')).trim() || 'Resume';
+    lines.push('FN;CHARSET=UTF-8:' + vEsc(fn));
+    var parts = fn.split(/\s+/);
+    var family = parts.length > 1 ? parts[parts.length - 1] : '';
+    var given = parts.length > 1 ? parts.slice(0, -1).join(' ') : fn;
+    lines.push('N;CHARSET=UTF-8:' + vEsc(family) + ';' + vEsc(given) + ';;;');
     if (!short) {
         var title = (state.titleEn || state.titleFa || '').trim();
-        if (title) lines.push('TITLE:' + vEsc(title));
+        if (title) lines.push('TITLE;CHARSET=UTF-8:' + vEsc(title));
         var org = '';
         state.experience.forEach(function (e) {
             if (!org) org = (e.companyEn || e.companyFa || '').trim();
         });
-        if (org) lines.push('ORG:' + vEsc(org));
+        if (org) lines.push('ORG;CHARSET=UTF-8:' + vEsc(org));
     }
-    if (state.phone.trim()) lines.push('TEL;TYPE=CELL:' + vEsc(state.phone.replace(/[\s-]/g, '')));
-    if (state.email.trim()) lines.push('EMAIL:' + vEsc(state.email.trim()));
+    if (validPhone(state.phone)) lines.push('TEL;TYPE=CELL:' + vEsc(normalizePhoneIntl(state.phone)));
+    if (validEmail(state.email)) lines.push('EMAIL:' + vEsc(state.email.trim()));
     var site = safeWebsite(state.website);
     if (site) lines.push('URL:' + vEsc(site));
     if (!short) {
+        socialUrls().forEach(function (item) {
+            lines.push('X-SOCIALPROFILE;TYPE=' + item.type + ':' + vEsc(item.url));
+        });
         var city = (state.cityEn || state.cityFa || '').trim();
-        if (city) lines.push('ADR:;;' + vEsc(city) + ';;;;');
+        if (city) lines.push('ADR;CHARSET=UTF-8:;;;' + vEsc(city) + ';;;');
     }
     lines.push('END:VCARD');
     return lines.map(foldLine).join('\r\n') + '\r\n';
 }
 function hasContactData() {
-    return !!(state.email.trim() || state.phone.trim() || safeWebsite(state.website) ||
+    return !!(validEmail(state.email) || validPhone(state.phone) || safeWebsite(state.website) ||
+        socialUrls().length ||
         (state.cityFa || state.cityEn || '').trim() ||
         (state.titleFa || state.titleEn || '').trim());
 }
 // کد QR هرگز بی‌صدا کم نمی‌شود؛ حالت آن برای زیرنویس و هشدار ویرایشگر معلوم است
 function qrInfo() {
     if (!hasContactData()) return { svg: '', mode: 'none' };
+    if (typeof RastaQR === 'undefined' || !RastaQR || typeof RastaQR.toSvg !== 'function') {
+        return { svg: '', mode: 'missing' };
+    }
     var svg = RastaQR.toSvg(buildVCard(), '#1c2733', '#ffffff');
     if (svg) return { svg: svg, mode: 'full' };
     svg = RastaQR.toSvg(buildVCard(true), '#1c2733', '#ffffff');
@@ -1509,12 +1933,12 @@ function qrInfo() {
         svg = RastaQR.toSvg(safeWebsite(state.website), '#1c2733', '#ffffff');
         if (svg) return { svg: svg, mode: 'site' };
     }
-    if (state.email.trim()) {
+    if (validEmail(state.email)) {
         svg = RastaQR.toSvg('mailto:' + state.email.trim(), '#1c2733', '#ffffff');
         if (svg) return { svg: svg, mode: 'mail' };
     }
-    if (state.phone.trim()) {
-        svg = RastaQR.toSvg('tel:' + state.phone.replace(/[\s-]/g, ''), '#1c2733', '#ffffff');
+    if (validPhone(state.phone)) {
+        svg = RastaQR.toSvg('tel:' + normalizePhoneIntl(state.phone), '#1c2733', '#ffffff');
         if (svg) return { svg: svg, mode: 'tel' };
     }
     return { svg: '', mode: 'none' };
@@ -1527,55 +1951,121 @@ function qrCaption(mode) {
     return ui('scan');
 }
 
-// وب‌سایت فقط http/https؛ طرح‌های دیگر (اسکریپتی و مانند آن) هرگز به کارت تماس و QR نمی‌رسند
-function safeWebsite(raw) {
-    var u = String(raw || '').trim();
-    if (!u) return '';
-    if (/^https?:\/\/[^\s"'<>]+$/i.test(u)) return u;
-    if (/^[a-z][a-z0-9+.-]*:/i.test(u)) return '';
-    if (/^[^\s"'<>]+\.[^\s"'<>]+$/.test(u)) return 'https://' + u;
-    return '';
+// رقم‌های فارسی و عربی به رقم لاتین تبدیل می‌شوند تا تلفن، کارت تماس و QR درست کار کنند
+function normalizeDigits(raw) {
+    return String(raw || '')
+        .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+        .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); });
 }
-function validEmail(raw) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(raw || '').trim());
+// شماره تماس: بخش داخلی/افزونه بریده می‌شود و فقط رقم لاتین و + آغازین می‌ماند
+function normalizePhone(raw) {
+    var t = normalizeDigits(stripBidi(String(raw || ''))).trim();
+    t = t.split(/#|;|,|\bext\.?\b|داخلی/i)[0].trim();
+    var plus = t.charAt(0) === '+';
+    var digits = t.replace(/[^0-9]/g, '');
+    // +0098 شکل خراب پیش‌شماره بین‌المللی است؛ به +98 برگردانده می‌شود
+    if (plus && digits.indexOf('00') === 0) digits = digits.slice(2);
+    return digits ? (plus ? '+' : '') + digits : '';
 }
 function validPhone(raw) {
-    var t = String(raw || '').trim();
-    if (!t || /[A-Za-z\u0600-\u06FF]/.test(t)) return false;
-    var digits = t.replace(/[^0-9]/g, '');
+    var t = normalizeDigits(stripBidi(String(raw || ''))).trim()
+        .split(/#|;|,|\bext\.?\b|داخلی/i)[0].trim();
+    // فقط رقم، فاصله و جداکننده‌های معمول؛ ++ و * و حرف پذیرفته نمی‌شوند
+    if (!t || !/^\+?[0-9][0-9\s().-]*$/.test(t)) return false;
+    if ((t.match(/\+/g) || []).length > 1) return false;
+    var digits = normalizePhone(raw).replace(/[^0-9]/g, '');
     return digits.length >= 7 && digits.length <= 15;
+}
+function validEmail(raw) {
+    var t = stripBidi(String(raw || '')).trim();
+    if (!t || t.length > 254 || /[?\s"'<>]/.test(t)) return false;
+    var m = t.match(/^([A-Za-z0-9._%+-]+)@([A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+)$/);
+    if (!m) return false;
+    var local = m[1];
+    if (local.length > 64 || local.indexOf('..') >= 0 ||
+        local.charAt(0) === '.' || local.charAt(local.length - 1) === '.') return false;
+    var tld = m[2].split('.').pop();
+    return /^[A-Za-z]{2,}$/.test(tld);
+}
+// شماره ایرانی به قالب بین‌المللی +98… می‌رود تا کارت تماس همه‌جا درست ذخیره شود
+function normalizePhoneIntl(raw) {
+    var t = normalizePhone(raw);
+    if (!t) return '';
+    var digits = t.replace(/[^0-9]/g, '');
+    if (t.charAt(0) === '+') return '+' + digits;
+    if (digits.indexOf('00') === 0 && digits.length > 9) return '+' + digits.slice(2);
+    if (digits.indexOf('98') === 0 && digits.length === 12) return '+' + digits;
+    if (digits.charAt(0) === '0' && digits.length === 11) return '+98' + digits.slice(1);
+    return t;
+}
+
+// وب‌سایت فقط http/https با میزبان واقعی؛ کاربرِ داخل نشانی (@)، بک‌اسلش و
+// نشانی بدون طرحِ // رد می‌شوند و درگاه (پورت) معتبر پذیرفته می‌شود
+function safeWebsite(raw) {
+    var u = stripBidi(String(raw || '')).trim();
+    if (!u || /[\s"'<>\\\u0000-\u001f]/.test(u)) return '';
+    if (u.indexOf('//') === 0) return '';
+    var scheme = 'https';
+    var rest = u;
+    var schemeMatch = u.match(/^(https?):\/\/(.+)$/i);
+    if (schemeMatch) { scheme = schemeMatch[1].toLowerCase(); rest = schemeMatch[2]; }
+    else if (/^[a-z][a-z0-9+.-]*:/i.test(u) && !/^[a-z0-9.-]+:\d+(\/|$)/i.test(u)) return '';
+    var slash = rest.search(/[/?#]/);
+    var authority = slash >= 0 ? rest.slice(0, slash) : rest;
+    var tail = slash >= 0 ? rest.slice(slash) : '';
+    if (!authority || authority.indexOf('@') >= 0) return '';
+    var host = authority, port = '';
+    var colon = authority.lastIndexOf(':');
+    if (colon >= 0) {
+        host = authority.slice(0, colon);
+        port = authority.slice(colon + 1);
+        if (!/^\d{1,5}$/.test(port) || Number(port) < 1 || Number(port) > 65535) return '';
+    }
+    host = host.toLowerCase();
+    var labels = host.split('.');
+    if (labels.length < 2) return '';
+    for (var i = 0; i < labels.length; i++) {
+        if (!/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/.test(labels[i])) return '';
+    }
+    if (!/^[a-z]{2,}$/.test(labels[labels.length - 1])) return '';
+    return scheme + '://' + host + (port ? ':' + port : '') + tail;
 }
 
 // فقط نشانی https یا عکس جاسازی‌شده؛ هر چیز دیگر یعنی بدون عکس
 function safeImageUrl(raw) {
     var u = (raw || '').trim();
-    if (/^https:\/\/[^\s"'<>]+$/i.test(u)) return u;
+    if (validHttpsImageUrl(u)) return u;
     if (/^data:image\/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+/=\s]+$/i.test(u)) return u;
     return '';
 }
-function socialLinks() {
-    var defs = [
-        ['github', 'GitHub', 'https://github.com/'],
-        ['linkedin', 'LinkedIn', 'https://www.linkedin.com/in/'],
-        ['instagram', 'Instagram', 'https://www.instagram.com/'],
-        ['telegram', 'Telegram', 'https://t.me/']
-    ];
+var SOCIAL_DEFS = [
+    ['github', 'GitHub', 'https://github.com/', 'github'],
+    ['linkedin', 'LinkedIn', 'https://www.linkedin.com/in/', 'linkedin'],
+    ['instagram', 'Instagram', 'https://www.instagram.com/', 'instagram'],
+    ['telegram', 'Telegram', 'https://t.me/', 'telegram']
+];
+function socialUrls() {
     var out = [];
-    defs.forEach(function (d) {
-        // اگر به‌جای نام کاربری، نشانی کامل چسبانده شده باشد فقط نام کاربری می‌ماند
-        var user = normalizeSocial(state[d[0]]);
-        if (user) out.push('<a class="social" href="' + esc(d[2] + user) + '" target="_blank" rel="noopener">' + d[1] + '</a>');
+    SOCIAL_DEFS.forEach(function (d) {
+        var user = normalizeSocial(state[d[0]], d[0]);
+        if (user) out.push({ label: d[1], type: d[3], url: d[2] + user });
     });
-    return out.join('');
+    return out;
+}
+function socialLinks() {
+    return socialUrls().map(function (item) {
+        return '<a class="social" href="' + esc(item.url) + '" target="_blank" rel="noopener">' +
+            item.label + '<span class="social-url" dir="ltr">' +
+            esc(item.url.replace(/^https:\/\//, '')) + '</span></a>';
+    }).join('');
 }
 
 function resumeCss(p) {
     return [
-    "@font-face{font-family:'IRANSansXFaNum';src:url(data:font/woff2;base64," + RASTA_FONTS.regular + ") format('woff2');font-weight:400}",
-    "@font-face{font-family:'IRANSansXFaNum';src:url(data:font/woff2;base64," + RASTA_FONTS.medium + ") format('woff2');font-weight:500}",
-    "@font-face{font-family:'IRANSansXFaNum';src:url(data:font/woff2;base64," + RASTA_FONTS.demibold + ") format('woff2');font-weight:600}",
-    "@font-face{font-family:'IRANSansXFaNum';src:url(data:font/woff2;base64," + RASTA_FONTS.bold + ") format('woff2');font-weight:700}",
-    "@font-face{font-family:'IRANSansXFaNum';src:url(data:font/woff2;base64," + RASTA_FONTS.extrabold + ") format('woff2');font-weight:800}",
+    "@font-face{font-family:'IRANSansXFaNum';src:url(data:font/woff2;base64," + RASTA_FONTS.regular + ") format('woff2');font-display:swap;font-weight:400}",
+    "@font-face{font-family:'IRANSansXFaNum';src:url(data:font/woff2;base64," + RASTA_FONTS.demibold + ") format('woff2');font-display:swap;font-weight:600}",
+    "@font-face{font-family:'IRANSansXFaNum';src:url(data:font/woff2;base64," + RASTA_FONTS.bold + ") format('woff2');font-display:swap;font-weight:700}",
+    "@font-face{font-family:'IRANSansXFaNum';src:url(data:font/woff2;base64," + RASTA_FONTS.extrabold + ") format('woff2');font-display:swap;font-weight:800}",
     ":root{--accent:" + p.accent + ";--accent-dark:" + p.accentDark + ";--accent-soft:" + p.soft + ";--accent-btn:" + (p.btn || p.accentDark) + ";--accent-text:" + p.text + ";--accent-on-dark:" + p.textDark + ";--ink:#22303c;--ink-soft:#5b6b78;--bg:#f7f4ee;--card:#ffffff;--line:#e6e0d2;--navy:#2c3e50;--shadow:0 2px 6px rgba(34,48,60,.05),0 14px 34px rgba(34,48,60,.07)}",
     "[data-theme='dark']{--accent-text:" + p.textDark + ";--ink:#eef2f5;--ink-soft:#a7b4bf;--bg:#141a20;--card:#1e2730;--line:#2e3a45;--navy:#0f161d;--accent-soft:rgba(255,255,255,.07);--shadow:0 2px 6px rgba(0,0,0,.3),0 14px 34px rgba(0,0,0,.35)}",
     "*{margin:0;padding:0;box-sizing:border-box}",
@@ -1614,7 +2104,7 @@ function resumeCss(p) {
     ".btn-outline:hover{border-color:var(--accent-text);color:var(--accent-text)}",
     ".hero-photo{justify-self:center}",
     ".avatar{width:270px;height:270px;border-radius:28px;object-fit:cover;display:block;box-shadow:var(--shadow);border:6px solid var(--card)}",
-    ".avatar-letter{width:270px;height:270px;border-radius:28px;display:flex;align-items:center;justify-content:center;font-size:7rem;font-weight:800;color:#fff;background:linear-gradient(140deg,var(--accent-dark),var(--accent-btn));box-shadow:var(--shadow);border:6px solid var(--card)}",
+    ".avatar-letter{width:270px;height:270px;border-radius:28px;display:flex;align-items:center;justify-content:center;font-size:7rem;font-weight:800;color:#fff;background:linear-gradient(140deg,var(--accent-dark),var(--accent-btn));box-shadow:var(--shadow);border:6px solid var(--card);overflow:hidden;line-height:1.2}",
     /* بخش‌ها */
     "section{padding:62px 0}",
     ".section-head{display:flex;align-items:baseline;gap:14px;margin-bottom:36px}",
@@ -1661,7 +2151,11 @@ function resumeCss(p) {
     ".contact-row{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px dashed var(--line)}",
     ".contact-row:last-of-type{border-bottom:none}",
     ".contact-row .k{color:var(--ink-soft);font-weight:600}",
-    ".contact-row .v{font-weight:700;text-align:end;word-break:break-all}",
+    ".contact-row .v{font-weight:700;text-align:end;word-break:break-all;unicode-bidi:isolate}",
+    ".contact-row .v a{text-decoration:none}",
+    ".contact-row .v a:hover{text-decoration:underline}",
+    ".social-url{display:none}",
+    "[data-fa],[data-en]{unicode-bidi:isolate}",
     ".socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}",
     ".social{text-decoration:none;font-weight:700;font-size:.9rem;border:1.5px solid var(--line);border-radius:999px;padding:6px 16px;transition:border-color .2s,color .2s}",
     ".social:hover{border-color:var(--accent-text);color:var(--accent-text)}",
@@ -1702,15 +2196,19 @@ function resumeCss(p) {
     "@media(max-width:820px){.topnav{display:none}.hero-grid,body.layout-minimal .hero-grid{grid-template-columns:1fr;gap:36px}.hero h1{font-size:2.3rem}body.layout-minimal .hero h1{font-size:2.6rem}.skills-grid{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}.avatar,.avatar-letter{width:200px;height:200px}section{padding:46px 0}}",
     /* چاپ: تک‌ستونه و خوانا برای سیستم‌های استخدامی */
     ":focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}",
-    "@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}",
+    "@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto!important}}",
     "@media print{",
     "*{transition:none!important;animation:none!important}",
-    ":root{--ink:#111;--ink-soft:#444;--bg:#fff;--card:#fff;--line:#ccc;--accent-soft:#eee}",
-    ".card,.work,.contact-card{background:#fff!important}",
+    ":root,html[data-theme='dark'],body.layout-minimal,html[data-theme='dark'] body.layout-minimal{--ink:#111;--ink-soft:#444;--bg:#fff;--card:#fff;--line:#ccc;--accent-soft:#eee;--accent-text:#333;--navy:#111}",
+    ".card,.work,.contact-card,body.layout-minimal .card,body.layout-minimal .work,body.layout-minimal .contact-card{background:#fff!important;color:#111!important}",
+    ".card p,.work-body p,.t-note,.t-company,.contact-row .k{color:#333!important}",
     ".t-period,.skill-head .pct,.hero-eyebrow,.section-num{color:#333!important}",
     "@page{size:A4;margin:16mm}",
     "body{background:#fff!important;color:#111!important;font-size:11.5pt;line-height:1.7}",
-    ".topbar,.hero-actions,.qr-actions,.socials,.footer{display:none!important}",
+    ".topbar,.hero-actions,.qr-actions,.footer{display:none!important}",
+    ".socials{display:flex!important;gap:6px 14px;margin-top:10px}",
+    ".social{border:none;padding:0}",
+    ".social-url{display:inline;margin-inline-start:6px;font-weight:400}",
     ".hero{padding:0 0 18px;background:none!important;color:#111!important}",
     ".hero-grid,body.layout-minimal .hero-grid,body.layout-modern .hero-grid{grid-template-columns:1fr;gap:8px}",
     ".hero-photo{display:none}",
@@ -1734,10 +2232,20 @@ function resumeCss(p) {
     ].join('\n');
 }
 
+function pairTitle(namePrimary, titlePrimary, nameAlt, titleAlt, fallback) {
+    // نام و عنوان از یک زبان می‌آیند؛ نام انگلیسی با عنوان فارسی قاطی نمی‌شود
+    var n = (namePrimary || '').trim(), t = (titlePrimary || '').trim();
+    if (n) return n + (t ? ' — ' + t : '');
+    n = (nameAlt || '').trim(); t = (titleAlt || '').trim();
+    if (n) return n + (t ? ' — ' + t : '');
+    return fallback;
+}
 function buildResumeHTML(opts) {
     var preview = !!(opts && opts.preview);
     var p = palette();
     var isFa = state.lang !== 'en';
+    var theme = state.theme === 'dark' ? 'dark' : 'light';
+    var layout = ['classic', 'modern', 'minimal'].indexOf(state.layout) >= 0 ? state.layout : 'classic';
     var name = (isFa ? (state.nameFa || state.nameEn) : (state.nameEn || state.nameFa)).trim();
     var nameHtml = name ? t(state.nameFa, state.nameEn) : ui('resume');
     var initialFa = firstLetter(state.nameFa || state.nameEn, 'ر');
@@ -1801,7 +2309,7 @@ function buildResumeHTML(opts) {
                 return '<div class="skill"><div class="skill-head"><span>' + t(s.fa, s.en) + '</span>' +
                     '<span class="pct" data-fa="' + faDigits(pct) + '٪" data-en="' + pct + '%">' +
                     (isFa ? faDigits(pct) + '٪' : pct + '%') + '</span></div>' +
-                    '<div class="skill-bar"><div class="skill-fill" style="width:' + pct + '%"></div></div></div>';
+                    '<div class="skill-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="' + esc((isFa ? (s.fa || s.en) : (s.en || s.fa)).trim()) + '" data-fa-aria="' + esc((s.fa || s.en).trim()) + '" data-en-aria="' + esc((s.en || s.fa).trim()) + '"><div class="skill-fill" style="width:' + pct + '%"></div></div></div>';
             }).join('') + '</div></div></section>';
     }
 
@@ -1827,23 +2335,36 @@ function buildResumeHTML(opts) {
     }
 
     var contactRows = '';
-    if (state.email.trim()) contactRows += '<div class="contact-row"><span class="k">' + ui('email') + '</span><span class="v" dir="ltr">' + esc(state.email.trim()) + '</span></div>';
-    if (state.phone.trim()) contactRows += '<div class="contact-row"><span class="k">' + ui('phone') + '</span><span class="v" dir="ltr">' + esc(state.phone.trim()) + '</span></div>';
+    if (state.email.trim()) {
+        var emailText = esc(state.email.trim());
+        var emailHtml = validEmail(state.email)
+            ? '<a href="mailto:' + esc(state.email.trim()) + '">' + emailText + '</a>' : emailText;
+        contactRows += '<div class="contact-row"><span class="k">' + ui('email') + '</span><span class="v" dir="ltr">' + emailHtml + '</span></div>';
+    }
+    if (state.phone.trim()) {
+        var phoneText = esc(state.phone.trim());
+        var phoneHtml = validPhone(state.phone)
+            ? '<a href="tel:' + esc(normalizePhoneIntl(state.phone)) + '">' + phoneText + '</a>' : phoneText;
+        contactRows += '<div class="contact-row"><span class="k">' + ui('phone') + '</span><span class="v" dir="ltr">' + phoneHtml + '</span></div>';
+    }
     if ((state.cityFa || state.cityEn || '').trim()) contactRows += '<div class="contact-row"><span class="k">' + ui('city') + '</span><span class="v">' + t(state.cityFa, state.cityEn) + '</span></div>';
-    if (safeWebsite(state.website)) contactRows += '<div class="contact-row"><span class="k">' + ui('website') + '</span><span class="v" dir="ltr">' + esc(safeWebsite(state.website).replace(/^https?:\/\//, '')) + '</span></div>';
+    if (safeWebsite(state.website)) {
+        var siteUrl = safeWebsite(state.website);
+        contactRows += '<div class="contact-row"><span class="k">' + ui('website') + '</span><span class="v" dir="ltr"><a href="' + esc(siteUrl) + '" target="_blank" rel="noopener">' + esc(siteUrl.replace(/^https?:\/\//, '')) + '</a></span></div>';
+    }
 
     var socials = socialsEarly;
     var contactHtml = '';
     if (hasContact) {
         var showCard = !!(contactRows || socials);
-        var actions = '<div class="qr-actions"><button class="btn btn-primary" id="vcardBtn" type="button">' + ui('vcard') + '</button>' +
-            '<button class="btn btn-outline" id="printBtn" type="button">' + ui('print') + '</button></div>';
+        var actions = '<div class="qr-actions"><button class="btn btn-primary js-vcard" type="button">' + ui('vcard') + '</button>' +
+            '<button class="btn btn-outline js-print" type="button">' + ui('print') + '</button></div>';
         contactHtml = '<section id="contact"><div class="container">' + head('contact') +
             '<div class="contact-grid"' + (showCard && qr.svg ? '' : ' style="grid-template-columns:1fr"') + '>' +
             (showCard ? '<div class="contact-card">' + contactRows +
                 (socials ? '<div class="socials">' + socials + '</div>' : '') +
                 (qr.svg ? '' : actions) + '</div>' : '') +
-            (qr.svg ? '<div class="qr-card"><div class="qr-box">' + qr.svg + '</div>' +
+            (qr.svg ? '<div class="qr-card"><div class="qr-box" role="img" aria-label="' + esc(isFa ? 'کد QR کارت تماس' : 'Contact card QR code') + '" data-fa-aria="کد QR کارت تماس" data-en-aria="Contact card QR code">' + qr.svg + '</div>' +
                 '<p>' + qrCaption(qr.mode) + '</p>' + actions + '</div>' : '') +
             '</div></div></section>';
     }
@@ -1851,8 +2372,11 @@ function buildResumeHTML(opts) {
     var photoUrl = safeImageUrl(state.photo);
     var avatar = photoUrl
         ? '<img class="avatar" src="' + esc(photoUrl) + '" alt="' + esc(name) +
+          '" data-fa-alt="' + esc((state.nameFa || state.nameEn).trim()) +
+          '" data-en-alt="' + esc((state.nameEn || state.nameFa).trim()) +
           '" data-initial="' + esc(isFa ? initialFa : initialEn) +
-          '" onerror="var d=document.createElement(\'div\');d.className=\'avatar-letter\';d.textContent=this.dataset.initial;' +
+          '" data-initial-fa="' + esc(initialFa) + '" data-initial-en="' + esc(initialEn) +
+          '" onerror="var d=document.createElement(\'div\');d.className=\'avatar-letter\';d.setAttribute(\'data-fa\',this.dataset.initialFa);d.setAttribute(\'data-en\',this.dataset.initialEn);d.textContent=document.documentElement.lang===\'en\'?this.dataset.initialEn:this.dataset.initialFa;' +
           (preview ? "var b=document.createElement('div');b.className='img-broken';b.textContent='عکس بارگذاری نشد — آدرس را بررسی کن';this.parentNode.appendChild(b);" : '') +
           'this.replaceWith(d)">'
         : '<div class="avatar-letter">' + t(initialFa, initialEn) + '</div>';
@@ -1868,6 +2392,8 @@ function buildResumeHTML(opts) {
         '<div class="hero-actions">' +
         (hasContact ? '<a class="btn btn-primary" href="#contact">' + ui('contact') + '</a>' : '') +
         (hasPortfolio ? '<a class="btn btn-outline" href="#portfolio">' + ui('portfolio') + '</a>' : '') +
+        '<button class="btn btn-outline js-print" type="button">' + ui('print') + '</button>' +
+        '<button class="btn btn-outline js-vcard" type="button">' + ui('vcard') + '</button>' +
         '</div></div>' +
         '<div class="hero-photo">' + avatar + '</div>' +
         '</div></div></section>';
@@ -1881,6 +2407,10 @@ function buildResumeHTML(opts) {
         identityHash = ((identityHash * 33) ^ identity.charCodeAt(hi)) >>> 0;
     }
     var identityKey = 'rasta-' + identityHash.toString(16) + '-';
+    var titleFa = pairTitle(state.nameFa, state.titleFa, state.nameEn, state.titleEn, 'رزومه');
+    var titleEn = pairTitle(state.nameEn, state.titleEn, state.nameFa, state.titleFa, 'Resume');
+    var metaFa = capText(((state.aboutFa || state.aboutEn || state.titleFa || titleFa) + '').replace(/\s+/g, ' ').trim(), 160);
+    var metaEn = capText(((state.aboutEn || state.aboutFa || state.titleEn || titleEn) + '').replace(/\s+/g, ' ').trim(), 160);
     var vcardJs = jsonForScript(buildVCard());
     var fileName = jsonForScript(safeFileBase(state.nameEn || state.nameFa, 'contact') + '.vcf');
 
@@ -1893,49 +2423,77 @@ function buildResumeHTML(opts) {
         // کلید بر اساس نقطه شروع سازنده است؛ خروجی تازه با نقطه شروع تازه، انتخاب قبلی را به ارث نمی‌برد
         "var themeKey='" + identityKey + "theme-'+html.getAttribute('data-theme');",
         "var langKey='" + identityKey + "lang-'+html.getAttribute('lang');",
-        "var theme=store(themeKey)||html.getAttribute('data-theme')||'light';",
+        "var theme=store(themeKey);if(theme!=='dark'&&theme!=='light')theme=html.getAttribute('data-theme');if(theme!=='dark'&&theme!=='light')theme='light';",
         "var MOON=\"<svg width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' style='vertical-align:-3px'><path d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/></svg>\",SUN=\"<svg width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' style='vertical-align:-3px'><circle cx='12' cy='12' r='4'/><path d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/></svg>\";",
         "function applyTheme(th){html.setAttribute('data-theme',th);document.getElementById('themeBtn').innerHTML=th==='dark'?SUN:MOON;}",
         "applyTheme(theme);",
         "document.getElementById('themeBtn').addEventListener('click',function(){theme=html.getAttribute('data-theme')==='dark'?'light':'dark';applyTheme(theme);store(themeKey,theme);});",
-        "var lang=store(langKey)||html.getAttribute('lang')||'fa';",
+        "var lang=store(langKey);if(lang!=='en'&&lang!=='fa')lang=html.getAttribute('lang');if(lang!=='en'&&lang!=='fa')lang='fa';",
         "document.querySelectorAll('[data-en]').forEach(function(el){if(!el.hasAttribute('data-fa'))el.setAttribute('data-fa',el.textContent);});",
-        "function applyLang(l){lang=l;html.setAttribute('lang',l);html.setAttribute('dir',l==='en'?'ltr':'rtl');",
+        "var TITLES={fa:" + jsonForScript(titleFa) + ",en:" + jsonForScript(titleEn) + "};",
+        "var METAS={fa:" + jsonForScript(metaFa) + ",en:" + jsonForScript(metaEn) + "};",
+        "function applyLang(l){if(l!=='en'&&l!=='fa')l='fa';lang=l;html.setAttribute('lang',l);html.setAttribute('dir',l==='en'?'ltr':'rtl');",
         "document.querySelectorAll('[data-en]').forEach(function(el){el.textContent=l==='en'?el.getAttribute('data-en'):el.getAttribute('data-fa');});",
-        "document.getElementById('langBtn').textContent=l==='en'?'فا':'EN';}",
-        "applyLang(lang);",
+        "document.title=TITLES[l];var md=document.querySelector('meta[name=description]');if(md)md.setAttribute('content',METAS[l]);",
+        "document.getElementById('themeBtn').setAttribute('aria-label',l==='en'?'Toggle theme':'تغییر تم');",
+        "document.querySelectorAll('[data-en-aria]').forEach(function(el){el.setAttribute('aria-label',l==='en'?el.getAttribute('data-en-aria'):el.getAttribute('data-fa-aria'));});",
+        "document.querySelectorAll('[data-en-alt]').forEach(function(el){el.setAttribute('alt',l==='en'?el.getAttribute('data-en-alt'):el.getAttribute('data-fa-alt'));});",
+        "var fav=document.querySelector('link[rel=icon]');if(fav&&fav.dataset.faIcon)fav.href=l==='en'?fav.dataset.enIcon:fav.dataset.faIcon;",
+        "var lb=document.getElementById('langBtn');lb.textContent=l==='en'?'فا':'EN';lb.setAttribute('aria-label',l==='en'?'Switch to Persian':'تغییر زبان به انگلیسی');}",
+        "applyLang(lang);html.classList.remove('rasta-pending');",
         "document.getElementById('langBtn').addEventListener('click',function(){applyLang(lang==='en'?'fa':'en');store(langKey,lang);});",
-        "var printBtn=document.getElementById('printBtn');if(printBtn)printBtn.addEventListener('click',function(){window.print();});",
-        "var vcardBtn=document.getElementById('vcardBtn');if(vcardBtn)vcardBtn.addEventListener('click',function(){",
+        "document.querySelectorAll('.js-print').forEach(function(b){b.addEventListener('click',function(){window.print();});});",
+        "document.querySelectorAll('.js-vcard').forEach(function(b){b.addEventListener('click',function(){",
         "var blob=new Blob([" + vcardJs + "],{type:'text/vcard;charset=utf-8'});",
         "var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=" + fileName + ";",
-        "document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);});"
+        "document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);});});",
+        // پیش‌نمایش ویرایشگر: جای اسکرول به والد گفته و بعد از بازسازی برگردانده می‌شود
+        "if(PREVIEW){var ticking=false;window.addEventListener('scroll',function(){if(ticking)return;ticking=true;requestAnimationFrame(function(){ticking=false;try{parent.postMessage({rastaPreviewScroll:window.scrollY},'*');}catch(e){}});},{passive:true});",
+        "window.addEventListener('scrollend',function(){try{parent.postMessage({rastaPreviewScroll:window.scrollY},'*');}catch(e){}});",
+        "window.addEventListener('message',function(e){if(e.source!==parent)return;if(e.data&&typeof e.data.rastaRestoreScroll==='number'){window.scrollTo({top:e.data.rastaRestoreScroll,behavior:'instant'});}});",
+        "document.querySelectorAll('a[href^=\"#\"]').forEach(function(a){a.addEventListener('click',function(ev){var id=a.getAttribute('href');if(id.length<2)return;var target=document.querySelector(id);if(!target)return;ev.preventDefault();target.scrollIntoView({behavior:'smooth'});});});}"
     ].join('\n');
 
     var jobTitle = (isFa ? (state.titleFa || state.titleEn) : (state.titleEn || state.titleFa)).trim();
-    var pageTitle = (name || (isFa ? 'رزومه' : 'Resume')) + (jobTitle ? ' — ' + jobTitle : '');
+    var pageTitle = isFa ? titleFa : titleEn;
     var metaDesc = ((isFa ? (state.aboutFa || state.aboutEn) : (state.aboutEn || state.aboutFa)) || jobTitle || pageTitle)
         .replace(/\s+/g, ' ').trim();
     metaDesc = capText(metaDesc, 160);
-    var favicon = 'data:image/svg+xml,' + safeEncode(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
-        '<rect width="64" height="64" rx="14" fill="' + p.accentDark + '"/>' +
-        '<text x="32" y="44" font-size="34" font-weight="bold" fill="#ffffff" text-anchor="middle" font-family="sans-serif">' +
-        esc(isFa ? initialFa : initialEn) + '</text></svg>');
+    function faviconFor(initial) {
+        return 'data:image/svg+xml,' + safeEncode(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
+            '<rect width="64" height="64" rx="14" fill="' + p.accentDark + '"/>' +
+            '<text x="32" y="44" font-size="34" font-weight="bold" fill="#ffffff" text-anchor="middle" font-family="sans-serif">' +
+            esc(initial) + '</text></svg>');
+    }
+    var faviconFa = faviconFor(initialFa);
+    var faviconEn = faviconFor(initialEn);
+    var favicon = isFa ? faviconFa : faviconEn;
+    // پیش از اولین نقاشی: تم و زبان ذخیره‌شده اعمال و بدنه تا اعمال متن پنهان می‌ماند
+    var headJs = preview ? '' :
+        "<script>(function(){try{var h=document.documentElement;" +
+        "var tk='" + identityKey + "theme-'+h.getAttribute('data-theme');" +
+        "var lk='" + identityKey + "lang-'+h.getAttribute('lang');" +
+        "var th=localStorage.getItem(tk);if(th==='dark'||th==='light')h.setAttribute('data-theme',th);" +
+        "var lg=localStorage.getItem(lk);if(lg==='en'||lg==='fa'){h.setAttribute('lang',lg);h.setAttribute('dir',lg==='en'?'ltr':'rtl');}" +
+        "h.classList.add('rasta-pending');setTimeout(function(){h.classList.remove('rasta-pending');},1500);" +
+        "}catch(e){}})();</" + "script>\n" +
+        '<style>html.rasta-pending body{visibility:hidden}</style>\n';
 
     return '<!DOCTYPE html>\n' +
-        '<html lang="' + (isFa ? 'fa' : 'en') + '" dir="' + (isFa ? 'rtl' : 'ltr') + '" data-theme="' + state.theme + '">\n' +
+        '<html lang="' + (isFa ? 'fa' : 'en') + '" dir="' + (isFa ? 'rtl' : 'ltr') + '" data-theme="' + theme + '">\n' +
         '<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
         '<title>' + esc(pageTitle) + '</title>\n' +
         '<meta name="description" content="' + esc(metaDesc) + '">\n' +
-        '<link rel="icon" href="' + esc(favicon) + '">\n' +
+        '<link rel="icon" href="' + esc(favicon) + '" data-fa-icon="' + esc(faviconFa) + '" data-en-icon="' + esc(faviconEn) + '">\n' +
+        headJs +
         '<style>\n' + resumeCss(p) + '\n</style>\n</head>\n' +
-        '<body class="layout-' + state.layout + '">\n' +
+        '<body class="layout-' + layout + '">\n' +
         '<header class="topbar"><div class="container topbar-inner">' +
         '<a class="brand" href="#top">' + nameHtml + '<i>.</i></a>' +
         '<nav class="topnav">' + nav + '</nav>' +
-        '<button class="tool-btn" id="langBtn" type="button">' + (isFa ? 'EN' : 'فا') + '</button>' +
-        '<button class="tool-btn" id="themeBtn" type="button" aria-label="تغییر تم">' + (state.theme === 'dark' ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="vertical-align:-3px"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>' : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>') + '</button>' +
+        '<button class="tool-btn" id="langBtn" type="button" aria-label="' + (isFa ? 'تغییر زبان به انگلیسی' : 'Switch to Persian') + '">' + (isFa ? 'EN' : 'فا') + '</button>' +
+        '<button class="tool-btn" id="themeBtn" type="button" aria-label="' + (isFa ? 'تغییر تم' : 'Toggle theme') + '">' + (theme === 'dark' ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="vertical-align:-3px"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>' : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>') + '</button>' +
         '</div></header>\n' +
         '<main id="top">' + heroHtml + servicesHtml + experienceHtml + skillsHtml + portfolioHtml + contactHtml + '</main>\n' +
         '<footer class="footer"><div class="container"><p>© ' + nameHtml + ' — ' + ui('rights') + '</p></div></footer>\n' +
@@ -1956,18 +2514,61 @@ function updateQrWarn() {
     var warn = document.getElementById('qrWarn');
     if (!warn) return;
     var info = qrInfo();
+    if (info.mode === 'missing') {
+        warn.hidden = false;
+        warn.textContent = 'فایل کد QR ویرایشگر (js/qrcode.js) پیدا نشد؛ کد QR ساخته نمی‌شود. همه فایل‌های پوشه ویرایشگر را کنار هم نگه دار و صفحه را دوباره باز کن.';
+        return;
+    }
+    if (info.mode === 'none' && hasContactData()) {
+        warn.hidden = false;
+        warn.textContent = 'توجه: اطلاعات تماس آن‌قدر زیاد است که حتی کوتاه‌ترین کد QR هم جا نمی‌شود؛ در فایل نهایی کد QR نیست. متن‌های تماس (نام، عنوان، شهر، نشانی‌ها) را کوتاه‌تر کن تا کد برگردد.';
+        return;
+    }
     if (info.mode === 'full' || info.mode === 'none') { warn.hidden = true; warn.textContent = ''; return; }
     warn.hidden = false;
     warn.textContent = info.mode === 'main'
-        ? 'توجه: اطلاعات تماس برای کد QR زیاد است؛ کد فقط نام و راه‌های تماس اصلی را دارد و عنوان شغلی، شرکت و شهر در آن نیست. برای کد کامل، متن‌ها را کوتاه‌تر کن.'
+        ? 'توجه: اطلاعات تماس برای کد QR زیاد است؛ کد فقط نام و راه‌های تماس اصلی را دارد و عنوان شغلی، شرکت، شهر و شبکه‌های اجتماعی در آن نیست. برای کد کامل، متن‌ها را کوتاه‌تر کن.'
         : 'توجه: اطلاعات تماس برای کد QR خیلی زیاد است؛ کد فقط یک راه تماس را باز می‌کند و کارت تماس کامل در آن نیست. برای کد کامل، متن‌ها را کوتاه‌تر کن.';
 }
+var previewScrollY = 0;
+window.addEventListener('message', function (e) {
+    var frame = document.getElementById('preview');
+    if (!frame || e.source !== frame.contentWindow) return;
+    if (e.data && typeof e.data.rastaPreviewScroll === 'number') {
+        previewScrollY = e.data.rastaPreviewScroll;
+    }
+});
 function updatePreview() {
     var frame = document.getElementById('preview');
+    frame.onload = function () {
+        try { frame.contentWindow.postMessage({ rastaRestoreScroll: previewScrollY }, '*'); } catch (e) {}
+    };
     frame.srcdoc = buildResumeHTML({ preview: true });
     try { updateQrWarn(); } catch (e) {}
     try { checkRemoteImages(); } catch (e) {}
 }
+function missingLibs() {
+    var missing = [];
+    if (typeof RastaQR === 'undefined' || !RastaQR || typeof RastaQR.toSvg !== 'function') missing.push('js/qrcode.js');
+    if (typeof RASTA_FONTS === 'undefined' || !RASTA_FONTS || !RASTA_FONTS.regular) missing.push('js/fonts-data.js');
+    return missing;
+}
+function libError() {
+    var missing = missingLibs();
+    if (!missing.length) return false;
+    alert('فایل لازم ویرایشگر پیدا نشد: ' + missing.join(' و ') +
+        '. بدون آن دانلود و چاپ انجام نمی‌شود. همه فایل‌های پوشه ویرایشگر را کنار هم نگه دار و صفحه را دوباره باز کن.');
+    return true;
+}
+(function () {
+    var missing = missingLibs();
+    var warn = document.getElementById('libWarn');
+    if (missing.length && warn) {
+        warn.hidden = false;
+        warn.textContent = 'فایل لازم ویرایشگر پیدا نشد: ' + missing.join(' و ') +
+            '؛ پیش‌نمایش، دانلود و چاپ کامل کار نمی‌کنند. همه فایل‌های پوشه ویرایشگر را کنار هم نگه دار و صفحه را دوباره باز کن.';
+    }
+})();
 try { updatePreview(); } catch (e) { /* دکمه‌ها حتی با پیش‌نمایش خراب هم کار کنند */ }
 
 function downloadFile(content, filename, type) {
@@ -1984,7 +2585,7 @@ function downloadFile(content, filename, type) {
 function contactWarnings() {
     var warns = [];
     if (state.website.trim() && !safeWebsite(state.website)) {
-        warns.push('آدرس وب‌سایت معتبر نیست و در فایل نهایی، کارت تماس و کد QR گذاشته نمی‌شود؛ آدرس را با https:// بنویس یا خالی‌اش کن.');
+        warns.push('آدرس وب‌سایت معتبر نیست و در فایل نهایی، کارت تماس و کد QR گذاشته نمی‌شود؛ آدرس را با https:// یا http:// و دامنه واقعی بنویس یا خالی‌اش کن.');
     }
     if (state.email.trim() && !validEmail(state.email)) {
         warns.push('ایمیل درست به نظر نمی‌رسد؛ بازدیدکننده نمی‌تواند به آن پیام بفرستد. نشانی را بررسی کن.');
@@ -1992,13 +2593,24 @@ function contactWarnings() {
     if (state.phone.trim() && !validPhone(state.phone)) {
         warns.push('شماره تلفن درست به نظر نمی‌رسد؛ شماره را با کد کشور یا با صفر آغازین، فقط با رقم بنویس.');
     }
+    [['github', 'گیت‌هاب'], ['linkedin', 'لینکدین'], ['instagram', 'اینستاگرام'], ['telegram', 'تلگرام']]
+        .forEach(function (pair) {
+            if (state[pair[0]].trim() && !normalizeSocial(state[pair[0]], pair[0])) {
+                warns.push('نام کاربری ' + pair[1] + ' معتبر نیست و در فایل نهایی و کارت تماس گذاشته نمی‌شود؛ فقط نام کاربری را بنویس.');
+            }
+        });
     return warns;
-}
-function sameAsDefault(kind) {
-    return JSON.stringify(state[kind]) === JSON.stringify(DEFAULT_STATE[kind]);
 }
 function downloadWarnings() {
     var warns = contactWarnings();
+    if ((state.photo || '').trim() && !safeImageUrl(state.photo)) {
+        warns.push('این آدرس عکس پذیرفته نمی‌شود؛ آدرس باید با https:// شروع شود. عکس را یا با آدرس امن بگذار یا از دستگاهت انتخاب کن؛ تا آن وقت حرف اول نامت به‌جای عکس نمایش داده می‌شود.');
+    }
+    state.portfolio.forEach(function (item, i) {
+        if ((item.image || '').trim() && !safeImageUrl(item.image)) {
+            warns.push('این آدرس تصویر نمونه‌کار ' + faDigits(i + 1) + ' پذیرفته نمی‌شود؛ آدرس باید با https:// شروع شود. تصویر را یا با آدرس امن بگذار یا از دستگاهت انتخاب کن؛ تا آن وقت این تصویر در فایل نهایی نمایش داده نمی‌شود.');
+        }
+    });
     var broken = [];
     if (/^https:\/\//i.test((state.photo || '').trim()) &&
         remoteImageHealth[state.photo.trim()] === 'bad') broken.push('عکس پروفایل');
@@ -2012,39 +2624,77 @@ function downloadWarnings() {
         warns.push(broken.join(' و ') + ' در پیش‌نمایش بارگذاری نشد؛ در فایل نهایی به‌جای آن حرف اول دیده می‌شود. آدرس را درست کن یا تصویر را از دستگاه انتخاب کن.');
     }
     var sample = [];
+    if (state.nameFa.trim() === DEFAULT_STATE.nameFa || state.nameEn.trim() === DEFAULT_STATE.nameEn) sample.push('نام نمونه');
+    if (state.titleFa.trim() === DEFAULT_STATE.titleFa || state.titleEn.trim() === DEFAULT_STATE.titleEn) sample.push('عنوان شغلی نمونه');
+    if (state.cityFa.trim() === DEFAULT_STATE.cityFa || state.cityEn.trim() === DEFAULT_STATE.cityEn) sample.push('شهر نمونه');
     if (/example\.com/i.test(state.email)) sample.push('ایمیل نمونه');
-    if (state.phone.replace(/[^0-9]/g, '').indexOf('0000000') >= 0) sample.push('شماره تماس نمونه');
+    if (normalizePhone(state.phone).replace(/[^0-9]/g, '').indexOf('0000000') >= 0) sample.push('شماره تماس نمونه');
     if (sample.length) {
         warns.push('هنوز ' + sample.join(' و ') + ' در فرم است؛ اگر همین‌طور منتشرش کنی، بازدیدکننده به همان اطلاعات نمونه می‌رسد، نه به تو.');
     }
-    var untouched = [];
-    if ((state.aboutFa.trim() && state.aboutFa.trim() === DEFAULT_STATE.aboutFa.trim()) ||
-        (state.aboutEn.trim() && state.aboutEn.trim() === DEFAULT_STATE.aboutEn.trim())) untouched.push('«درباره من»');
-    if (sameAsDefault('experience')) untouched.push('«سوابق کاری»');
-    if (sameAsDefault('portfolio')) untouched.push('«نمونه‌کارها»');
-    if (sameAsDefault('services')) untouched.push('«خدمات»');
-    if (untouched.length) {
-        warns.push('بخش‌های نمونه هنوز دست‌نخورده‌اند: ' + untouched.join('، ') +
-            '. اگر همین‌طور منتشرش کنی، متن نمونه به‌جای اطلاعات تو دیده می‌شود.');
-    }
-    var pairs = [['nameFa', 'nameEn'], ['titleFa', 'titleEn'], ['aboutFa', 'aboutEn'], ['cityFa', 'cityEn']];
-    var faFilled = 0, enFilled = 0;
-    pairs.forEach(function (pr) {
-        if ((state[pr[0]] || '').trim()) { faFilled++; if ((state[pr[1]] || '').trim()) enFilled++; }
+    // هر مورد نمونه باقی‌مانده جدا شمرده می‌شود؛ ویرایش یا حذف یک مورد،
+    // هشدار بقیه موردهای نمونه همان بخش را خاموش نمی‌کند
+    var sectionNames = { experience: 'سوابق کاری', portfolio: 'نمونه‌کارها', services: 'خدمات', skills: 'مهارت‌ها' };
+    Object.keys(sectionNames).forEach(function (kind) {
+        var defaults = DEFAULT_STATE[kind].map(function (d) { return JSON.stringify(d); });
+        var remaining = state[kind].filter(function (item) {
+            return defaults.indexOf(JSON.stringify(item)) >= 0;
+        }).length;
+        if (remaining) {
+            warns.push('در بخش «' + sectionNames[kind] + '» هنوز ' + faDigits(remaining) +
+                ' مورد نمونه دست‌نخورده مانده است؛ اگر همین‌طور منتشرش کنی، متن نمونه به‌جای اطلاعات تو دیده می‌شود.');
+        }
     });
-    [['skills', 'fa', 'en'], ['experience', 'roleFa', 'roleEn'],
-     ['portfolio', 'titleFa', 'titleEn'], ['services', 'titleFa', 'titleEn']].forEach(function (cfg) {
+    if ((state.aboutFa.trim() && state.aboutFa.trim() === DEFAULT_STATE.aboutFa.trim()) ||
+        (state.aboutEn.trim() && state.aboutEn.trim() === DEFAULT_STATE.aboutEn.trim())) {
+        warns.push('متن نمونه «درباره من» هنوز دست‌نخورده است؛ اگر همین‌طور منتشرش کنی، متن نمونه به‌جای اطلاعات تو دیده می‌شود.');
+    }
+    var qrNow = qrInfo();
+    if (qrNow.mode === 'none' && hasContactData()) {
+        warns.push('اطلاعات تماس برای کد QR بیش از حد زیاد است و در فایل نهایی کد QR نیست؛ متن‌های تماس را کوتاه‌تر کن.');
+    }
+    if (qrNow.mode === 'missing') {
+        warns.push('فایل کد QR ویرایشگر (js/qrcode.js) پیدا نشد و کد QR ساخته نمی‌شود.');
+    }
+    // کامل بودن هر دو زبان، در هر دو جهت و با همه فیلدها از جمله توضیح‌ها
+    var faFilled = 0, enFilled = 0, faDesc = 0, enDesc = 0;
+    [['nameFa', 'nameEn'], ['titleFa', 'titleEn'], ['aboutFa', 'aboutEn'], ['cityFa', 'cityEn']]
+        .forEach(function (pr) {
+            if ((state[pr[0]] || '').trim()) faFilled++;
+            if ((state[pr[1]] || '').trim()) enFilled++;
+        });
+    [['skills', [['fa', 'en']]],
+     ['experience', [['roleFa', 'roleEn'], ['companyFa', 'companyEn'], ['periodFa', 'periodEn'], ['noteFa', 'noteEn']]],
+     ['portfolio', [['titleFa', 'titleEn'], ['descFa', 'descEn']]],
+     ['services', [['titleFa', 'titleEn'], ['descFa', 'descEn']]]].forEach(function (cfg) {
         state[cfg[0]].forEach(function (item) {
-            if ((item[cfg[1]] || '').trim()) { faFilled++; if ((item[cfg[2]] || '').trim()) enFilled++; }
+            cfg[1].forEach(function (pr) {
+                if ((item[pr[0]] || '').trim()) faFilled++;
+                if ((item[pr[1]] || '').trim()) enFilled++;
+                if (/desc|note/i.test(pr[0])) {
+                    if ((item[pr[0]] || '').trim()) faDesc++;
+                    if ((item[pr[1]] || '').trim()) enDesc++;
+                }
+            });
         });
     });
     if (faFilled >= 3 && enFilled * 2 < faFilled) {
         warns.push('بیشتر متن‌های انگلیسی خالی‌اند؛ در حالت انگلیسی، همان متن فارسی نمایش داده می‌شود.');
     }
+    if (enFilled >= 3 && faFilled * 2 < enFilled) {
+        warns.push('بیشتر متن‌های فارسی خالی‌اند و صفحه با فارسی شروع می‌شود؛ در حالت فارسی، همان متن انگلیسی نمایش داده می‌شود. یا متن فارسی را کامل کن یا زبان شروع را انگلیسی بگذار.');
+    }
+    if (faDesc >= 2 && enDesc === 0) {
+        warns.push('توضیح‌های انگلیسی خالی‌اند؛ در حالت انگلیسی توضیح فارسی زیر عنوان انگلیسی می‌نشیند.');
+    }
+    if (enDesc >= 2 && faDesc === 0) {
+        warns.push('توضیح‌های فارسی خالی‌اند؛ در حالت فارسی توضیح انگلیسی زیر عنوان فارسی می‌نشیند.');
+    }
     return warns;
 }
 
 function downloadResume() {
+    if (libError()) return;
     if (!state.nameFa.trim() && !state.nameEn.trim()) {
         alert('پیش از دانلود، نامت را بنویس؛ رزومه بدون نام کامل نیست. نام فارسی یا انگلیسی، هر کدام را که می‌خواهی پر کن.');
         var nameInput = document.getElementById('f-name-fa');
@@ -2058,7 +2708,13 @@ function downloadResume() {
     downloadFile(buildResumeHTML(), 'index.html', 'text/html;charset=utf-8');
 }
 function downloadVCard() {
-    var warns = contactWarnings();
+    if (!state.nameFa.trim() && !state.nameEn.trim()) {
+        alert('پیش از دانلود کارت تماس، نامت را بنویس؛ کارت تماس بدون نام کامل نیست.');
+        var nameInput = document.getElementById('f-name-fa');
+        if (nameInput) nameInput.focus();
+        return;
+    }
+    var warns = downloadWarnings();
     if (warns.length && !confirm('پیش از دانلود کارت تماس یک نگاه بینداز:\n\n' + warns.join('\n') + '\n\nبا همین اطلاعات کارت تماس دانلود شود؟')) {
         return;
     }
@@ -2066,9 +2722,41 @@ function downloadVCard() {
     downloadFile(buildVCard(), base + '.vcf', 'text/vcard;charset=utf-8');
 }
 function printResume() {
-    var frame = document.getElementById('preview');
-    frame.contentWindow.focus();
-    frame.contentWindow.print();
+    if (libError()) return;
+    if (!state.nameFa.trim() && !state.nameEn.trim()) {
+        alert('پیش از چاپ، نامت را بنویس؛ رزومه بدون نام کامل نیست. نام فارسی یا انگلیسی، هر کدام را که می‌خواهی پر کن.');
+        var nameInput = document.getElementById('f-name-fa');
+        if (nameInput) nameInput.focus();
+        return;
+    }
+    var warns = downloadWarnings();
+    if (warns.length && !confirm('پیش از چاپ یک نگاه بینداز:\n\n' + warns.join('\n') + '\n\nبا همین اطلاعات نسخه چاپی ساخته شود؟')) {
+        return;
+    }
+    // چاپ از سند جداگانه انجام می‌شود؛ پیش‌نمایش سندباکس‌شده اجازه چاپ مستقیم نمی‌دهد.
+    // در پنجره چاپ می‌توانی «ذخیره به‌صورت PDF» را انتخاب کنی.
+    var blob = new Blob([buildResumeHTML()], { type: 'text/html;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var frame = document.createElement('iframe');
+    frame.setAttribute('aria-hidden', 'true');
+    frame.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;visibility:hidden';
+    frame.onload = function () {
+        try {
+            frame.contentWindow.focus();
+            frame.contentWindow.print();
+        } catch (e) {
+            window.open(url, '_blank');
+        }
+        var cleaned = false;
+        function cleanupPrint() {
+            if (cleaned) return; cleaned = true;
+            frame.remove(); URL.revokeObjectURL(url);
+        }
+        try { frame.contentWindow.addEventListener('afterprint', function () { setTimeout(cleanupPrint, 500); }); } catch (e) {}
+        setTimeout(cleanupPrint, 15000);
+    };
+    frame.src = url;
+    document.body.appendChild(frame);
 }
 
 document.getElementById('downloadBtn').addEventListener('click', downloadResume);
@@ -2085,11 +2773,12 @@ function applyRestoredState(clean) {
     state = clean;
     document.querySelectorAll('[data-bind]').forEach(function (input) {
         var key = input.getAttribute('data-bind');
-        input.value = /^data:image\//i.test(state[key] || '') ? '' : (state[key] || '');
+        input.value = /^data:/i.test(state[key] || '') ? '' : (state[key] || '');
     });
     syncPhotoField();
     Object.keys(REPEAT_DEFS).forEach(function (kind) { renderRepeat(kind); });
     syncAppearance();
+    if (window.__rastaCheckPhotoUrl) window.__rastaCheckPhotoUrl();
     schedulePreview();
     saveState();
 }
@@ -2110,18 +2799,40 @@ function restoreBackupFile(file) {
             alert('این فایل پشتیبان رستا نیست یا خراب شده است؛ اطلاعات فعلی فرم دست‌نخورده ماند. فایلی را انتخاب کن که با «دانلود پشتیبان» ساخته شده باشد.');
             return;
         }
-        if (!confirm('اطلاعات فعلی فرم با اطلاعات این پشتیبان جایگزین شود؟')) return;
+        var missingKeys = STRING_KEYS.concat(Object.keys(REPEAT_SCHEMA))
+            .filter(function (k) { return !(k in parsed); });
+        var confirmMsg = 'اطلاعات فعلی فرم با اطلاعات این پشتیبان جایگزین شود؟';
+        if (missingKeys.length) {
+            confirmMsg += '\n\nاین پشتیبان ناقص است و ' + missingKeys.length +
+                ' بخش در آن نیست؛ آن بخش‌ها خالی می‌شوند و اطلاعات نمونه جای آن‌ها نمی‌نشیند.';
+        }
+        if (!confirm(confirmMsg)) return;
         var clean = sanitizeState(parsed);
-        // تصویر نامعتبر در پشتیبان نباید وارد فرم شود
-        if (clean.photo && !safeImageUrl(clean.photo)) clean.photo = '';
+        var report = lastSanitizeReport || freshSanitizeReport();
+        var notes = [];
+        if (report.droppedItems) notes.push(faDigits(report.droppedItems) + ' مورد اضافه یا خراب حذف شد (سقف هر بخش ۳۰ مورد است)');
+        if (report.truncatedFields) notes.push(faDigits(report.truncatedFields) + ' متن بلند کوتاه شد تا در سقف همان فیلد جا شود');
+        if (report.invalidPercents) notes.push(faDigits(report.invalidPercents) + ' درصد مهارت نامعتبر بود و ۸۰٪ گذاشته شد');
+        if (report.trimmedImages || lastSanitizeTrimmed) notes.push('بعضی تصویرها به‌خاطر سقف مجموع حجم تصویرهای دستگاهی (حدود ۳٫۵ مگابایت) حذف شدند');
+        // تصویر نامعتبر در پشتیبان نباید وارد فرم شود؛ حذفش هم گفته می‌شود
+        var clearedImages = 0;
+        if (clean.photo && !safeImageUrl(clean.photo)) { clean.photo = ''; clearedImages++; }
         clean.portfolio.forEach(function (item) {
-            if (item.image && !safeImageUrl(item.image)) item.image = '';
+            if (item.image && !safeImageUrl(item.image)) { item.image = ''; clearedImages++; }
         });
+        if (clearedImages) notes.push(faDigits(clearedImages) + ' تصویر نامعتبر حذف شد');
+        var clearedSocials = 0;
         ['github', 'linkedin', 'instagram', 'telegram'].forEach(function (k) {
-            clean[k] = normalizeSocial(clean[k]);
+            var normalized = normalizeSocial(clean[k], k);
+            if (clean[k] && !normalized) clearedSocials++;
+            clean[k] = normalized;
         });
+        if (clearedSocials) notes.push(faDigits(clearedSocials) + ' نام کاربری شبکه اجتماعی نامعتبر خالی شد');
         applyRestoredState(clean);
-        alert('پشتیبان بازیابی شد؛ فرم با اطلاعات پشتیبان پر شد.');
+        alert((missingKeys.length
+            ? 'پشتیبان بازیابی شد؛ بخش‌های نبوده در پشتیبان خالی ماندند و اطلاعات نمونه جای آن‌ها ننشست.'
+            : 'پشتیبان بازیابی شد؛ فرم با اطلاعات پشتیبان پر شد.') +
+            (notes.length ? '\n\nدر بازیابی این تغییرها اعمال شد:\n- ' + notes.join('\n- ') : ''));
     };
     reader.onerror = function () { alert('خواندن این فایل ممکن نشد؛ یک بار دیگر امتحان کن.'); };
     reader.readAsText(file);
@@ -2138,9 +2849,23 @@ document.getElementById('restoreFile').addEventListener('change', function () {
 
 document.getElementById('resetBtn').addEventListener('click', function () {
     if (!confirm('همه اطلاعات فرم پاک شود و نمونه اولیه برگردد؟')) return;
-    try { localStorage.removeItem('rasta-editor'); } catch (e) {}
+    // تایمر ذخیره معلق اول خنثی می‌شود تا ویرایش لحظه آخر بعد از پاک شدن برنگردد
+    clearTimeout(saveTimer);
+    try {
+        localStorage.removeItem('rasta-editor');
+    } catch (e) {
+        alert('پاک کردن ذخیره این مرورگر ممکن نشد؛ اطلاعات فرم هنوز سر جایش است و «شروع از نو» انجام نشد. از بخش «پشتیبان و بازیابی» پشتیبان بگیر و بعد حافظه مرورگر را دستی پاک کن.');
+        return;
+    }
+    saveDirty = false;
+    saveBlocked = false;
+    externalChange = false;
     location.reload();
 });
+(function () {
+    var b = document.getElementById('saveWarnBackupBtn');
+    if (b) b.addEventListener('click', downloadBackup);
+})();
 </script>
 </body>
 </html>
