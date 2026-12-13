@@ -1328,3 +1328,16 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: #b3261
   .portfolio-item { height: auto !important; }
   .hero-facts, .fact { break-inside: avoid; }
 }
+
+/* موبایل باریک: هدر فشرده، بدون سرریز افقی */
+@media (max-width: 640px) {
+  .topbar-inner { gap: 6px; padding-top: 6px; }
+  .brand { font-size: 1rem; }
+  .topbar-controls { gap: 4px; }
+  .theme-toggle, .lang-toggle { min-width: 40px; min-height: 40px; padding: 4px 6px; }
+  .swatch { width: 38px; height: 38px; padding: 7px; }
+  .color-swatches { gap: 2px; padding: 2px 4px; }
+  .topnav { padding: 2px 0 6px; }
+  .topnav a { padding: 0 7px; font-size: 0.92rem; min-height: 40px; }
+  section[id], #main { scroll-margin-top: 150px; }
+}
